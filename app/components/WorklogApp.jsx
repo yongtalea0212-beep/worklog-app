@@ -9,8 +9,11 @@ import SmartProductivityPanel from './SmartProductivityPanel'
 import SmartWorklogWorkspace from './SmartWorklogWorkspace'
 import { downloadArtworkPDF, downloadArtworkExcel } from './ArtworkExport'
 import PresentationStudio from './PresentationStudio'
-import MobileNav from './MobileNav'
 import ProfilePage from './ProfilePage'
+import SsShell from './ss/SsShell'
+import { SsDashboard, SsHub, SsReports } from './ss/SsViews'
+import './ss/ss.css'
+import './ss/ss-app.css'
 import CategoryManager, { useCategories } from './CategoryManager'
 import ArtworkTypeManager, { useArtworkTypes, getArtworkType, activeArtworkTypes } from './ArtworkTypeManager'
 import {
@@ -1011,63 +1014,12 @@ function getStats(logs){
   return{total,hours,byCategory,topCat:topCatObj,completionRate,avgHours}
 }
 
-function getWeeklyData(logs){
-  const w={"W1":0,"W2":0,"W3":0,"W4":0}
-  logs.forEach(l=>{ const d=new Date(l.date); const k="W"+Math.ceil(d.getDate()/7); if(w[k]!==undefined)w[k]+=(l.hours||0) })
-  return Object.entries(w).map(([name,hours])=>({name,hours:Math.round(hours*10)/10}))
-}
-
-function getTrendData(logs){
-  const days={}
-  for(let i=6;i>=0;i--){ const d=new Date(); d.setDate(d.getDate()-i); days[d.toISOString().split("T")[0]]=0 }
-  logs.forEach(l=>{ if(days[l.date]!==undefined)days[l.date]+=(l.hours||0) })
-  return Object.entries(days).map(([date,hours])=>({date:fmtDate(date),hours:Math.round(hours*10)/10}))
-}
-
-async function callAI(prompt){
-  const res=await fetch('/api/claude',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt})})
-  const data=await res.json()
-  return data.text||''
-}
-
 // ─────────────────────────────────────────
 // SMALL COMPONENTS
 // ─────────────────────────────────────────
 function Badge({category}){
   const cat=getCat(category)
   return <span className="badge" style={{background:cat.bg,color:cat.color}}>{cat.icon} {cat.label}</span>
-}
-
-function AnimatedNumber({value}){
-  const [n,setN]=useState(0)
-  useEffect(()=>{
-    let start=0,duration=500,startTime=null
-    function step(ts){ if(!startTime)startTime=ts; const p=Math.min((ts-startTime)/duration,1); setN(Math.floor(p*value)); if(p<1)requestAnimationFrame(step) }
-    requestAnimationFrame(step)
-  },[value])
-  return <>{n}</>
-}
-
-function HeatmapCalendar({logs}){
-  const logMap={}
-  logs.forEach(l=>{ const d=parseInt(l.date?.split("-")[2]); logMap[d]=(logMap[d]||0)+1 })
-  const colors=["rgba(108,99,255,0.07)","rgba(108,99,255,0.28)","rgba(108,99,255,0.55)","#6C63FF"]
-  const cells=[]
-  for(let i=1;i<=31;i++){
-    const n=logMap[i]||0,intensity=n===0?0:n===1?1:n<=2?2:3
-    cells.push(<div key={i} className="hm-cell" style={{background:colors[intensity]}} title={`${i}วัน · ${n}งาน`}/>)
-  }
-  return (
-    <div>
-      <div style={{fontSize:11,color:"var(--text3)",marginBottom:8}}>พ.ค. 2568</div>
-      <div className="hm-row">{cells}</div>
-      <div style={{display:"flex",alignItems:"center",gap:4,marginTop:8,fontSize:10,color:"var(--text3)"}}>
-        <span>น้อย</span>
-        {colors.map((c,i)=><span key={i} style={{width:9,height:9,borderRadius:2,background:c,display:"inline-block"}}/>)}
-        <span>มาก</span>
-      </div>
-    </div>
-  )
 }
 
 function ActivityTimeline({logs}){
@@ -1501,245 +1453,6 @@ function ArtworkExportCard({ logs, showT }){
         <div style={{display:"flex",gap:8}}>
           <button onClick={()=>doExport('pdf')} disabled={!!busy} className="btn btn-primary" style={{opacity:busy?0.6:1}}>{busy==='pdf'?'⏳ กำลังสร้าง...':'📄 PDF'}</button>
           <button onClick={()=>doExport('xlsx')} disabled={!!busy} className="btn btn-ghost" style={{opacity:busy?0.6:1}}>{busy==='xlsx'?'⏳...':'📊 Excel'}</button>
-        </div>
-      </div>
-    </div>
-  )
-}
-
-function DashboardPage({logs,onAdd,onReport}){
-  const [isMobile,setIsMobile]=useState(false)
-  useEffect(()=>{
-    const check=()=>setIsMobile(window.innerWidth<=768)
-    check()
-    window.addEventListener('resize',check)
-    return()=>window.removeEventListener('resize',check)
-  },[])
-  const stats=getStats(logs)
-  const aw=getArtworkStats(logs)
-  const weeklyData=getWeeklyData(logs)
-  const trendData=getTrendData(logs)
-  const pieData=Object.entries(stats.byCategory).map(([id,value])=>({id,value,color:getCat(id).color}))
-  const [aiInsight,setAiInsight]=useState("")
-  const [aiLoading,setAiLoading]=useState(false)
-  const hour=new Date().getHours()
-  const greeting=hour<12?"Good Morning ☀️":hour<18?"Good Afternoon 🌤":"Good Evening 🌙"
-
-  async function getInsight(){
-    setAiLoading(true)
-    const text=await callAI(`คุณเป็น AI Coach วิเคราะห์สั้นๆ 3 bullet points ภาษาไทย:\nงาน ${stats.total} งาน รวม ${aw.total} ชิ้นงาน (เฉลี่ย ${aw.avg} ชิ้น/งาน) ${stats.hours} ชม.\nชิ้นงานเสร็จ ${aw.done} กำลังทำ ${aw.doing} รอเริ่ม ${aw.pending}\nประเภทชิ้นงานยอดนิยม: ${aw.topTypes.slice(0,3).map(t=>t.label+' '+t.count).join(', ')||'ไม่มีข้อมูล'}\nหมวดหลัก: ${stats.topCat?.label||'ไม่มีข้อมูล'}\nอย่าใช้ markdown ขึ้นต้น • แต่ละข้อ`)
-    setAiInsight(text)
-    setAiLoading(false)
-  }
-
-  const kpis=[
-    {label:"Total Tasks",     value:stats.total,          unit:"งาน",  color:"#6C63FF", bg:"rgba(108,99,255,0.08)",  border:"rgba(108,99,255,0.18)",  icon:"✦",  change:"+12%", up:true},
-    {label:"Work Hours",      value:stats.hours,          unit:"ชม.",  color:"#06B6D4", bg:"rgba(6,182,212,0.08)",   border:"rgba(6,182,212,0.18)",   icon:"⏱",  change:"+5%",  up:true},
-    {label:"Completion",      value:stats.completionRate, unit:"%",    color:"#10B981", bg:"rgba(16,185,129,0.08)",  border:"rgba(16,185,129,0.18)",  icon:"✅", change:"100%", up:true},
-    {label:"Avg per Task",    value:stats.avgHours,       unit:"ชม.",  color:"#F59E0B", bg:"rgba(245,158,11,0.08)",  border:"rgba(245,158,11,0.18)",  icon:"⚡", change:"-8%",  up:false},
-  ]
-
-  return (
-    <div>
-      {/* Hero */}
-      <div className="hero">
-        <div className="hero-orb" style={{width:280,height:280,top:-100,right:-60,background:"radial-gradient(circle,rgba(108,99,255,0.18),transparent)"}}/>
-        <div className="hero-orb" style={{width:200,height:200,bottom:-60,left:160,background:"radial-gradient(circle,rgba(6,182,212,0.14),transparent)"}}/>
-        <div style={{position:"relative",display:"flex",flexDirection:isMobile?"column":"row",alignItems:"flex-start",justifyContent:"space-between",gap:16}}>
-          <div>
-            <div style={{fontSize:13,color:"var(--text2)",marginBottom:4}}>{greeting}</div>
-            <div className="hero-title">สวัสดีครับ 👋</div>
-            <div className="hero-sub">
-              คุณบันทึก <strong style={{color:"var(--accent)"}}>{stats.total} งาน</strong> · <strong style={{color:"#EC4899"}}>{aw.total} ชิ้นงาน</strong> เดือนนี้ · รวม <strong style={{color:"var(--accent2)"}}>{stats.hours} ชั่วโมง</strong>
-            </div>
-            <div style={{display:"flex",gap:8,marginTop:14,flexWrap:"wrap"}}>
-              <div className="streak-pill">🔥 7 Day Streak</div>
-              <div className="prod-pill">↑ +12% Productivity</div>
-            </div>
-          </div>
-          <div style={{display:"flex",gap:8,alignItems:"flex-start"}}>
-            <button onClick={onReport} className="btn btn-ghost">✨ รายงาน AI</button>
-            <button onClick={onAdd} className="btn btn-primary">+ เพิ่มงาน</button>
-          </div>
-        </div>
-      </div>
-
-      {/* KPI */}
-      <div className="kpi-grid">
-        {kpis.map((k,i)=>(
-          <div key={i} className="kpi" style={{background:k.bg,border:`1px solid ${k.border}`}}>
-            <div className="kpi-icon-wrap" style={{background:`${k.color}18`}}>
-              <span style={{fontSize:17}}>{k.icon}</span>
-            </div>
-            <div className="kpi-label">{k.label}</div>
-            <div className="kpi-val" style={{color:k.color}}>
-              <AnimatedNumber value={k.value}/>{k.unit}
-            </div>
-            <div className="kpi-change" style={{color:k.up?"#059669":"#DC2626"}}>
-              {k.up?"↑":"↓"} {k.change} vs เดือนที่แล้ว
-            </div>
-            <div className="kpi-bar" style={{background:`linear-gradient(90deg,${k.color}60,transparent)`}}/>
-          </div>
-        ))}
-      </div>
-
-      {/* Artwork (ชิ้นงาน) mini dashboard */}
-      <div className="card" style={{marginBottom:16}}>
-        <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",flexWrap:"wrap",gap:8,marginBottom:12}}>
-          <div className="card-t" style={{marginBottom:0}}>🖼️ ชิ้นงาน (Artwork)</div>
-          <div style={{fontSize:11,color:"var(--text3)"}}>เฉลี่ย {aw.avg} ชิ้น/งาน{aw.topTask ? ` · มากสุด: ${aw.topTask.title} (${aw.topTask.count})` : ''}</div>
-        </div>
-        <div style={{display:"grid",gridTemplateColumns:isMobile?"repeat(2,1fr)":"repeat(5,1fr)",gap:10,marginBottom:aw.topTypes.length?14:0}}>
-          {[
-            {icon:"📁",label:"งานทั้งหมด",   value:stats.total, color:"#6C63FF"},
-            {icon:"🖼️",label:"ชิ้นงานทั้งหมด",value:aw.total,    color:"#EC4899"},
-            {icon:"🔥",label:"ทำเสร็จแล้ว",  value:aw.done,     color:"#10B981"},
-            {icon:"⏳",label:"กำลังทำ",      value:aw.doing,    color:"#F59E0B"},
-            {icon:"📝",label:"รอเริ่ม",      value:aw.pending,  color:"#9ca3af"},
-          ].map((w,i)=>(
-            <div key={i} style={{background:`${w.color}0D`,border:`1px solid ${w.color}26`,borderRadius:14,padding:"12px 10px",textAlign:"center"}}>
-              <div style={{fontSize:16,marginBottom:2}}>{w.icon}</div>
-              <div style={{fontSize:20,fontWeight:800,color:w.color}}><AnimatedNumber value={w.value}/></div>
-              <div style={{fontSize:10.5,color:"var(--text3)",fontWeight:600}}>{w.label}</div>
-            </div>
-          ))}
-        </div>
-        {aw.topTypes.length>0 && (
-          <div>
-            <div style={{fontSize:10,fontWeight:700,color:"var(--text3)",letterSpacing:.5,marginBottom:8,textTransform:"uppercase"}}>Top ประเภทชิ้นงาน</div>
-            <div style={{display:"flex",flexDirection:"column",gap:6}}>
-              {aw.topTypes.slice(0,6).map(t=>(
-                <div key={t.id} style={{display:"flex",alignItems:"center",gap:8}}>
-                  <span style={{fontSize:12,width:90,flexShrink:0,color:"var(--text2)"}}>{t.icon} {t.label}</span>
-                  <div style={{flex:1,height:8,background:"rgba(108,99,255,0.08)",borderRadius:6,overflow:"hidden"}}>
-                    <div style={{width:`${Math.round(t.count/aw.topTypes[0].count*100)}%`,height:"100%",borderRadius:6,background:"linear-gradient(90deg,#6C63FF,#EC4899)"}}/>
-                  </div>
-                  <span style={{fontSize:12,fontWeight:800,color:"#6C63FF",width:26,textAlign:"right"}}>{t.count}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-      </div>
-
-      {/* Charts */}
-      <div className="g2">
-        <div className="card">
-          <div className="card-t">ชั่วโมงทำงาน 7 วันล่าสุด</div>
-          <div className="chart-wrap">
-            <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={trendData} margin={{top:4,right:4,bottom:0,left:-20}}>
-                <defs>
-                  <linearGradient id="grad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#6C63FF" stopOpacity={0.25}/>
-                    <stop offset="95%" stopColor="#6C63FF" stopOpacity={0}/>
-                  </linearGradient>
-                </defs>
-                <XAxis dataKey="date" tick={{fontSize:10,fill:"#9ca3af"}} axisLine={false} tickLine={false}/>
-                <YAxis tick={{fontSize:10,fill:"#9ca3af"}} axisLine={false} tickLine={false}/>
-                <Tooltip contentStyle={{background:"rgba(255,255,255,0.95)",border:"1px solid rgba(200,210,240,0.6)",borderRadius:10,fontSize:12,boxShadow:"0 4px 20px rgba(100,110,200,0.15)"}} labelStyle={{color:"var(--text2)"}}/>
-                <Area type="monotone" dataKey="hours" stroke="#6C63FF" fill="url(#grad)" strokeWidth={2}/>
-              </AreaChart>
-            </ResponsiveContainer>
-          </div>
-        </div>
-        <div className="card">
-          <div className="card-t">งานรายสัปดาห์</div>
-          <div className="chart-wrap">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={weeklyData} margin={{top:4,right:4,bottom:0,left:-20}}>
-                <XAxis dataKey="name" tick={{fontSize:11,fill:"#9ca3af"}} axisLine={false} tickLine={false}/>
-                <YAxis tick={{fontSize:11,fill:"#9ca3af"}} axisLine={false} tickLine={false}/>
-                <Tooltip contentStyle={{background:"rgba(255,255,255,0.95)",border:"1px solid rgba(200,210,240,0.6)",borderRadius:10,fontSize:12,boxShadow:"0 4px 20px rgba(100,110,200,0.15)"}}/>
-                <Bar dataKey="hours" fill="#06B6D4" radius={[6,6,0,0]}/>
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
-        </div>
-      </div>
-
-      {/* Heatmap + Timeline */}
-      <div className="g2">
-        <div className="card">
-          <div className="section-header"><div className="section-title">Calendar Activity</div></div>
-          <SmartProductivityPanel logs={logs} onReport={onReport} />
-        </div>
-        <div className="card">
-          <div className="section-header"><div className="section-title">Activity Timeline</div><span className="section-sub">งานล่าสุด</span></div>
-          <ActivityTimeline logs={logs}/>
-        </div>
-      </div>
-
-      {/* AI Insights */}
-      <div className="card" style={{marginBottom:16,background:"linear-gradient(135deg,rgba(108,99,255,0.05),rgba(6,182,212,0.03))",border:"1px solid rgba(108,99,255,0.12)"}}>
-        <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:12}}>
-          <div>
-            <div style={{fontSize:10,fontWeight:700,color:"var(--accent)",letterSpacing:1,textTransform:"uppercase"}}>AI Insights</div>
-            <div style={{fontSize:14,fontWeight:600,color:"var(--text)",marginTop:2}}>วิเคราะห์ผลการทำงาน</div>
-          </div>
-          <button onClick={getInsight} disabled={aiLoading} className="btn btn-primary btn-sm">
-            {aiLoading?"⏳ กำลังวิเคราะห์...":"🧠 วิเคราะห์ AI"}
-          </button>
-        </div>
-        {aiInsight?(
-          <div style={{fontSize:13,lineHeight:1.85,color:"var(--text)",whiteSpace:"pre-wrap"}}>{aiInsight}</div>
-        ):(
-          <div style={{display:"flex",gap:12,flexWrap:"wrap"}}>
-            {[
-              {icon:"🎯",label:"Completion",value:`${stats.completionRate}%`,color:"#10B981"},
-              {icon:"⏰",label:"Top Category",value:stats.topCat?.label||"—",color:"#6C63FF"},
-              {icon:"📈",label:"Avg/Task",value:`${stats.avgHours} ชม.`,color:"#06B6D4"},
-            ].map((s,i)=>(
-              <div key={i} style={{flex:1,minWidth:120,background:"rgba(255,255,255,0.5)",borderRadius:12,padding:"12px 14px",border:"1px solid rgba(255,255,255,0.8)"}}>
-                <div style={{fontSize:18,marginBottom:4}}>{s.icon}</div>
-                <div style={{fontSize:11,color:"var(--text3)"}}>{s.label}</div>
-                <div style={{fontSize:15,fontWeight:700,color:s.color,marginTop:2}}>{s.value}</div>
-              </div>
-            ))}
-          </div>
-        )}
-      </div>
-
-      {/* Recent + Pie */}
-      <div className="g3-1">
-        <div className="card">
-          <div className="section-header">
-            <div className="section-title">งานล่าสุด</div>
-            <button onClick={onReport} className="btn btn-ghost btn-sm">✨ สร้างรายงาน</button>
-          </div>
-          {logs.slice(0,5).map(log=>{
-            const cat=getCat(log.category)
-            return (
-              <div key={log.id} style={{display:"flex",alignItems:"center",gap:10,padding:"9px 0",borderBottom:"1px solid rgba(0,0,0,0.04)"}}>
-                <div style={{width:28,height:28,borderRadius:8,background:cat.bg,display:"flex",alignItems:"center",justifyContent:"center",fontSize:12,flexShrink:0}}>{cat.icon}</div>
-                <div style={{flex:1}}>
-                  <div style={{fontSize:13,fontWeight:500,color:"var(--text)"}}>{log.title}</div>
-                  <div style={{fontSize:11,color:"var(--text3)"}}>{fmtDate(log.date)} · {log.hours} ชม.</div>
-                </div>
-                <Badge category={log.category}/>
-              </div>
-            )
-          })}
-        </div>
-        <div className="card">
-          <div className="card-t">สัดส่วนหมวดหมู่</div>
-          <div style={{display:"flex",justifyContent:"center"}}>
-            <PieChart width={180} height={150}>
-              <Pie data={pieData} cx={85} cy={70} innerRadius={36} outerRadius={60} dataKey="value" paddingAngle={3}>
-                {pieData.map((d,i)=><Cell key={i} fill={d.color}/>)}
-              </Pie>
-              <Tooltip contentStyle={{background:"rgba(255,255,255,0.95)",border:"1px solid rgba(200,210,240,0.5)",borderRadius:8,fontSize:12}}/>
-            </PieChart>
-          </div>
-          <div style={{display:"flex",flexDirection:"column",gap:5,marginTop:4}}>
-            {pieData.slice(0,4).map((d,i)=>(
-              <div key={i} style={{display:"flex",alignItems:"center",gap:7}}>
-                <div style={{width:8,height:8,borderRadius:2,background:d.color,flexShrink:0}}/>
-                <div style={{flex:1,fontSize:11,color:"var(--text2)"}}>{getCat(d.id).label}</div>
-                <div style={{fontSize:11,color:"var(--text3)"}}>{d.value}</div>
-              </div>
-            ))}
-          </div>
         </div>
       </div>
     </div>
@@ -2260,8 +1973,7 @@ export default function App(){
   const [showReport,setShowReport]=useState(false)
   const [showCmd,setShowCmd]=useState(false)
   const [toast,setToast]=useState(null)
-  const [mobMenu,setMobMenu]=useState(false)
-  const [isMobile,setIsMobile]=useState(false)
+  const [captureOpen,setCaptureOpen]=useState(false)
   const [user,setUser]=useState(null)
   const [authLoading,setAuthLoading]=useState(true)
   const [showCatManager,setShowCatManager]=useState(false)
@@ -2275,13 +1987,6 @@ export default function App(){
   const { cats:DYNAMIC_CATS = [] } = useCategories()
   // Cache for module-level getCat
   if(typeof window !== 'undefined' && DYNAMIC_CATS.length > 0) window.__stayscapeCats = DYNAMIC_CATS
-
-  useEffect(()=>{
-    const check=()=>setIsMobile(window.innerWidth<=768)
-    check()
-    window.addEventListener('resize',check)
-    return()=>window.removeEventListener('resize',check)
-  },[])
 
   // Auth — getSession first (no flash), then listen for changes
   useEffect(()=>{
@@ -2327,13 +2032,18 @@ export default function App(){
     }
   }, [])
 
-  const goPage = (id) => { setPage(id); if(id!=="log") setShowForm(false); else{setEditLog(null);setShowForm(true)}; setEditLog(null); setMobMenu(false) }
+  const goPage = (id) => { setPage(id); if(id!=="log") setShowForm(false); else{setEditLog(null);setShowForm(true)}; setEditLog(null); window.scrollTo(0,0) }
+  const openNewTask = () => { setEditLog(null); setShowForm(true); setPage("log"); window.scrollTo(0,0) }
+  const openEditTask = log => { setEditLog(log); setShowForm(true); setPage("log"); window.scrollTo(0,0) }
+  // Quick capture → open the full form pre-filled for review (no id → saved as a new task).
+  const reviewCapture = task => openEditTask({ title:task.title, category:task.category, hours:task.hours, date:task.date, status:'in_progress', description:'', tags:[], imageUrls:[], imageCount:0, artworks:[] })
+  const toggleDone = log => handleStatusChange(log.id, log.status==='done' ? 'in_progress' : 'done')
 
   // Deep-link: /?page=calendar (e.g. from the LINE rich menu) opens that page.
   useEffect(()=>{
     try {
       const p = new URLSearchParams(window.location.search).get('page')
-      const valid = ['dashboard','logs','projects','calendar','reports','ai-assistant','export','presentation','gallery','portfolio','profile']
+      const valid = ['dashboard','logs','projects','calendar','reports','hub','ai-assistant','export','presentation','gallery','portfolio','profile']
       if (p && valid.includes(p)) {
         setPage(p)
         window.history.replaceState(null, '', window.location.pathname)
@@ -2370,12 +2080,6 @@ export default function App(){
       }
     }
     load()
-  },[])
-
-  useEffect(()=>{
-    function onKey(e){ if((e.ctrlKey||e.metaKey)&&e.key==="k"){e.preventDefault();setShowCmd(s=>!s)} }
-    window.addEventListener("keydown",onKey)
-    return()=>window.removeEventListener("keydown",onKey)
   },[])
 
   const showT=msg=>{ setToast(msg); setTimeout(()=>setToast(null),3000) }
@@ -2564,37 +2268,10 @@ export default function App(){
     catch (err) { if (isNetErr(err)) { queueStatus(); showT('📴 บันทึกสถานะออฟไลน์ไว้แล้ว') } else { showT('⚠️ อัปเดตไม่สำเร็จ') } }
   }
 
-  // Sidebar nav structure
-  const mainNav=[
-    {id:"dashboard",        icon:"▦",  label:"Dashboard"},
-    {id:"log",              icon:"➕", label:"เพิ่มงาน"},
-    {id:"logs",             icon:"≡",  label:"รายการงาน",  badge:logs.length},
-    {id:"projects",         icon:"📁", label:"Projects"},
-    {id:"calendar",         icon:"📅", label:"Calendar"},
-    {id:"reports",          icon:"📊", label:"Reports"},
-    {id:"ai-assistant",     icon:"🤖", label:"AI Assistant"},
-    {id:"export",           icon:"📥", label:"Export Center"},
-    {id:"presentation",     icon:"🎬", label:"Presentation Studio"},
-    {id:"gallery",          icon:"🖼", label:"Gallery"},
-    {id:"portfolio",        icon:"◈",  label:"Portfolio"},
-    {id:"profile",          icon:"👤", label:"โปรไฟล์"},
 
-  ]
-
-  const quickActions=[
-    {id:"report",       icon:"✨", label:"Generate Report",   action:()=>setShowReport(true)},
-    {id:"categories",   icon:"🏷️", label:"จัดการหมวดหมู่",    action:()=>setShowCatManager(true)},
-    {id:"art-types",    icon:"🖼️", label:"จัดการประเภทชิ้นงาน", action:()=>setShowArtManager(true)},
-    {id:"export-pdf",   icon:"📥", label:"Export PDF",         action:()=>showT("📥 Export — Phase E")},
-    {id:"slides",       icon:"🎬", label:"Create Slides",       action:()=>setPage("presentation")},
-    {id:"ai-sum",       icon:"🧠", label:"AI Summary",          action:()=>setPage("ai-assistant")},
-    {id:"add",          icon:"➕", label:"Add Task",             action:()=>{setEditLog(null);setShowForm(true);setPage("log")}},
-  ]
-
-  // Auth handled by page.tsx
-
-  // Page title
-  const pageTitle = mainNav.find(n=>n.id===page)?.label||"Dashboard"
+  const ssDashboard = <SsDashboard logs={logs} user={user} cats={DYNAMIC_CATS} getCat={getCat}
+    onAddTask={openNewTask} onQuickCapture={()=>setCaptureOpen(true)} onEdit={openEditTask} onToggle={toggleDone}
+    onNavigate={goPage} onCategories={()=>setShowCatManager(true)}/>
 
   // Render page content
   function renderPage(){
@@ -2635,7 +2312,8 @@ export default function App(){
   )
 }
     switch(page){
-      case "dashboard":   return <DashboardPage logs={logs} onAdd={()=>{setEditLog(null);setShowForm(true);setPage("log")}} onReport={()=>setShowReport(true)}/>
+      case "dashboard":   return ssDashboard
+      case "hub":         return <SsHub logs={logs} cats={DYNAMIC_CATS} onNavigate={goPage} onCategories={()=>setShowCatManager(true)} onQuickCapture={()=>setCaptureOpen(true)} onArtworkTypes={()=>setShowArtManager(true)}/>
       case "logs":        return <LogsPage logs={logs} onEdit={log=>{setEditLog(log);setShowForm(true);setPage("log")}} onDelete={handleDelete} onAdd={()=>{setEditLog(null);setShowForm(true);setPage("log")}} onStatusChange={handleStatusChange}/>
       case "gallery":
   return <GalleryPageFull logs={logs} />
@@ -2689,7 +2367,7 @@ export default function App(){
       }}
     />
   )
-      case "reports":     return <ReportsPage logs={logs} onReport={()=>setShowReport(true)} onNavigate={goPage}/>
+      case "reports":     return <SsReports logs={logs} cats={DYNAMIC_CATS} onNavigate={goPage} onAiReport={()=>setShowReport(true)} artworkStats={getArtworkStats}/>
       case "ai-assistant":
   return (
     <AIAssistantPage
@@ -2762,205 +2440,42 @@ export default function App(){
     </div>
   )
       default:
-  return <DashboardPage logs={logs} onAdd={()=>{setEditLog(null);setShowForm(true);setPage("log")}} onReport={()=>setShowReport(true)}/>
+  return ssDashboard
     }
   }
 
+  const isForm = showForm || page === "log"
   return (
     <>
       <style>{CSS}</style>
-      <div className="app">
-        {/* ── Sidebar (desktop only, hidden on mobile via CSS) ── */}
-        <div className="sb">
-          <div className="sb-logo">
-            <div style={{display:"flex",alignItems:"center",gap:10}}>
-              <div className="logo-mark">
-  <img src="/brand-logo.png" alt="StayScape" style={{width:"100%",height:"100%",objectFit:"cover"}}/></div>
-              <div><div className="logo-name">StayScape</div><div className="logo-sub">Work · Life · Balance</div></div>
-            </div>
-          </div>
-          <button className="sb-search" onClick={()=>setShowCmd(true)}>
-            <span style={{fontSize:13}}>🔍</span>
-            <span style={{flex:1}}>ค้นหาคำสั่ง...</span>
-            <kbd>⌘K</kbd>
-          </button>
-          <div className="sb-section">Main Menu</div>
-          {mainNav.map(item=>(
-            <button key={item.id} className={`nav ${page===item.id&&!showForm?"on":item.id==="log"&&showForm?"on":""}`}
-              onClick={()=>goPage(item.id)}>
-              <div className="nav-icon">{item.icon}</div>
-              {item.label}
-              {item.badge>0&&<span className="nav-badge">{item.badge}</span>}
-            </button>
-          ))}
-          <div className="sb-section">Quick Actions</div>
-          {quickActions.map(item=>(
-            <button key={item.id} className="nav" onClick={item.action}>
-              <div className="nav-icon">{item.icon}</div>
-              {item.label}
-            </button>
-          ))}
-          <div className="sb-upgrade">
-            <div className="upgrade-badge">PRO</div>
-            <div style={{fontSize:12,fontWeight:600,color:"var(--accent)",marginBottom:2}}>Unlimited AI</div>
-            <div style={{fontSize:11,color:"var(--text3)"}}>PDF · PPT · Portfolio</div>
-          </div>
-          <div className="sb-foot">
-            <div className="sb-user">
-              <div className="sb-avatar" style={{background:"linear-gradient(135deg,#6C63FF,#9B8FFF)",overflow:"hidden",flexShrink:0}}>
-                {user?.user_metadata?.line_picture_url
-                  ? <img src={user.user_metadata.line_picture_url} style={{width:"100%",height:"100%",objectFit:"cover"}} alt=""/>
-                  : (user?.email?.[0]||user?.user_metadata?.full_name?.[0]||"S").toUpperCase()
-                }
-              </div>
-              <div style={{flex:1,minWidth:0}}>
-                <div style={{fontSize:13,fontWeight:600,color:"var(--text)",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>
-                  {user?.user_metadata?.line_display_name||user?.user_metadata?.full_name||user?.email?.split("@")[0]||"User"}
-                </div>
-                <div style={{fontSize:10,color:"var(--text3)"}}>
-                  {user?.app_metadata?.provider==="google"?"🟢 Google":user?.user_metadata?.line_user_id?"🟢 LINE":"🟢 Active"}
-                </div>
-              </div>
-              <button onClick={doLogout}
-                style={{marginLeft:"auto",background:"rgba(239,68,68,0.08)",border:"1px solid rgba(239,68,68,0.15)",cursor:"pointer",fontSize:11,color:"#EF4444",padding:"4px 8px",borderRadius:6,fontFamily:"inherit",flexShrink:0,whiteSpace:"nowrap"}}>
-                ออกจากระบบ
-              </button>
-            </div>
+      <SsShell
+        page={page} editing={isForm ? (editLog?.id ? 'edit' : 'new') : null}
+        user={user} logs={logs} cats={DYNAMIC_CATS} getCat={getCat} toast={toast}
+        onNavigate={goPage} onAddTask={openNewTask} onEditLog={openEditTask}
+        onCategories={()=>setShowCatManager(true)} onReviewCapture={reviewCapture}
+        captureOpen={captureOpen} setCaptureOpen={setCaptureOpen}
+      >
+        <div className="ss-legacy">{renderPage()}</div>
+      </SsShell>
+
+      {showReport&&<ReportModal logs={logs} onClose={()=>setShowReport(false)}/>}
+      {showCmd&&<CommandPalette onClose={()=>setShowCmd(false)} onAction={handleCmdAction}/>}
+      {/* Category Manager Modal */}
+      {showCatManager&&(
+        <div className="modal-wrap" onClick={()=>setShowCatManager(false)}>
+          <div className="modal" onClick={e=>e.stopPropagation()} style={{maxWidth:500}}>
+            <CategoryManager onClose={()=>setShowCatManager(false)}/>
           </div>
         </div>
-
-        {/* ── Main content ── */}
-        <div className="main">
-          <div className="topbar">
-            <div style={{display:"flex",alignItems:"center",gap:8}}>
-              <span className="breadcrumb">StayScape</span>
-              <span style={{color:"var(--text3)",fontSize:13}}>/</span>
-              <span style={{fontSize:13,fontWeight:600,color:"var(--text)"}}>{showForm?(editLog?"แก้ไขงาน":"เพิ่มงาน"):pageTitle}</span>
-            </div>
-            <div style={{display:"flex",gap:8,alignItems:"center"}}>
-              <button className="btn btn-ghost btn-sm" onClick={()=>setShowCmd(true)}>⌘ Command</button>
-              <button onClick={()=>{setEditLog(null);setShowForm(true);setPage("log")}} className="btn btn-primary btn-sm">+ เพิ่มงาน</button>
-              {/* Profile button — desktop */}
-              <button onClick={()=>goPage("profile")} className="desktop-only" style={{
-                display:"flex",alignItems:"center",gap:6,padding:"5px 10px",
-                background:"rgba(255,255,255,0.7)",border:"1px solid rgba(200,210,240,0.5)",
-                borderRadius:10,cursor:"pointer",fontFamily:"inherit",fontSize:12,color:"var(--text)",
-              }}>
-                <div style={{width:22,height:22,borderRadius:"50%",background:"linear-gradient(135deg,#6C63FF,#9B8FFF)",overflow:"hidden",display:"flex",alignItems:"center",justifyContent:"center",fontSize:11,color:"white",fontWeight:700,flexShrink:0}}>
-                  {user?.user_metadata?.line_picture_url
-                    ? <img src={user.user_metadata.line_picture_url} style={{width:"100%",height:"100%",objectFit:"cover"}} alt=""/>
-                    : (user?.email?.[0]||"U").toUpperCase()
-                  }
-                </div>
-                <span style={{maxWidth:80,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>
-                  {user?.user_metadata?.line_display_name||user?.user_metadata?.full_name||user?.email?.split("@")[0]||"User"}
-                </span>
-              </button>
-              {/* Hamburger — mobile only */}
-              <button onClick={()=>setMobMenu(true)} style={{display:"none",background:"rgba(255,255,255,0.7)",border:"1px solid rgba(255,255,255,0.88)",borderRadius:10,width:36,height:36,alignItems:"center",justifyContent:"center",cursor:"pointer",fontSize:18}} className="mob-hamburger">☰</button>
-            </div>
+      )}
+      {/* Artwork Type Manager Modal */}
+      {showArtManager&&(
+        <div className="modal-wrap" onClick={()=>setShowArtManager(false)}>
+          <div className="modal" onClick={e=>e.stopPropagation()} style={{maxWidth:520}}>
+            <ArtworkTypeManager onClose={()=>setShowArtManager(false)} logs={logs} onReassign={reassignArtworkType}/>
           </div>
-          <div className="content">{renderPage()}</div>
         </div>
-
-        {/* ── Mobile Bottom Navigation (component) ── */}
-        {isMobile && <MobileNav
-          currentPage={page}
-          onNavigate={goPage}
-          navItems={mainNav}
-          user={user}
-          onLogout={doLogout}
-          onAction={(action)=>{
-            if(action==='report') setShowReport(true)
-            else if(action==='export-pdf') goPage('export')
-            else if(action==='slides') goPage('presentation')
-            else if(action==='ai-summary') goPage('ai-assistant')
-          }}
-          logCount={logs.length}
-        />}
-
-        {/* ── Mobile Bottom Sheet Menu ── */}
-        {mobMenu&&(
-          <div className="mob-sheet-overlay" onClick={()=>setMobMenu(false)}>
-            <div className="mob-sheet" onClick={e=>e.stopPropagation()}>
-              <div className="mob-sheet-handle"/>
-              <div className="mob-sheet-label">Quick Actions</div>
-              <div className="mob-quick-strip">
-                {quickActions.map(item=>(
-                  <button key={item.id} className="mob-quick-chip" onClick={()=>{item.action();setMobMenu(false)}}>
-                    {item.icon} {item.label}
-                  </button>
-                ))}
-              </div>
-              <div className="mob-sheet-label">เมนูหลัก</div>
-              <div className="mob-sheet-grid">
-                {mainNav.filter(n=>!["dashboard","logs","log"].includes(n.id)).map(item=>(
-                  <button key={item.id} className="mob-sheet-item" onClick={()=>goPage(item.id)}>
-                    <div className="mob-sheet-icon">{item.icon}</div>
-                    <div className="mob-sheet-text">
-                      <strong>{item.label}</strong>
-                      <span>{item.badge>0?`${item.badge} รายการ`:""}</span>
-                    </div>
-                  </button>
-                ))}
-              </div>
-              {/* User info + logout ใน mobile sheet */}
-              <div style={{margin:'12px 0 0',padding:'12px 14px',background:'rgba(108,99,255,0.04)',borderRadius:14,border:'1px solid rgba(108,99,255,0.1)'}}>
-                <div style={{display:'flex',alignItems:'center',gap:10,marginBottom:10}}>
-                  <div style={{width:36,height:36,borderRadius:'50%',background:'linear-gradient(135deg,#6C63FF,#9B8FFF)',overflow:'hidden',display:'flex',alignItems:'center',justifyContent:'center',fontSize:14,fontWeight:700,color:'white',flexShrink:0}}>
-                    {user?.user_metadata?.line_picture_url
-                      ? <img src={user.user_metadata.line_picture_url} style={{width:'100%',height:'100%',objectFit:'cover'}} alt=""/>
-                      : (user?.email?.[0]||'U').toUpperCase()
-                    }
-                  </div>
-                  <div style={{flex:1,minWidth:0}}>
-                    <div style={{fontSize:13,fontWeight:600,color:'#1a1a2e',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>
-                      {user?.user_metadata?.line_display_name||user?.user_metadata?.full_name||user?.email?.split('@')[0]||'User'}
-                    </div>
-                    <div style={{fontSize:10,color:'#9ca3af'}}>
-                      {user?.app_metadata?.provider==='google'?'🟢 Google':user?.user_metadata?.line_user_id?'🟢 LINE':'🟢 Active'}
-                    </div>
-                  </div>
-                  <button onClick={()=>{goPage('profile');setMobMenu(false)}} style={{padding:'5px 10px',background:'rgba(108,99,255,0.08)',border:'1px solid rgba(108,99,255,0.15)',borderRadius:8,fontSize:11,color:'#6C63FF',cursor:'pointer',fontFamily:'inherit',fontWeight:600,flexShrink:0}}>
-                    โปรไฟล์
-                  </button>
-                </div>
-                <button onClick={doLogout} style={{
-                  width:'100%',padding:'10px',background:'rgba(239,68,68,0.08)',
-                  border:'1px solid rgba(239,68,68,0.15)',borderRadius:10,
-                  fontSize:13,fontWeight:700,color:'#EF4444',cursor:'pointer',
-                  fontFamily:'inherit',display:'flex',alignItems:'center',justifyContent:'center',gap:6,
-                }}>
-                  🚪 ออกจากระบบ
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {showReport&&<ReportModal logs={logs} onClose={()=>setShowReport(false)}/>}
-        {showCmd&&<CommandPalette onClose={()=>setShowCmd(false)} onAction={handleCmdAction}/>}
-        {toast&&<div className="toast"><span>✦</span>{toast}</div>}
-        {/* Category Manager Modal */}
-        {showCatManager&&(
-          <div className="modal-wrap" onClick={()=>setShowCatManager(false)}>
-            <div className="modal" onClick={e=>e.stopPropagation()} style={{maxWidth:500}}>
-              <CategoryManager onClose={()=>setShowCatManager(false)}/>
-            </div>
-          </div>
-        )}
-        {/* Artwork Type Manager Modal */}
-        {showArtManager&&(
-          <div className="modal-wrap" onClick={()=>setShowArtManager(false)}>
-            <div className="modal" onClick={e=>e.stopPropagation()} style={{maxWidth:520}}>
-              <ArtworkTypeManager onClose={()=>setShowArtManager(false)} logs={logs} onReassign={reassignArtworkType}/>
-            </div>
-          </div>
-        )}
-      </div>
-
-      {/* Show hamburger on mobile via inline style override */}
-      <style>{`@media(max-width:768px){.mob-hamburger{display:flex!important}}`}</style>
+      )}
     </>
   )
 }
@@ -3040,68 +2555,3 @@ function ProjectsPage({ logs, onAdd, onNavigate }) {
     </div>
   )
 }
-
-// ─────────────────────────────────────────
-// REPORTS PAGE
-// ─────────────────────────────────────────
-function ReportsPage({ logs, onReport, onNavigate }) {
-  const stats = {
-    total: logs.length,
-    hours: logs.reduce((s,l) => s+(l.hours||0), 0),
-    done:  logs.filter(l => l.status==='done').length,
-    cats:  [...new Set(logs.map(l=>l.category))].length,
-  }
-  const byMonth = {}
-  logs.forEach(l => {
-    const m = (l.date||'').slice(0,7)
-    if (!m) return
-    if (!byMonth[m]) byMonth[m] = { count:0, hours:0 }
-    byMonth[m].count++; byMonth[m].hours += (l.hours||0)
-  })
-  const months = Object.entries(byMonth).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,6)
-
-  return (
-    <div>
-      <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:20,flexWrap:'wrap',gap:10}}>
-        <div>
-          <div style={{fontSize:20,fontWeight:700,color:'var(--text)'}}>Reports</div>
-          <div style={{fontSize:12,color:'var(--text3)'}}>สรุปผลงานของคุณ</div>
-        </div>
-        <button onClick={onReport} className="btn btn-primary btn-sm">📄 Export PDF</button>
-      </div>
-
-      {/* KPI */}
-      <div className="kpi-grid" style={{marginBottom:20}}>
-        {[
-          {label:'งานทั้งหมด', value:stats.total, unit:'งาน', color:'#6C63FF'},
-          {label:'ชั่วโมงรวม', value:stats.hours, unit:'ชม.', color:'#06B6D4'},
-          {label:'งานเสร็จ',   value:stats.done,  unit:'งาน', color:'#10B981'},
-          {label:'หมวดหมู่',   value:stats.cats,  unit:'หมวด', color:'#F59E0B'},
-        ].map(k => (
-          <div key={k.label} className="kpi">
-            <div className="kpi-label">{k.label}</div>
-            <div className="kpi-value" style={{color:k.color}}>{k.value}<span style={{fontSize:13,fontWeight:400,color:'var(--text3)',marginLeft:4}}>{k.unit}</span></div>
-          </div>
-        ))}
-      </div>
-
-      {/* Monthly breakdown */}
-      <div className="card">
-        <div className="section-header"><div className="section-title">สรุปรายเดือน</div></div>
-        {months.length === 0 ? (
-          <div style={{textAlign:'center',padding:20,color:'var(--text3)',fontSize:13}}>ยังไม่มีข้อมูล</div>
-        ) : months.map(([month, data]) => (
-          <div key={month} style={{display:'flex',alignItems:'center',gap:12,padding:'10px 0',borderBottom:'0.5px solid rgba(0,0,0,0.05)'}}>
-            <div style={{fontSize:13,fontWeight:600,color:'var(--text)',minWidth:70}}>{month}</div>
-            <div style={{flex:1,height:6,background:'rgba(108,99,255,0.1)',borderRadius:3,overflow:'hidden'}}>
-              <div style={{height:'100%',width:Math.min(data.count/stats.total*100,100)+'%',background:'linear-gradient(90deg,#6C63FF,#9B8FFF)',borderRadius:3}}/>
-            </div>
-            <div style={{fontSize:12,color:'var(--text3)',minWidth:60,textAlign:'right'}}>{data.count} งาน · {data.hours} ชม.</div>
-          </div>
-        ))}
-      </div>
-    </div>
-  )
-}
-
-// ProfilePage is now imported from './ProfilePage'

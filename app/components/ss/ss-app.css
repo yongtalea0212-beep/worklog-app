@@ -1,0 +1,44 @@
+/* App-specific additions on top of the ported reference stylesheet (ss.css).
+   Keep the ported file untouched so it can be regenerated from the reference. */
+
+/* Typography from next/font (Inter for Latin + numbers, Noto Sans Thai for Thai). */
+.ss-root {
+  font-family: var(--font-ss-inter), var(--font-ss-thai), 'Leelawadee UI', sans-serif;
+  position: relative;
+  z-index: 0;
+  overflow-x: clip;
+}
+.ss-line-chart text { font-family: var(--font-ss-inter), var(--font-ss-thai), sans-serif; }
+
+/* The reference uses <a> for these; the app uses buttons (font/colour already
+   inherit via the scoped reset), so only the full-width link needs restoring. */
+.ss-panel-bottom-link { width: 100%; }
+.ss-mobile-bottom-nav > a { cursor: pointer; }
+
+/* Reports: month-by-month summary + action row (kept from the previous reports page). */
+.ss-report-months { margin-top: var(--ss-gap); }
+.ss-report-month-list { padding: 0 21px 12px; }
+.ss-report-month-row {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; align-items: center; gap: 14px;
+  padding: 11px 0; border-bottom: 1px solid #e9eff8; font-size: 14px; color: var(--ss-text);
+}
+.ss-report-month-row:last-child { border-bottom: 0; }
+.ss-report-month-row strong { color: var(--ss-ink); font-weight: 600; }
+.ss-report-month-row > span:not(.ss-status-pill) { font-size: 12px; color: var(--ss-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ss-reports-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.ss-report-artwork { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; padding: 0 21px 12px; }
+.ss-report-artwork-stat { display: flex; flex-direction: column; padding: 10px 12px; border: 1px solid #dce8fa; border-radius: 12px; background: var(--ss-soft); }
+.ss-report-artwork-stat strong { font-size: 22px; line-height: 1.25; color: var(--ss-ink); font-variant-numeric: tabular-nums; }
+.ss-report-artwork-stat span { font-size: 12px; color: var(--ss-muted); }
+
+/* Legacy pages (task form, calendar, gallery…) render inside the new <main>.
+   Give them the same top spacing as the reference views. */
+.ss-main > .ss-legacy { min-width: 0; }
+
+@media (max-width: 767px) {
+  .ss-report-month-list { padding: 0 16px 10px; }
+  .ss-report-month-row { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; }
+  .ss-report-month-row .ss-status-pill { grid-column: 2; grid-row: 1; }
+  .ss-reports-actions .ss-button { flex: 1 1 100%; }
+  .ss-report-artwork { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0 16px 10px; }
+}

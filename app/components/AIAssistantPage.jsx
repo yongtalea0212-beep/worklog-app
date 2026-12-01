@@ -26,48 +26,48 @@ async function callAI(prompt) {
 
 // ─── Shared styles ───
 const card = {
-  background:'rgba(255,255,255,0.65)',
+  background:'#ffffff',
   backdropFilter:'blur(24px)',
   WebkitBackdropFilter:'blur(24px)',
-  border:'1px solid rgba(255,255,255,0.9)',
+  border:'1px solid #dce6f3',
   borderRadius:22, padding:22,
-  boxShadow:'0 4px 24px rgba(100,110,200,0.09),inset 0 1px 0 rgba(255,255,255,0.8)',
+  boxShadow:'0 4px 24px rgba(38,75,134,0.09),inset 0 1px 0 #ffffff',
   marginBottom:16,
 }
 const btnPrimary = {
   padding:'9px 20px',
-  background:'linear-gradient(135deg,#6C63FF,#9B8FFF)',
+  background:'linear-gradient(135deg,#376fea,#3d59d8 75%,#635bdc)',
   border:'none', borderRadius:10,
   fontSize:13, fontWeight:600, color:'white',
   cursor:'pointer', fontFamily:'inherit',
-  boxShadow:'0 4px 14px rgba(108,99,255,0.3)',
+  boxShadow:'0 4px 14px rgba(49,92,224,0.3)',
   display:'inline-flex', alignItems:'center', gap:6,
   transition:'all .15s',
 }
 const btnGhost = {
   padding:'8px 18px',
-  background:'rgba(255,255,255,0.6)',
-  border:'1px solid rgba(200,210,240,0.5)',
+  background:'#ffffff',
+  border:'1px solid #dce6f3',
   borderRadius:10, fontSize:13, fontWeight:500,
-  color:'#6b7099', cursor:'pointer', fontFamily:'inherit',
+  color:'#596d87', cursor:'pointer', fontFamily:'inherit',
   display:'inline-flex', alignItems:'center', gap:6,
   transition:'all .15s',
 }
 const inputStyle = {
   width:'100%', padding:'10px 14px',
-  background:'rgba(255,255,255,0.6)',
-  border:'1px solid rgba(200,210,240,0.5)',
-  borderRadius:10, fontSize:13, color:'#1a1a2e',
+  background:'#ffffff',
+  border:'1px solid #dce6f3',
+  borderRadius:10, fontSize:13, color:'#142443',
   fontFamily:'inherit', outline:'none',
   boxSizing:'border-box', transition:'all .15s',
 }
 const labelStyle = {
   display:'block', fontSize:10, fontWeight:700,
-  color:'#9ca3af', letterSpacing:1, marginBottom:6, textTransform:'uppercase',
+  color:'#6d7e99', letterSpacing:0, marginBottom:6,
 }
 const resultBox = {
-  background:'linear-gradient(135deg,rgba(108,99,255,0.06),rgba(167,139,250,0.04))',
-  border:'1px solid rgba(108,99,255,0.18)',
+  background:'linear-gradient(135deg,rgba(49,92,224,0.06),rgba(167,139,250,0.04))',
+  border:'1px solid rgba(49,92,224,0.18)',
   borderRadius:12, padding:'14px 16px', marginTop:12,
 }
 
@@ -144,10 +144,10 @@ function VoiceLogger({ onLogCreated }) {
   return (
     <div style={card}>
       <div style={{ display:'flex', alignItems:'flex-start', gap:12, marginBottom:16 }}>
-        <div style={{ width:42, height:42, borderRadius:12, background:'rgba(108,99,255,0.1)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:20, flexShrink:0 }}>🎤</div>
+        <div style={{ width:42, height:42, borderRadius:12, background:'rgba(49,92,224,0.1)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:20, flexShrink:0 }}>🎤</div>
         <div>
-          <div style={{ fontSize:15, fontWeight:700, color:'#1a1a2e', marginBottom:3 }}>Voice Logger</div>
-          <div style={{ fontSize:12, color:'#9ca3af' }}>พูดแทนพิมพ์ — AI แปลงเสียงเป็นงานให้อัตโนมัติ</div>
+          <div style={{ fontSize:15, fontWeight:700, color:'#142443', marginBottom:3 }}>Voice Logger</div>
+          <div style={{ fontSize:12, color:'#6d7e99' }}>พูดแทนพิมพ์ — AI แปลงเสียงเป็นงานให้อัตโนมัติ</div>
         </div>
       </div>
 
@@ -160,14 +160,14 @@ function VoiceLogger({ onLogCreated }) {
           <div style={{ textAlign:'center', marginBottom:16 }}>
             <button onClick={toggleListen} style={{
               width:72, height:72, borderRadius:'50%', border:'none',
-              background: listening ? 'linear-gradient(135deg,#EF4444,#F87171)' : 'linear-gradient(135deg,#6C63FF,#9B8FFF)',
+              background: listening ? 'linear-gradient(135deg,#EF4444,#F87171)' : 'linear-gradient(135deg,#376fea,#3d59d8 75%,#635bdc)',
               color:'white', fontSize:28, cursor:'pointer',
-              boxShadow: listening ? '0 0 0 8px rgba(239,68,68,0.15),0 6px 20px rgba(239,68,68,0.35)' : '0 6px 20px rgba(108,99,255,0.4)',
+              boxShadow: listening ? '0 0 0 8px rgba(239,68,68,0.15),0 6px 20px rgba(239,68,68,0.35)' : '0 6px 20px rgba(49,92,224,0.4)',
               transition:'all .2s',
             }}>
               {listening ? '⏹' : '🎤'}
             </button>
-            <div style={{ fontSize:12, color: listening ? '#EF4444' : '#9ca3af', marginTop:10, fontWeight: listening ? 600 : 400 }}>
+            <div style={{ fontSize:12, color: listening ? '#EF4444' : '#6d7e99', marginTop:10, fontWeight: listening ? 600 : 400 }}>
               {listening ? 'กำลังฟัง... พูดได้เลย' : 'กดเพื่อเริ่มบันทึกเสียง'}
             </div>
           </div>
@@ -175,7 +175,7 @@ function VoiceLogger({ onLogCreated }) {
           {transcript && (
             <div style={{ marginBottom:12 }}>
               <label style={labelStyle}>ข้อความที่ได้ยิน</label>
-              <div style={{ background:'rgba(255,255,255,0.5)', border:'1px solid rgba(200,210,240,0.5)', borderRadius:10, padding:'10px 13px', fontSize:13, color:'#1a1a2e', lineHeight:1.6, minHeight:48 }}>
+              <div style={{ background:'#ffffff', border:'1px solid #dce6f3', borderRadius:10, padding:'10px 13px', fontSize:13, color:'#142443', lineHeight:1.6, minHeight:48 }}>
                 {transcript}
               </div>
               <div style={{ display:'flex', gap:8, marginTop:8 }}>
@@ -189,40 +189,40 @@ function VoiceLogger({ onLogCreated }) {
 
           {aiResult && (
             <div style={resultBox}>
-              <div style={{ fontSize:9, fontWeight:700, color:'#6C63FF', letterSpacing:1, marginBottom:10 }}>AI ANALYSIS</div>
+              <div style={{ fontSize:9, fontWeight:700, color:'#315CE0', letterSpacing:1, marginBottom:10 }}>AI ANALYSIS</div>
               <div style={{ display:'flex', flexDirection:'column', gap:8 }}>
                 <div>
-                  <div style={{ fontSize:11, color:'#9ca3af', marginBottom:3 }}>ชื่องาน</div>
-                  <div style={{ fontSize:14, fontWeight:700, color:'#1a1a2e' }}>{aiResult.title}</div>
+                  <div style={{ fontSize:11, color:'#6d7e99', marginBottom:3 }}>ชื่องาน</div>
+                  <div style={{ fontSize:14, fontWeight:700, color:'#142443' }}>{aiResult.title}</div>
                 </div>
                 <div>
-                  <div style={{ fontSize:11, color:'#9ca3af', marginBottom:3 }}>สรุป</div>
-                  <div style={{ fontSize:12, color:'#6b7099', lineHeight:1.6 }}>{aiResult.summary}</div>
+                  <div style={{ fontSize:11, color:'#6d7e99', marginBottom:3 }}>สรุป</div>
+                  <div style={{ fontSize:12, color:'#596d87', lineHeight:1.6 }}>{aiResult.summary}</div>
                 </div>
                 <div style={{ display:'flex', gap:10, flexWrap:'wrap' }}>
                   <div>
-                    <div style={{ fontSize:10, color:'#9ca3af', marginBottom:3 }}>หมวดหมู่</div>
+                    <div style={{ fontSize:10, color:'#6d7e99', marginBottom:3 }}>หมวดหมู่</div>
                     <span style={{ background: cat?.bg, color: cat?.color, fontSize:11, fontWeight:600, padding:'2px 9px', borderRadius:20 }}>
                       {cat?.icon} {cat?.label}
                     </span>
                   </div>
                   <div>
-                    <div style={{ fontSize:10, color:'#9ca3af', marginBottom:3 }}>เวลา</div>
-                    <span style={{ fontSize:13, fontWeight:700, color:'#6C63FF' }}>{aiResult.hours} ชม.</span>
+                    <div style={{ fontSize:10, color:'#6d7e99', marginBottom:3 }}>เวลา</div>
+                    <span style={{ fontSize:13, fontWeight:700, color:'#315CE0' }}>{aiResult.hours} ชม.</span>
                   </div>
                   {aiResult.tags?.length > 0 && (
                     <div>
-                      <div style={{ fontSize:10, color:'#9ca3af', marginBottom:3 }}>Tags</div>
+                      <div style={{ fontSize:10, color:'#6d7e99', marginBottom:3 }}>Tags</div>
                       <div style={{ display:'flex', gap:4 }}>
                         {aiResult.tags.map((t,i) => (
-                          <span key={i} style={{ background:'rgba(108,99,255,0.1)', border:'1px solid rgba(108,99,255,0.2)', color:'#6C63FF', fontSize:10, padding:'1px 7px', borderRadius:20 }}>#{t}</span>
+                          <span key={i} style={{ background:'rgba(49,92,224,0.1)', border:'1px solid rgba(49,92,224,0.2)', color:'#315CE0', fontSize:10, padding:'1px 7px', borderRadius:20 }}>#{t}</span>
                         ))}
                       </div>
                     </div>
                   )}
                 </div>
               </div>
-              <div style={{ display:'flex', gap:8, marginTop:14, paddingTop:12, borderTop:'1px solid rgba(108,99,255,0.12)' }}>
+              <div style={{ display:'flex', gap:8, marginTop:14, paddingTop:12, borderTop:'1px solid rgba(49,92,224,0.12)' }}>
                 <button onClick={handleCreate} style={{ ...btnPrimary, fontSize:12, padding:'7px 16px' }}>บันทึกงานนี้</button>
                 <button onClick={() => setAiResult(null)} style={{ ...btnGhost, fontSize:12, padding:'7px 14px' }}>วิเคราะห์ใหม่</button>
               </div>
@@ -281,8 +281,8 @@ function SmartSearch({ logs }) {
       <div style={{ display:'flex', alignItems:'flex-start', gap:12, marginBottom:16 }}>
         <div style={{ width:42, height:42, borderRadius:12, background:'rgba(6,182,212,0.1)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:20, flexShrink:0 }}>🔍</div>
         <div>
-          <div style={{ fontSize:15, fontWeight:700, color:'#1a1a2e', marginBottom:3 }}>Smart Search</div>
-          <div style={{ fontSize:12, color:'#9ca3af' }}>ค้นหางานด้วยภาษาธรรมชาติหรือ AI</div>
+          <div style={{ fontSize:15, fontWeight:700, color:'#142443', marginBottom:3 }}>Smart Search</div>
+          <div style={{ fontSize:12, color:'#6d7e99' }}>ค้นหางานด้วยภาษาธรรมชาติหรือ AI</div>
         </div>
       </div>
 
@@ -290,9 +290,9 @@ function SmartSearch({ logs }) {
         {[{ k:'simple', label:'ค้นหาทั่วไป' }, { k:'ai', label:'AI Search' }].map(m => (
           <button key={m.k} onClick={() => setMode(m.k)} style={{
             padding:'5px 13px', borderRadius:20, border:'1px solid',
-            borderColor: mode === m.k ? 'rgba(108,99,255,0.3)' : 'rgba(200,210,240,0.5)',
-            background: mode === m.k ? 'rgba(108,99,255,0.1)' : 'rgba(255,255,255,0.5)',
-            color: mode === m.k ? '#6C63FF' : '#9ca3af',
+            borderColor: mode === m.k ? 'rgba(49,92,224,0.3)' : '#dce6f3',
+            background: mode === m.k ? 'rgba(49,92,224,0.1)' : '#ffffff',
+            color: mode === m.k ? '#315CE0' : '#6d7e99',
             fontSize:12, fontWeight: mode === m.k ? 600 : 400,
             cursor:'pointer', fontFamily:'inherit',
           }}>{m.label}</button>
@@ -314,21 +314,21 @@ function SmartSearch({ logs }) {
 
       {searched && (
         <div>
-          <div style={{ fontSize:11, color:'#9ca3af', marginBottom:8, fontWeight:500 }}>
+          <div style={{ fontSize:11, color:'#6d7e99', marginBottom:8, fontWeight:500 }}>
             {results.length > 0 ? 'พบ ' + results.length + ' งาน' : 'ไม่พบงานที่ตรงกับคำค้นหา'}
           </div>
           <div style={{ display:'flex', flexDirection:'column', gap:7 }}>
             {results.map((log, i) => {
               const cat = getCat(log.category)
               return (
-                <div key={i} style={{ background:'rgba(255,255,255,0.55)', border:'1px solid rgba(255,255,255,0.9)', borderRadius:12, padding:'11px 14px', borderLeft:'3px solid ' + cat.color }}>
+                <div key={i} style={{ background:'#ffffff', border:'1px solid #dce6f3', borderRadius:12, padding:'11px 14px', borderLeft:'3px solid ' + cat.color }}>
                   <div style={{ display:'flex', alignItems:'center', gap:8, marginBottom:4, flexWrap:'wrap' }}>
-                    <span style={{ fontSize:13, fontWeight:600, color:'#1a1a2e', flex:1 }}>{log.title}</span>
+                    <span style={{ fontSize:13, fontWeight:600, color:'#142443', flex:1 }}>{log.title}</span>
                     <span style={{ background:cat.bg, color:cat.color, fontSize:10, fontWeight:600, padding:'2px 8px', borderRadius:20 }}>{cat.icon} {cat.label}</span>
-                    <span style={{ fontSize:11, color:'#9ca3af' }}>{fmtDate(log.date)}</span>
+                    <span style={{ fontSize:11, color:'#6d7e99' }}>{fmtDate(log.date)}</span>
                   </div>
                   {(log.aiSummary || log.description) && (
-                    <div style={{ fontSize:11, color:'#9ca3af', lineHeight:1.5 }}>
+                    <div style={{ fontSize:11, color:'#6d7e99', lineHeight:1.5 }}>
                       {(log.aiSummary || log.description).slice(0, 100)}{(log.aiSummary || log.description).length > 100 ? '...' : ''}
                     </div>
                   )}
@@ -413,8 +413,8 @@ function AICoach({ logs }) {
       <div style={{ display:'flex', alignItems:'flex-start', gap:12, marginBottom:16 }}>
         <div style={{ width:42, height:42, borderRadius:12, background:'rgba(139,92,246,0.1)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:20, flexShrink:0 }}>🧠</div>
         <div>
-          <div style={{ fontSize:15, fontWeight:700, color:'#1a1a2e', marginBottom:3 }}>AI Coach</div>
-          <div style={{ fontSize:12, color:'#9ca3af' }}>วิเคราะห์ผลงาน ตรวจ Burnout และให้คำแนะนำ</div>
+          <div style={{ fontSize:15, fontWeight:700, color:'#142443', marginBottom:3 }}>AI Coach</div>
+          <div style={{ fontSize:12, color:'#6d7e99' }}>วิเคราะห์ผลงาน ตรวจ Burnout และให้คำแนะนำ</div>
         </div>
       </div>
 
@@ -422,9 +422,9 @@ function AICoach({ logs }) {
         {[{k:'coach',label:'AI Coaching'},{k:'burnout',label:'Burnout Check'}].map(t => (
           <button key={t.k} onClick={() => setActiveTab(t.k)} style={{
             padding:'6px 14px', borderRadius:20, border:'1px solid',
-            borderColor: activeTab===t.k ? 'rgba(139,92,246,0.3)' : 'rgba(200,210,240,0.5)',
-            background: activeTab===t.k ? 'rgba(139,92,246,0.1)' : 'rgba(255,255,255,0.5)',
-            color: activeTab===t.k ? '#8B5CF6' : '#9ca3af',
+            borderColor: activeTab===t.k ? 'rgba(139,92,246,0.3)' : '#dce6f3',
+            background: activeTab===t.k ? 'rgba(139,92,246,0.1)' : '#ffffff',
+            color: activeTab===t.k ? '#8B5CF6' : '#6d7e99',
             fontSize:12, fontWeight: activeTab===t.k ? 600 : 400,
             cursor:'pointer', fontFamily:'inherit',
           }}>{t.label}</button>
@@ -436,7 +436,7 @@ function AICoach({ logs }) {
           {!coaching && !loading && (
             <div style={{ textAlign:'center', padding:'20px 0' }}>
               <div style={{ fontSize:36, marginBottom:10 }}>🧠</div>
-              <div style={{ fontSize:13, color:'#9ca3af', marginBottom:16, lineHeight:1.6 }}>
+              <div style={{ fontSize:13, color:'#6d7e99', marginBottom:16, lineHeight:1.6 }}>
                 AI จะวิเคราะห์ pattern การทำงานของคุณและให้คำแนะนำที่ตรงจุด
               </div>
               <button onClick={getCoaching} style={btnPrimary}>วิเคราะห์ผลงานของฉัน</button>
@@ -445,14 +445,14 @@ function AICoach({ logs }) {
           {loading && (
             <div style={{ textAlign:'center', padding:'24px 0' }}>
               <div style={{ fontSize:28, marginBottom:8 }}>⏳</div>
-              <div style={{ fontSize:13, color:'#6C63FF' }}>AI กำลังวิเคราะห์...</div>
+              <div style={{ fontSize:13, color:'#315CE0' }}>AI กำลังวิเคราะห์...</div>
             </div>
           )}
           {coaching && (
             <div>
               <div style={resultBox}>
-                <div style={{ fontSize:9, fontWeight:700, color:'#6C63FF', letterSpacing:1, marginBottom:10 }}>AI COACHING RESULT</div>
-                <div style={{ fontSize:13, color:'#1a1a2e', lineHeight:1.9, whiteSpace:'pre-wrap' }}>{coaching}</div>
+                <div style={{ fontSize:9, fontWeight:700, color:'#315CE0', letterSpacing:1, marginBottom:10 }}>AI COACHING RESULT</div>
+                <div style={{ fontSize:13, color:'#142443', lineHeight:1.9, whiteSpace:'pre-wrap' }}>{coaching}</div>
               </div>
               <div style={{ display:'flex', gap:8, marginTop:10 }}>
                 <button onClick={getCoaching} style={{ ...btnGhost, fontSize:12, padding:'7px 14px' }}>วิเคราะห์ใหม่</button>
@@ -465,11 +465,11 @@ function AICoach({ logs }) {
 
       {activeTab === 'burnout' && (
         <div>
-          <div style={{ background:'rgba(255,255,255,0.5)', border:'1px solid rgba(255,255,255,0.9)', borderRadius:16, padding:20, textAlign:'center', marginBottom:14 }}>
+          <div style={{ background:'#ffffff', border:'1px solid #dce6f3', borderRadius:16, padding:20, textAlign:'center', marginBottom:14 }}>
             <div style={{ fontSize:48, marginBottom:8 }}>{b.emoji}</div>
-            <div style={{ fontSize:13, color:'#9ca3af', marginBottom:6 }}>Burnout Risk Score</div>
+            <div style={{ fontSize:13, color:'#6d7e99', marginBottom:6 }}>Burnout Risk Score</div>
             <div style={{ fontSize:40, fontWeight:800, color:b.color, lineHeight:1 }}>
-              {b.score}<span style={{ fontSize:20, fontWeight:400, color:'#9ca3af' }}>/100</span>
+              {b.score}<span style={{ fontSize:20, fontWeight:400, color:'#6d7e99' }}>/100</span>
             </div>
             <div style={{ display:'inline-block', marginTop:8, background:b.color+'15', border:'1px solid '+b.color+'30', color:b.color, fontSize:13, fontWeight:700, padding:'4px 14px', borderRadius:20 }}>
               {b.label}
@@ -486,10 +486,10 @@ function AICoach({ logs }) {
               { label:'วันที่ทำงาน',   value:b.days7,   unit:'วัน', warn:b.days7 >= 6   },
               { label:'เฉลี่ย/วัน',    value:b.avgH,    unit:'ชม.', warn:b.avgH > 8     },
             ].map((s, i) => (
-              <div key={i} style={{ background:'rgba(255,255,255,0.55)', border:'1px solid '+(s.warn?'rgba(245,158,11,0.25)':'rgba(255,255,255,0.85)'), borderRadius:12, padding:'11px 13px' }}>
-                <div style={{ fontSize:10, color:'#9ca3af', marginBottom:3 }}>{s.label}</div>
-                <div style={{ fontSize:18, fontWeight:700, color:s.warn?'#D97706':'#1a1a2e' }}>
-                  {s.value}<span style={{ fontSize:11, color:'#9ca3af', marginLeft:2 }}>{s.unit}</span>
+              <div key={i} style={{ background:'#ffffff', border:'1px solid '+(s.warn?'rgba(245,158,11,0.25)':'#ffffff'), borderRadius:12, padding:'11px 13px' }}>
+                <div style={{ fontSize:10, color:'#6d7e99', marginBottom:3 }}>{s.label}</div>
+                <div style={{ fontSize:18, fontWeight:700, color:s.warn?'#D97706':'#142443' }}>
+                  {s.value}<span style={{ fontSize:11, color:'#6d7e99', marginLeft:2 }}>{s.unit}</span>
                   {s.warn && <span style={{ fontSize:11, marginLeft:4 }}>⚠️</span>}
                 </div>
               </div>
@@ -498,7 +498,7 @@ function AICoach({ logs }) {
 
           <div style={{ background:b.color+'10', border:'1px solid '+b.color+'20', borderRadius:12, padding:'13px 15px' }}>
             <div style={{ fontSize:10, fontWeight:700, color:b.color, letterSpacing:1, marginBottom:6 }}>RECOMMENDATION</div>
-            <div style={{ fontSize:12, color:'#6b7099', lineHeight:1.7 }}>{adviceMap[b.level]}</div>
+            <div style={{ fontSize:12, color:'#596d87', lineHeight:1.7 }}>{adviceMap[b.level]}</div>
           </div>
         </div>
       )}
@@ -542,8 +542,8 @@ function AutoCategorize() {
       <div style={{ display:'flex', alignItems:'flex-start', gap:12, marginBottom:16 }}>
         <div style={{ width:42, height:42, borderRadius:12, background:'rgba(16,185,129,0.1)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:20, flexShrink:0 }}>🏷️</div>
         <div>
-          <div style={{ fontSize:15, fontWeight:700, color:'#1a1a2e', marginBottom:3 }}>Smart Auto-Categorize</div>
-          <div style={{ fontSize:12, color:'#9ca3af' }}>AI จัดหมวดหมู่งานให้อัตโนมัติ พร้อมประมาณเวลาและแท็ก</div>
+          <div style={{ fontSize:15, fontWeight:700, color:'#142443', marginBottom:3 }}>Smart Auto-Categorize</div>
+          <div style={{ fontSize:12, color:'#6d7e99' }}>AI จัดหมวดหมู่งานให้อัตโนมัติ พร้อมประมาณเวลาและแท็ก</div>
         </div>
       </div>
 
@@ -563,33 +563,33 @@ function AutoCategorize() {
 
       {result && (
         <div style={resultBox}>
-          <div style={{ fontSize:9, fontWeight:700, color:'#6C63FF', letterSpacing:1, marginBottom:12 }}>AI RESULT</div>
+          <div style={{ fontSize:9, fontWeight:700, color:'#315CE0', letterSpacing:1, marginBottom:12 }}>AI RESULT</div>
           <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:10, marginBottom:12 }}>
-            <div style={{ background:'rgba(255,255,255,0.6)', borderRadius:10, padding:'10px 12px' }}>
-              <div style={{ fontSize:10, color:'#9ca3af', marginBottom:4 }}>หมวดหมู่</div>
+            <div style={{ background:'#ffffff', borderRadius:10, padding:'10px 12px' }}>
+              <div style={{ fontSize:10, color:'#6d7e99', marginBottom:4 }}>หมวดหมู่</div>
               <span style={{ background:cat?.bg, color:cat?.color, fontSize:12, fontWeight:700, padding:'3px 10px', borderRadius:20 }}>
                 {cat?.icon} {cat?.label}
               </span>
-              <div style={{ fontSize:10, color:'#9ca3af', marginTop:4 }}>ความมั่นใจ {result.confidence}%</div>
+              <div style={{ fontSize:10, color:'#6d7e99', marginTop:4 }}>ความมั่นใจ {result.confidence}%</div>
             </div>
-            <div style={{ background:'rgba(255,255,255,0.6)', borderRadius:10, padding:'10px 12px' }}>
-              <div style={{ fontSize:10, color:'#9ca3af', marginBottom:4 }}>เวลาโดยประมาณ</div>
-              <div style={{ fontSize:18, fontWeight:700, color:'#6C63FF' }}>{result.estimatedHours} ชม.</div>
-              <div style={{ fontSize:10, color:priorityColor[result.priority]||'#9ca3af', marginTop:4, fontWeight:600 }}>
+            <div style={{ background:'#ffffff', borderRadius:10, padding:'10px 12px' }}>
+              <div style={{ fontSize:10, color:'#6d7e99', marginBottom:4 }}>เวลาโดยประมาณ</div>
+              <div style={{ fontSize:18, fontWeight:700, color:'#315CE0' }}>{result.estimatedHours} ชม.</div>
+              <div style={{ fontSize:10, color:priorityColor[result.priority]||'#6d7e99', marginTop:4, fontWeight:600 }}>
                 Priority: {priorityLabel[result.priority]||result.priority}
               </div>
             </div>
           </div>
           <div style={{ marginBottom:10 }}>
-            <div style={{ fontSize:10, color:'#9ca3af', marginBottom:4 }}>เหตุผล</div>
-            <div style={{ fontSize:12, color:'#6b7099', lineHeight:1.6 }}>{result.reason}</div>
+            <div style={{ fontSize:10, color:'#6d7e99', marginBottom:4 }}>เหตุผล</div>
+            <div style={{ fontSize:12, color:'#596d87', lineHeight:1.6 }}>{result.reason}</div>
           </div>
           {result.suggestedTags?.length > 0 && (
             <div>
-              <div style={{ fontSize:10, color:'#9ca3af', marginBottom:6 }}>แท็กที่แนะนำ</div>
+              <div style={{ fontSize:10, color:'#6d7e99', marginBottom:6 }}>แท็กที่แนะนำ</div>
               <div style={{ display:'flex', gap:5, flexWrap:'wrap' }}>
                 {result.suggestedTags.map((t, i) => (
-                  <span key={i} style={{ background:'rgba(108,99,255,0.1)', border:'1px solid rgba(108,99,255,0.2)', color:'#6C63FF', fontSize:11, padding:'2px 8px', borderRadius:20 }}>#{t}</span>
+                  <span key={i} style={{ background:'rgba(49,92,224,0.1)', border:'1px solid rgba(49,92,224,0.2)', color:'#315CE0', fontSize:11, padding:'2px 8px', borderRadius:20 }}>#{t}</span>
                 ))}
               </div>
             </div>
@@ -614,17 +614,17 @@ export default function AIAssistantPage({ logs, onLogCreated }) {
   return (
     <div>
       <div style={{ marginBottom:20 }}>
-        <div style={{ fontSize:20, fontWeight:700, color:'#1a1a2e' }}>AI Assistant</div>
-        <div style={{ fontSize:12, color:'#9ca3af', marginTop:2 }}>เครื่องมือ AI ที่ช่วยให้การบันทึกงานง่ายขึ้น</div>
+        <div style={{ fontSize:20, fontWeight:700, color:'#142443' }}>AI Assistant</div>
+        <div style={{ fontSize:12, color:'#6d7e99', marginTop:2 }}>เครื่องมือ AI ที่ช่วยให้การบันทึกงานง่ายขึ้น</div>
       </div>
 
       <div style={{ display:'flex', gap:8, flexWrap:'wrap', marginBottom:20 }}>
         {features.map((f, i) => (
-          <div key={i} style={{ display:'flex', alignItems:'center', gap:7, background:'rgba(255,255,255,0.6)', border:'1px solid rgba(255,255,255,0.9)', borderRadius:20, padding:'6px 13px', boxShadow:'0 2px 8px rgba(100,110,200,0.06)' }}>
+          <div key={i} style={{ display:'flex', alignItems:'center', gap:7, background:'#ffffff', border:'1px solid #dce6f3', borderRadius:20, padding:'6px 13px', boxShadow:'0 2px 8px rgba(38,75,134,0.06)' }}>
             <span style={{ fontSize:14 }}>{f.icon}</span>
             <div>
-              <div style={{ fontSize:12, fontWeight:600, color:'#1a1a2e', lineHeight:1.2 }}>{f.label}</div>
-              <div style={{ fontSize:10, color:'#9ca3af' }}>{f.desc}</div>
+              <div style={{ fontSize:12, fontWeight:600, color:'#142443', lineHeight:1.2 }}>{f.label}</div>
+              <div style={{ fontSize:10, color:'#6d7e99' }}>{f.desc}</div>
             </div>
           </div>
         ))}

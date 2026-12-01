@@ -44,16 +44,16 @@ export default function Page() {
   if (status === 'loading') return (
     <div style={{
       minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center',
-      background: 'linear-gradient(160deg,#F0ECFF,#E8F4FF,#F0FFF8)',
-      fontFamily: 'Inter,sans-serif', fontSize: 14, color: '#6C63FF',
+      background: 'radial-gradient(ellipse at 93% 0%, #dbeaff 0, transparent 44rem), linear-gradient(135deg, #edf2ff 0%, #f4f8fd 54%, #eff8fc 100%)',
+      fontFamily: 'inherit', fontSize: 14, color: '#315CE0',
     }}>✨ กำลังโหลด StayScape...</div>
   )
 
   if (status === 'auth') return (
     <div style={{
       minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center',
-      background: 'linear-gradient(160deg,#F0ECFF,#E8F4FF,#F0FFF8)',
-      fontFamily: 'Inter,sans-serif', fontSize: 14, color: '#9ca3af',
+      background: 'radial-gradient(ellipse at 93% 0%, #dbeaff 0, transparent 44rem), linear-gradient(135deg, #edf2ff 0%, #f4f8fd 54%, #eff8fc 100%)',
+      fontFamily: 'inherit', fontSize: 14, color: '#596d87',
     }}>กำลังไปหน้า Login...</div>
   )
 

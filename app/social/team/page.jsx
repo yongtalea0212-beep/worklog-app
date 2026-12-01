@@ -72,22 +72,21 @@ export default function TeamPage() {
 }
 
 const CSS = `
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-  .tm-root { min-height:100vh; background:#f6f8fb; font-family:'Inter',sans-serif; color:#0f172a; padding:28px 16px; }
+  .tm-root { min-height:100vh; background:#eff5fc; font-family: inherit; color:#142443; padding:28px 16px; }
   .tm-wrap { max-width:680px; margin:0 auto; }
-  .tm-back { background:none; border:none; color:#2563EB; font-weight:600; font-size:13px; cursor:pointer; font-family:inherit; padding:0; margin-bottom:10px; }
+  .tm-back { background:none; border:none; color:#315CE0; font-weight:600; font-size:13px; cursor:pointer; font-family:inherit; padding:0; margin-bottom:10px; }
   .tm-title { font-size:22px; font-weight:800; margin:0; letter-spacing:-.4px; }
-  .tm-sub { font-size:12.5px; color:#94a3b8; margin:4px 0 16px; }
+  .tm-sub { font-size:12.5px; color:#6d7e99; margin:4px 0 16px; }
   .tm-msg { font-size:12.5px; color:#059669; margin-bottom:12px; }
-  .tm-state { padding:36px; text-align:center; color:#94a3b8; font-size:13px; }
-  .tm-card { background:#fff; border:1px solid #eef2f7; border-radius:14px; overflow:hidden; box-shadow:0 1px 2px rgba(15,23,42,.04); }
+  .tm-state { padding:36px; text-align:center; color:#6d7e99; font-size:13px; }
+  .tm-card { background:#fff; border:1px solid #dce6f3; border-radius:14px; overflow:hidden; box-shadow:0 1px 2px rgba(15,23,42,.04); }
   .tm-table { width:100%; border-collapse:collapse; font-size:13px; }
-  .tm-table th { text-align:left; padding:12px 14px; font-size:11px; font-weight:700; color:#94a3b8; text-transform:uppercase; border-bottom:1px solid #eef2f7; }
-  .tm-table td { padding:12px 14px; border-bottom:1px solid #f6f8fb; }
-  .tm-email { color:#64748b; }
-  .tm-you { font-size:10px; background:#eff4ff; color:#2563EB; padding:2px 7px; border-radius:6px; font-weight:700; margin-left:4px; }
-  .tm-sel { padding:6px 10px; border:1.5px solid #e2e8f0; border-radius:8px; font-size:12.5px; font-family:inherit; background:#fff; cursor:pointer; }
-  .tm-role { font-size:11.5px; font-weight:700; padding:3px 10px; border-radius:7px; background:#f1f5f9; color:#475569; }
+  .tm-table th { text-align:left; padding:12px 14px; font-size:11px; font-weight:700; color:#6d7e99; text-transform:uppercase; border-bottom:1px solid #dce6f3; }
+  .tm-table td { padding:12px 14px; border-bottom:1px solid #eff5fc; }
+  .tm-email { color:#596d87; }
+  .tm-you { font-size:10px; background:#eaf0ff; color:#315CE0; padding:2px 7px; border-radius:6px; font-weight:700; margin-left:4px; }
+  .tm-sel { padding:6px 10px; border:1.5px solid #dce6f3; border-radius:8px; font-size:12.5px; font-family:inherit; background:#fff; cursor:pointer; }
+  .tm-role { font-size:11.5px; font-weight:700; padding:3px 10px; border-radius:7px; background:#eaf0fb; color:#3b4e6c; }
   .tm-role.r-super_admin { background:#ede9fe; color:#7c3aed; }
-  .tm-role.r-org_admin { background:#eff4ff; color:#2563EB; }
+  .tm-role.r-org_admin { background:#eaf0ff; color:#315CE0; }
 `

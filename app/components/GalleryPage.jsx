@@ -153,21 +153,21 @@ const GALLERY_CSS = `
   gap: 14px;
 }
 .gal-card {
-  background: rgba(255,255,255,0.65);
+  background: #ffffff;
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255,255,255,0.9);
+  border: 1px solid #dce6f3;
   border-radius: 16px;
   overflow: hidden;
   cursor: pointer;
   transition: all 0.2s;
-  box-shadow: 0 2px 12px rgba(100,110,200,0.08);
+  box-shadow: 0 2px 12px rgba(38,75,134,0.08);
   position: relative;
 }
 .gal-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 12px 32px rgba(100,110,200,0.16);
-  border-color: rgba(108,99,255,0.25);
+  box-shadow: 0 12px 32px rgba(38,75,134,0.16);
+  border-color: rgba(49,92,224,0.25);
 }
 .gal-card:hover .gal-actions {
   opacity: 1;
@@ -177,7 +177,7 @@ const GALLERY_CSS = `
   aspect-ratio: 1;
   object-fit: cover;
   display: block;
-  background: rgba(108,99,255,0.06);
+  background: rgba(49,92,224,0.06);
 }
 .gal-actions {
   position: absolute;
@@ -191,8 +191,8 @@ const GALLERY_CSS = `
 .gal-action-btn {
   width: 30px; height: 30px;
   border-radius: 8px;
-  background: rgba(255,255,255,0.92);
-  border: 1px solid rgba(255,255,255,0.98);
+  background: #ffffff;
+  border: 1px solid #dce6f3;
   display: flex; align-items: center; justify-content: center;
   font-size: 13px; cursor: pointer;
   box-shadow: 0 2px 8px rgba(0,0,0,0.1);
@@ -200,22 +200,22 @@ const GALLERY_CSS = `
 }
 .gal-action-btn:hover { transform: scale(1.1); }
 .gal-drop-zone {
-  border: 2px dashed rgba(108,99,255,0.3);
+  border: 2px dashed rgba(49,92,224,0.3);
   border-radius: 20px;
   padding: 32px 20px;
   text-align: center;
-  background: rgba(108,99,255,0.03);
+  background: rgba(49,92,224,0.03);
   cursor: pointer;
   transition: all 0.2s;
   margin-bottom: 20px;
 }
 .gal-drop-zone:hover,
 .gal-drop-zone.drag-over {
-  border-color: rgba(108,99,255,0.6);
-  background: rgba(108,99,255,0.07);
+  border-color: rgba(49,92,224,0.6);
+  background: rgba(49,92,224,0.07);
 }
 .gal-skeleton {
-  background: linear-gradient(90deg, rgba(255,255,255,0.4) 25%, rgba(255,255,255,0.7) 50%, rgba(255,255,255,0.4) 75%);
+  background: linear-gradient(90deg, rgba(255,255,255,0.4) 25%, #ffffff 50%, rgba(255,255,255,0.4) 75%);
   background-size: 200% 100%;
   animation: shimmer 1.4s infinite;
   border-radius: 12px;
@@ -249,12 +249,12 @@ const GALLERY_CSS = `
 }
 .prog-bar {
   height: 4px; border-radius: 2px;
-  background: rgba(108,99,255,0.15);
+  background: rgba(49,92,224,0.15);
   overflow: hidden; margin-top: 8px;
 }
 .prog-fill {
   height: 100%; border-radius: 2px;
-  background: linear-gradient(90deg, #6C63FF, #9B8FFF);
+  background: linear-gradient(90deg,#536ee3,#62b6f4);
   transition: width 0.3s ease;
 }
 @keyframes fadeIn { from{opacity:0} to{opacity:1} }
@@ -268,9 +268,9 @@ function SkeletonGrid() {
   return (
     <div className="gal-grid">
       {Array.from({ length: 8 }).map((_, i) => (
-        <div key={i} style={{ borderRadius:16, overflow:'hidden', boxShadow:'0 2px 12px rgba(100,110,200,0.08)' }}>
+        <div key={i} style={{ borderRadius:16, overflow:'hidden', boxShadow:'0 2px 12px rgba(38,75,134,0.08)' }}>
           <div className="gal-skeleton" style={{ width:'100%', aspectRatio:'1', borderRadius:0 }}/>
-          <div style={{ padding:'10px 12px', background:'rgba(255,255,255,0.65)' }}>
+          <div style={{ padding:'10px 12px', background:'#ffffff' }}>
             <div className="gal-skeleton" style={{ height:10, width:'70%', marginBottom:6 }}/>
             <div className="gal-skeleton" style={{ height:8, width:'40%' }}/>
           </div>
@@ -319,7 +319,7 @@ function PreviewModal({ file, onClose, onDelete }) {
         <div style={{ marginTop:14, background:'rgba(255,255,255,0.1)', backdropFilter:'blur(20px)', WebkitBackdropFilter:'blur(20px)', border:'1px solid rgba(255,255,255,0.15)', borderRadius:14, padding:'12px 16px', display:'flex', alignItems:'center', gap:12, flexWrap:'wrap' }}>
           <div style={{ flex:1 }}>
             <div style={{ fontSize:14, fontWeight:600, color:'white', marginBottom:2 }}>{file.filename}</div>
-            <div style={{ fontSize:11, color:'rgba(255,255,255,0.6)' }}>
+            <div style={{ fontSize:11, color:'#ffffff' }}>
               {formatDate(file.uploadedAt)} · {formatBytes(file.size)}
               <span style={{ marginLeft:8, background:cat.color+'30', color:cat.color, fontSize:10, padding:'1px 7px', borderRadius:20, fontWeight:600 }}>{cat.label}</span>
             </div>
@@ -327,7 +327,7 @@ function PreviewModal({ file, onClose, onDelete }) {
           {file.aiTags?.length > 0 && (
             <div style={{ display:'flex', gap:4, flexWrap:'wrap' }}>
               {file.aiTags.map((t,i) => (
-                <span key={i} style={{ background:'rgba(108,99,255,0.3)', color:'white', fontSize:10, padding:'2px 7px', borderRadius:20 }}>#{t}</span>
+                <span key={i} style={{ background:'rgba(49,92,224,0.3)', color:'white', fontSize:10, padding:'2px 7px', borderRadius:20 }}>#{t}</span>
               ))}
             </div>
           )}
@@ -355,9 +355,9 @@ function GalleryCard({ file, onPreview, onDelete }) {
       {isVid ? (
         <div style={{ width:'100%', aspectRatio:'1', background:'rgba(6,182,212,0.08)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:36 }}>🎬</div>
       ) : imgError ? (
-        <div style={{ width:'100%', aspectRatio:'1', background:'rgba(108,99,255,0.06)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:32, flexDirection:'column', gap:6 }}>
+        <div style={{ width:'100%', aspectRatio:'1', background:'rgba(49,92,224,0.06)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:32, flexDirection:'column', gap:6 }}>
           <span>🖼️</span>
-          <span style={{ fontSize:10, color:'#9ca3af' }}>ไม่สามารถโหลดรูปได้</span>
+          <span style={{ fontSize:10, color:'#6d7e99' }}>ไม่สามารถโหลดรูปได้</span>
         </div>
       ) : (
         <img
@@ -383,17 +383,17 @@ function GalleryCard({ file, onPreview, onDelete }) {
 
       {/* Info */}
       <div style={{ padding:'10px 12px' }}>
-        <div style={{ fontSize:12, fontWeight:600, color:'#1a1a2e', marginBottom:4, overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }} title={file.filename}>
+        <div style={{ fontSize:12, fontWeight:600, color:'#142443', marginBottom:4, overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }} title={file.filename}>
           {file.filename}
         </div>
         <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', gap:6 }}>
           <span style={{ background:cat.color+'15', color:cat.color, fontSize:9, fontWeight:700, padding:'1px 7px', borderRadius:20, letterSpacing:0.3 }}>{cat.label}</span>
-          <span style={{ fontSize:10, color:'#9ca3af' }}>{formatBytes(file.size)}</span>
+          <span style={{ fontSize:10, color:'#6d7e99' }}>{formatBytes(file.size)}</span>
         </div>
         {file.aiTags?.length > 0 && (
           <div style={{ display:'flex', gap:3, flexWrap:'wrap', marginTop:5 }}>
             {file.aiTags.slice(0,3).map((t,i) => (
-              <span key={i} style={{ background:'rgba(108,99,255,0.08)', color:'#6C63FF', fontSize:9, padding:'1px 6px', borderRadius:20 }}>#{t}</span>
+              <span key={i} style={{ background:'rgba(49,92,224,0.08)', color:'#315CE0', fontSize:9, padding:'1px 6px', borderRadius:20 }}>#{t}</span>
             ))}
           </div>
         )}
@@ -425,14 +425,14 @@ function UploadDropzone({ onUpload, uploading, progress, uploadCategory, setUplo
     <div>
       {/* Category selector */}
       <div style={{ display:'flex', alignItems:'center', gap:10, marginBottom:12, flexWrap:'wrap' }}>
-        <span style={{ fontSize:11, fontWeight:600, color:'#9ca3af', letterSpacing:0.5 }}>อัปโหลดไปยังหมวด:</span>
+        <span style={{ fontSize:11, fontWeight:600, color:'#6d7e99', letterSpacing:0.5 }}>อัปโหลดไปยังหมวด:</span>
         <div style={{ display:'flex', gap:5, flexWrap:'wrap' }}>
           {CATS.filter(c => c.id !== 'all').map(cat => (
             <button key={cat.id} onClick={() => setUploadCategory(cat.id)} style={{
               padding:'4px 11px', borderRadius:20, border:'1px solid',
-              borderColor: uploadCategory === cat.id ? cat.color + '60' : 'rgba(200,210,240,0.5)',
-              background: uploadCategory === cat.id ? cat.color + '12' : 'rgba(255,255,255,0.5)',
-              color: uploadCategory === cat.id ? cat.color : '#9ca3af',
+              borderColor: uploadCategory === cat.id ? cat.color + '60' : '#dce6f3',
+              background: uploadCategory === cat.id ? cat.color + '12' : '#ffffff',
+              color: uploadCategory === cat.id ? cat.color : '#6d7e99',
               fontSize:11, fontWeight: uploadCategory === cat.id ? 700 : 400,
               cursor:'pointer', fontFamily:'inherit', transition:'all .15s',
             }}>{cat.label}</button>
@@ -450,10 +450,10 @@ function UploadDropzone({ onUpload, uploading, progress, uploadCategory, setUplo
         style={{ opacity: uploading ? 0.7 : 1, cursor: uploading ? 'default' : 'pointer' }}
       >
         <div style={{ fontSize:36, marginBottom:10 }}>{uploading ? '⏳' : '☁️'}</div>
-        <div style={{ fontSize:14, fontWeight:600, color:'#1a1a2e', marginBottom:5 }}>
+        <div style={{ fontSize:14, fontWeight:600, color:'#142443', marginBottom:5 }}>
           {uploading ? 'กำลังอัปโหลด...' : 'ลากไฟล์มาวางตรงนี้'}
         </div>
-        <div style={{ fontSize:12, color:'#9ca3af', marginBottom: uploading ? 10 : 0 }}>
+        <div style={{ fontSize:12, color:'#6d7e99', marginBottom: uploading ? 10 : 0 }}>
           {uploading ? 'รอสักครู่...' : 'หรือคลิกเพื่อเลือกไฟล์ · JPG, PNG, GIF, MP4, MOV'}
         </div>
         {uploading && (
@@ -464,7 +464,7 @@ function UploadDropzone({ onUpload, uploading, progress, uploadCategory, setUplo
         {!uploading && (
           <button onClick={e => { e.stopPropagation(); fileRef.current?.click() }} style={{
             marginTop:12, padding:'7px 18px',
-            background:'linear-gradient(135deg,#6C63FF,#9B8FFF)',
+            background:'linear-gradient(135deg,#376fea,#3d59d8 75%,#635bdc)',
             border:'none', borderRadius:9, color:'white',
             fontSize:12, fontWeight:600, cursor:'pointer', fontFamily:'inherit',
           }}>เลือกไฟล์</button>
@@ -617,12 +617,12 @@ export default function GalleryPage({ logs }) {
       <div style={{ marginBottom:20 }}>
         <div style={{ display:'flex', alignItems:'flex-start', justifyContent:'space-between', flexWrap:'wrap', gap:12 }}>
           <div>
-            <div style={{ fontSize:20, fontWeight:700, color:'#1a1a2e' }}>Gallery</div>
-            <div style={{ fontSize:12, color:'#9ca3af', marginTop:2 }}>
+            <div style={{ fontSize:20, fontWeight:700, color:'#142443' }}>Gallery</div>
+            <div style={{ fontSize:12, color:'#6d7e99', marginTop:2 }}>
               {files.length} ไฟล์ · {formatBytes(totalSize)} · {imageCount} รูป · {videoCount} วิดีโอ
             </div>
           </div>
-          <button onClick={loadFiles} style={{ padding:'7px 14px', background:'rgba(255,255,255,0.6)', border:'1px solid rgba(200,210,240,0.5)', borderRadius:9, fontSize:12, color:'#6b7099', cursor:'pointer', fontFamily:'inherit' }}>
+          <button onClick={loadFiles} style={{ padding:'7px 14px', background:'#ffffff', border:'1px solid #dce6f3', borderRadius:9, fontSize:12, color:'#596d87', cursor:'pointer', fontFamily:'inherit' }}>
             🔄 รีเฟรช
           </button>
         </div>
@@ -638,13 +638,13 @@ export default function GalleryPage({ logs }) {
       {/* Stats row */}
       <div style={{ display:'grid', gridTemplateColumns:'repeat(4,1fr)', gap:10, marginBottom:16 }}>
         {[
-          { icon:'🖼️', label:'รูปภาพ',  value:imageCount,          color:'#6C63FF' },
+          { icon:'🖼️', label:'รูปภาพ',  value:imageCount,          color:'#315CE0' },
           { icon:'🎬', label:'วิดีโอ',   value:videoCount,          color:'#06B6D4' },
           { icon:'💾', label:'ขนาดรวม', value:formatBytes(totalSize), color:'#10B981' },
           { icon:'📁', label:'ไฟล์ทั้งหมด', value:files.length,    color:'#F59E0B' },
         ].map((s, i) => (
-          <div key={i} style={{ background:'rgba(255,255,255,0.65)', backdropFilter:'blur(20px)', WebkitBackdropFilter:'blur(20px)', border:'1px solid rgba(255,255,255,0.9)', borderRadius:14, padding:'12px 14px', boxShadow:'0 2px 10px rgba(100,110,200,0.07)' }}>
-            <div style={{ fontSize:11, color:'#9ca3af', marginBottom:5 }}>{s.icon} {s.label}</div>
+          <div key={i} style={{ background:'#ffffff', backdropFilter:'blur(20px)', WebkitBackdropFilter:'blur(20px)', border:'1px solid #dce6f3', borderRadius:14, padding:'12px 14px', boxShadow:'0 2px 10px rgba(38,75,134,0.07)' }}>
+            <div style={{ fontSize:11, color:'#6d7e99', marginBottom:5 }}>{s.icon} {s.label}</div>
             <div style={{ fontSize:18, fontWeight:700, color:s.color }}>{s.value}</div>
           </div>
         ))}
@@ -663,22 +663,22 @@ export default function GalleryPage({ logs }) {
       <div style={{ display:'flex', alignItems:'center', gap:10, marginBottom:14, flexWrap:'wrap' }}>
         {/* Search */}
         <div style={{ flex:1, minWidth:180, position:'relative' }}>
-          <span style={{ position:'absolute', left:11, top:'50%', transform:'translateY(-50%)', fontSize:13, color:'#9ca3af' }}>🔍</span>
+          <span style={{ position:'absolute', left:11, top:'50%', transform:'translateY(-50%)', fontSize:13, color:'#6d7e99' }}>🔍</span>
           <input
             value={search}
             onChange={e => setSearch(e.target.value)}
             placeholder="ค้นหาชื่อไฟล์หรือแท็ก..."
-            style={{ width:'100%', padding:'8px 12px 8px 32px', background:'rgba(255,255,255,0.6)', border:'1px solid rgba(200,210,240,0.5)', borderRadius:10, fontSize:12, color:'#1a1a2e', fontFamily:'inherit', outline:'none', boxSizing:'border-box' }}
+            style={{ width:'100%', padding:'8px 12px 8px 32px', background:'#ffffff', border:'1px solid #dce6f3', borderRadius:10, fontSize:12, color:'#142443', fontFamily:'inherit', outline:'none', boxSizing:'border-box' }}
           />
         </div>
 
         {/* Sort */}
-        <select value={sort} onChange={e => setSort(e.target.value)} style={{ padding:'8px 12px', background:'rgba(255,255,255,0.6)', border:'1px solid rgba(200,210,240,0.5)', borderRadius:10, fontSize:12, color:'#6b7099', fontFamily:'inherit', outline:'none' }}>
+        <select value={sort} onChange={e => setSort(e.target.value)} style={{ padding:'8px 12px', background:'#ffffff', border:'1px solid #dce6f3', borderRadius:10, fontSize:12, color:'#596d87', fontFamily:'inherit', outline:'none' }}>
           {SORT_OPTIONS.map(s => <option key={s.id} value={s.id}>{s.label}</option>)}
         </select>
 
         {/* Count */}
-        <div style={{ fontSize:12, color:'#9ca3af', flexShrink:0 }}>{filtered.length} ไฟล์</div>
+        <div style={{ fontSize:12, color:'#6d7e99', flexShrink:0 }}>{filtered.length} ไฟล์</div>
       </div>
 
       {/* Category filter */}
@@ -687,9 +687,9 @@ export default function GalleryPage({ logs }) {
           const count = cat.id === 'all' ? files.length : files.filter(f => f.category === cat.id).length
           return (
             <button key={cat.id} onClick={() => setFilter(cat.id)} className="pill-tab" style={{
-              borderColor: filter === cat.id ? cat.color + '50' : 'rgba(200,210,240,0.5)',
-              background: filter === cat.id ? cat.color + '12' : 'rgba(255,255,255,0.5)',
-              color: filter === cat.id ? cat.color : '#9ca3af',
+              borderColor: filter === cat.id ? cat.color + '50' : '#dce6f3',
+              background: filter === cat.id ? cat.color + '12' : '#ffffff',
+              color: filter === cat.id ? cat.color : '#6d7e99',
             }}>
               {cat.label} {count > 0 && <span style={{ opacity:0.7, fontSize:10 }}>({count})</span>}
             </button>
@@ -703,18 +703,18 @@ export default function GalleryPage({ logs }) {
       ) : filtered.length === 0 ? (
         <div style={{
           textAlign:'center', padding:'60px 20px',
-          background:'rgba(255,255,255,0.5)', border:'1px solid rgba(255,255,255,0.9)',
-          borderRadius:22, boxShadow:'0 4px 20px rgba(100,110,200,0.07)',
+          background:'#ffffff', border:'1px solid #dce6f3',
+          borderRadius:22, boxShadow:'0 4px 20px rgba(38,75,134,0.07)',
         }}>
           <div style={{ fontSize:56, marginBottom:14 }}>🖼️</div>
-          <div style={{ fontSize:16, fontWeight:600, color:'#1a1a2e', marginBottom:6 }}>
+          <div style={{ fontSize:16, fontWeight:600, color:'#142443', marginBottom:6 }}>
             {search ? 'ไม่พบไฟล์ที่ตรงกับคำค้นหา' : files.length === 0 ? 'ยังไม่มีไฟล์ใน Gallery' : 'ไม่มีไฟล์ในหมวดนี้'}
           </div>
-          <div style={{ fontSize:13, color:'#9ca3af', marginBottom:20, lineHeight:1.6 }}>
+          <div style={{ fontSize:13, color:'#6d7e99', marginBottom:20, lineHeight:1.6 }}>
             {search ? 'ลองค้นหาด้วยคำอื่น หรือล้างตัวกรอง' : 'ลากรูปหรือวิดีโอมาวางในช่องด้านบน หรือกดปุ่ม "เลือกไฟล์"'}
           </div>
           {!search && (
-            <button onClick={() => document.querySelector('.gal-drop-zone')?.click()} style={{ padding:'9px 22px', background:'linear-gradient(135deg,#6C63FF,#9B8FFF)', border:'none', borderRadius:10, color:'white', fontSize:13, fontWeight:600, cursor:'pointer', fontFamily:'inherit', boxShadow:'0 4px 14px rgba(108,99,255,0.3)' }}>
+            <button onClick={() => document.querySelector('.gal-drop-zone')?.click()} style={{ padding:'9px 22px', background:'linear-gradient(135deg,#376fea,#3d59d8 75%,#635bdc)', border:'none', borderRadius:10, color:'white', fontSize:13, fontWeight:600, cursor:'pointer', fontFamily:'inherit', boxShadow:'0 4px 14px rgba(49,92,224,0.3)' }}>
               + อัปโหลดไฟล์แรก
             </button>
           )}
@@ -734,7 +734,7 @@ export default function GalleryPage({ logs }) {
 
       {/* Hint */}
       {files.length > 0 && (
-        <div style={{ marginTop:12, fontSize:11, color:'#9ca3af', textAlign:'center' }}>
+        <div style={{ marginTop:12, fontSize:11, color:'#6d7e99', textAlign:'center' }}>
           Hover บนรูปเพื่อดู actions · คลิกเพื่อ preview เต็มจอ
         </div>
       )}

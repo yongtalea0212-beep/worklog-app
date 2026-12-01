@@ -77,18 +77,18 @@ function IconPicker({ value, onChange }) {
     <div>
       <input type="text" placeholder="ค้นหา emoji..." value={search}
         onChange={e => setSearch(e.target.value)}
-        style={{ width:'100%', padding:'8px 12px', border:'1.5px solid rgba(108,99,255,0.2)', borderRadius:10, fontSize:13, fontFamily:'inherit', outline:'none', marginBottom:8, boxSizing:'border-box' }}
+        style={{ width:'100%', padding:'8px 12px', border:'1.5px solid rgba(49,92,224,0.2)', borderRadius:10, fontSize:13, fontFamily:'inherit', outline:'none', marginBottom:8, boxSizing:'border-box' }}
       />
       {!search && (
         <div style={{ display:'flex', gap:5, flexWrap:'wrap', marginBottom:8 }}>
           {Object.keys(ICON_GROUPS).map(g => (
-            <button key={g} onClick={() => setGroup(g)} style={{ padding:'3px 10px', borderRadius:20, fontSize:10, border:'1px solid', cursor:'pointer', fontFamily:'inherit', background: group===g ? 'rgba(108,99,255,0.1)' : 'transparent', borderColor: group===g ? 'rgba(108,99,255,0.3)' : 'rgba(200,210,240,0.4)', color: group===g ? '#6C63FF' : '#9ca3af' }}>{g}</button>
+            <button key={g} onClick={() => setGroup(g)} style={{ padding:'3px 10px', borderRadius:20, fontSize:10, border:'1px solid', cursor:'pointer', fontFamily:'inherit', background: group===g ? 'rgba(49,92,224,0.1)' : 'transparent', borderColor: group===g ? 'rgba(49,92,224,0.3)' : '#dce6f3', color: group===g ? '#315CE0' : '#6d7e99' }}>{g}</button>
           ))}
         </div>
       )}
       <div style={{ display:'grid', gridTemplateColumns:'repeat(8,1fr)', gap:4, maxHeight:180, overflowY:'auto' }}>
         {icons.map((icon, i) => (
-          <button key={i} onClick={() => onChange(icon)} style={{ fontSize:20, padding:5, border:'none', cursor:'pointer', borderRadius:8, background: value===icon ? 'rgba(108,99,255,0.15)' : 'transparent', outline: value===icon ? '2px solid rgba(108,99,255,0.4)' : 'none' }}>{icon}</button>
+          <button key={i} onClick={() => onChange(icon)} style={{ fontSize:20, padding:5, border:'none', cursor:'pointer', borderRadius:8, background: value===icon ? 'rgba(49,92,224,0.15)' : 'transparent', outline: value===icon ? '2px solid rgba(49,92,224,0.4)' : 'none' }}>{icon}</button>
         ))}
       </div>
     </div>
@@ -99,7 +99,7 @@ function IconPicker({ value, onChange }) {
 function CategoryForm({ initial, onSave, onCancel }) {
   const [label, setLabel]     = useState(initial?.label || '')
   const [icon, setIcon]       = useState(initial?.icon  || '🎨')
-  const [color, setColor]     = useState(initial?.color || '#6C63FF')
+  const [color, setColor]     = useState(initial?.color || '#315CE0')
   const [showIcons, setShowIcons] = useState(false)
 
   const bg = color + '20'
@@ -121,28 +121,28 @@ function CategoryForm({ initial, onSave, onCancel }) {
         <span style={{ fontSize:26 }}>{icon}</span>
         <div style={{ fontSize:13, fontWeight:700, color }}>{label || 'ชื่อหมวดหมู่'}</div>
       </div>
-      <label style={{ fontSize:12, fontWeight:600, color:'#4a5568', display:'block', marginBottom:5 }}>ชื่อหมวดหมู่ *</label>
+      <label style={{ fontSize:12, fontWeight:600, color:'#3b4e6c', display:'block', marginBottom:5 }}>ชื่อหมวดหมู่ *</label>
       <input type="text" placeholder="เช่น Graphic Design..." value={label} onChange={e => setLabel(e.target.value)}
-        style={{ width:'100%', padding:'9px 12px', border:'1.5px solid rgba(200,210,240,0.6)', borderRadius:10, fontSize:13, fontFamily:'inherit', outline:'none', marginBottom:12, boxSizing:'border-box' }}
+        style={{ width:'100%', padding:'9px 12px', border:'1.5px solid #dce6f3', borderRadius:10, fontSize:13, fontFamily:'inherit', outline:'none', marginBottom:12, boxSizing:'border-box' }}
       />
-      <label style={{ fontSize:12, fontWeight:600, color:'#4a5568', display:'block', marginBottom:5 }}>ไอคอน</label>
-      <button onClick={() => setShowIcons(s=>!s)} style={{ display:'flex', alignItems:'center', gap:8, padding:'7px 12px', border:'1.5px solid rgba(200,210,240,0.5)', borderRadius:10, background:'rgba(255,255,255,0.7)', fontSize:13, cursor:'pointer', fontFamily:'inherit', marginBottom:8 }}>
-        <span style={{ fontSize:18 }}>{icon}</span><span style={{ color:'#4a5568' }}>เปลี่ยนไอคอน</span><span style={{ color:'#9ca3af', fontSize:11 }}>{showIcons?'▲':'▼'}</span>
+      <label style={{ fontSize:12, fontWeight:600, color:'#3b4e6c', display:'block', marginBottom:5 }}>ไอคอน</label>
+      <button onClick={() => setShowIcons(s=>!s)} style={{ display:'flex', alignItems:'center', gap:8, padding:'7px 12px', border:'1.5px solid #dce6f3', borderRadius:10, background:'#ffffff', fontSize:13, cursor:'pointer', fontFamily:'inherit', marginBottom:8 }}>
+        <span style={{ fontSize:18 }}>{icon}</span><span style={{ color:'#3b4e6c' }}>เปลี่ยนไอคอน</span><span style={{ color:'#6d7e99', fontSize:11 }}>{showIcons?'▲':'▼'}</span>
       </button>
       {showIcons && (
-        <div style={{ marginBottom:12, background:'rgba(255,255,255,0.8)', border:'1px solid rgba(200,210,240,0.4)', borderRadius:12, padding:10 }}>
+        <div style={{ marginBottom:12, background:'#ffffff', border:'1px solid #dce6f3', borderRadius:12, padding:10 }}>
           <IconPicker value={icon} onChange={v => { setIcon(v); setShowIcons(false) }} />
         </div>
       )}
-      <label style={{ fontSize:12, fontWeight:600, color:'#4a5568', display:'block', marginBottom:6 }}>สี</label>
+      <label style={{ fontSize:12, fontWeight:600, color:'#3b4e6c', display:'block', marginBottom:6 }}>สี</label>
       <div style={{ display:'flex', gap:7, flexWrap:'wrap', marginBottom:14 }}>
         {PRESET_COLORS.map(p => (
           <button key={p.color} onClick={() => setColor(p.color)} style={{ width:26, height:26, borderRadius:8, background:p.color, border:'none', cursor:'pointer', outline: color===p.color ? `3px solid ${p.color}` : 'none', outlineOffset:2 }}/>
         ))}
       </div>
       <div style={{ display:'flex', gap:8 }}>
-        <button onClick={onCancel} style={{ flex:1, padding:'9px', border:'1.5px solid rgba(200,210,240,0.5)', borderRadius:10, background:'rgba(255,255,255,0.6)', fontSize:13, cursor:'pointer', fontFamily:'inherit', color:'#4a5568' }}>ยกเลิก</button>
-        <button onClick={save} disabled={!label.trim()} style={{ flex:2, padding:'9px', border:'none', borderRadius:10, background:'linear-gradient(135deg,#6C63FF,#9B8FFF)', color:'white', fontSize:13, fontWeight:700, cursor: label.trim()?'pointer':'default', fontFamily:'inherit', opacity: label.trim()?1:.5 }}>✓ บันทึก</button>
+        <button onClick={onCancel} style={{ flex:1, padding:'9px', border:'1.5px solid #dce6f3', borderRadius:10, background:'#ffffff', fontSize:13, cursor:'pointer', fontFamily:'inherit', color:'#3b4e6c' }}>ยกเลิก</button>
+        <button onClick={save} disabled={!label.trim()} style={{ flex:2, padding:'9px', border:'none', borderRadius:10, background:'linear-gradient(135deg,#376fea,#3d59d8 75%,#635bdc)', color:'white', fontSize:13, fontWeight:700, cursor: label.trim()?'pointer':'default', fontFamily:'inherit', opacity: label.trim()?1:.5 }}>✓ บันทึก</button>
       </div>
     </div>
   )
@@ -165,39 +165,39 @@ export default function CategoryManager({ onClose }) {
     <div>
       <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:14 }}>
         <div>
-          <div style={{ fontSize:16, fontWeight:700, color:'#1a1a2e' }}>จัดการหมวดหมู่</div>
-          <div style={{ fontSize:11, color:'#9ca3af' }}>{cats.length} หมวดหมู่</div>
+          <div style={{ fontSize:16, fontWeight:700, color:'#142443' }}>จัดการหมวดหมู่</div>
+          <div style={{ fontSize:11, color:'#6d7e99' }}>{cats.length} หมวดหมู่</div>
         </div>
         <div style={{ display:'flex', gap:7 }}>
-          <button onClick={() => setEditing('new')} style={{ padding:'7px 14px', background:'linear-gradient(135deg,#6C63FF,#9B8FFF)', border:'none', borderRadius:10, color:'white', fontSize:12, fontWeight:700, cursor:'pointer', fontFamily:'inherit' }}>+ เพิ่ม</button>
-          {onClose && <button onClick={onClose} style={{ padding:'7px 10px', border:'1px solid rgba(200,210,240,0.4)', borderRadius:10, background:'rgba(255,255,255,0.6)', fontSize:12, cursor:'pointer', fontFamily:'inherit', color:'#9ca3af' }}>✕</button>}
+          <button onClick={() => setEditing('new')} style={{ padding:'7px 14px', background:'linear-gradient(135deg,#376fea,#3d59d8 75%,#635bdc)', border:'none', borderRadius:10, color:'white', fontSize:12, fontWeight:700, cursor:'pointer', fontFamily:'inherit' }}>+ เพิ่ม</button>
+          {onClose && <button onClick={onClose} style={{ padding:'7px 10px', border:'1px solid #dce6f3', borderRadius:10, background:'#ffffff', fontSize:12, cursor:'pointer', fontFamily:'inherit', color:'#6d7e99' }}>✕</button>}
         </div>
       </div>
 
       {editing && (
-        <div style={{ background:'rgba(108,99,255,0.04)', border:'1.5px solid rgba(108,99,255,0.15)', borderRadius:14, padding:'12px 14px', marginBottom:12 }}>
-          <div style={{ fontSize:12, fontWeight:700, color:'#6C63FF', marginBottom:4 }}>{editing==='new'?'+ เพิ่มหมวดหมู่ใหม่':`แก้ไข: ${editing.label}`}</div>
+        <div style={{ background:'rgba(49,92,224,0.04)', border:'1.5px solid rgba(49,92,224,0.15)', borderRadius:14, padding:'12px 14px', marginBottom:12 }}>
+          <div style={{ fontSize:12, fontWeight:700, color:'#315CE0', marginBottom:4 }}>{editing==='new'?'+ เพิ่มหมวดหมู่ใหม่':`แก้ไข: ${editing.label}`}</div>
           <CategoryForm initial={editing==='new'?null:editing} onSave={() => { setEditing(null); reload() }} onCancel={() => setEditing(null)} />
         </div>
       )}
 
       <div style={{ display:'flex', flexDirection:'column', gap:7 }}>
         {cats.map(cat => (
-          <div key={cat.id} style={{ display:'flex', alignItems:'center', gap:10, background:'rgba(255,255,255,0.75)', border:'0.5px solid rgba(200,210,240,0.4)', borderRadius:12, padding:'9px 12px' }}>
+          <div key={cat.id} style={{ display:'flex', alignItems:'center', gap:10, background:'#ffffff', border:'0.5px solid #dce6f3', borderRadius:12, padding:'9px 12px' }}>
             <div style={{ width:34, height:34, borderRadius:9, background:cat.bg, display:'flex', alignItems:'center', justifyContent:'center', fontSize:17, flexShrink:0 }}>{cat.icon}</div>
             <div style={{ flex:1 }}>
-              <div style={{ fontSize:13, fontWeight:600, color:'#1a1a2e' }}>{cat.label}</div>
+              <div style={{ fontSize:13, fontWeight:600, color:'#142443' }}>{cat.label}</div>
               <div style={{ display:'flex', alignItems:'center', gap:5, marginTop:2 }}>
                 <div style={{ width:7, height:7, borderRadius:'50%', background:cat.color }}/>
-                <span style={{ fontSize:10, color:'#9ca3af' }}>{cat.color}</span>
+                <span style={{ fontSize:10, color:'#6d7e99' }}>{cat.color}</span>
               </div>
             </div>
             <div style={{ display:'flex', gap:5 }}>
-              <button onClick={() => setEditing(cat)} style={{ padding:'4px 9px', border:'1px solid rgba(108,99,255,0.2)', borderRadius:8, background:'rgba(108,99,255,0.06)', fontSize:11, cursor:'pointer', fontFamily:'inherit', color:'#6C63FF' }}>แก้ไข</button>
+              <button onClick={() => setEditing(cat)} style={{ padding:'4px 9px', border:'1px solid rgba(49,92,224,0.2)', borderRadius:8, background:'rgba(49,92,224,0.06)', fontSize:11, cursor:'pointer', fontFamily:'inherit', color:'#315CE0' }}>แก้ไข</button>
               {confirmDel===cat.id ? (
                 <>
                   <button onClick={() => handleDelete(cat)} style={{ padding:'4px 8px', border:'none', borderRadius:8, background:'rgba(239,68,68,0.1)', fontSize:11, cursor:'pointer', fontFamily:'inherit', color:'#DC2626', fontWeight:600 }}>ยืนยัน</button>
-                  <button onClick={() => setConfirmDel(null)} style={{ padding:'4px 7px', border:'1px solid rgba(200,210,240,0.4)', borderRadius:8, background:'transparent', fontSize:11, cursor:'pointer', fontFamily:'inherit', color:'#9ca3af' }}>ยกเลิก</button>
+                  <button onClick={() => setConfirmDel(null)} style={{ padding:'4px 7px', border:'1px solid #dce6f3', borderRadius:8, background:'transparent', fontSize:11, cursor:'pointer', fontFamily:'inherit', color:'#6d7e99' }}>ยกเลิก</button>
                 </>
               ) : (
                 <button onClick={() => setConfirmDel(cat.id)} style={{ padding:'4px 8px', border:'1px solid rgba(239,68,68,0.2)', borderRadius:8, background:'rgba(239,68,68,0.05)', fontSize:11, cursor:'pointer', fontFamily:'inherit', color:'#EF4444' }}>ลบ</button>

@@ -32,7 +32,7 @@ const getCat = id => CATS.find(c => c.id === id) || CATS[7]
 // Artwork (ชิ้นงาน) type labels come from the dynamic ArtworkTypeManager.
 const awTypeLabel = id => { const t = getArtworkType(id); return `${t.icon} ${t.label}` }
 const AW_ST = {
-  pending:{ t:'📝 รอเริ่ม', c:'#9ca3af' },
+  pending:{ t:'📝 รอเริ่ม', c:'#6d7e99' },
   doing:  { t:'⏳ กำลังทำ', c:'#F59E0B' },
   done:   { t:'✅ เสร็จ',   c:'#10B981' },
 }
@@ -154,50 +154,50 @@ function packDay(ordered, dayDate, busy, startHour = 9, endHour = 18) {
 // ─────────────────────────────────────────
 const CAL_CSS = `
 .fc {
-  font-family: 'Inter', sans-serif;
-  --fc-border-color: rgba(200,205,230,0.35);
-  --fc-today-bg-color: rgba(108,99,255,0.05);
+  font-family: inherit;
+  --fc-border-color: #dce6f3;
+  --fc-today-bg-color: rgba(49,92,224,0.05);
   --fc-event-border-color: transparent;
 }
 .fc .fc-toolbar { gap: 8px; flex-wrap: wrap; margin-bottom: 18px !important; }
-.fc .fc-toolbar-title { font-size: 17px !important; font-weight: 700 !important; color: #1a1a2e !important; letter-spacing: -.3px; }
+.fc .fc-toolbar-title { font-size: 17px !important; font-weight: 700 !important; color: #142443 !important; letter-spacing: -.3px; }
 .fc .fc-button {
   border-radius: 10px !important; padding: 7px 15px !important;
   font-size: 13px !important; font-weight: 500 !important;
-  box-shadow: 0 2px 8px rgba(100,110,200,0.07) !important; transition: all .15s !important;
+  box-shadow: 0 2px 8px rgba(38,75,134,0.07) !important; transition: all .15s !important;
 }
 .fc .fc-button:hover { transform: translateY(-1px); }
 .fc .fc-button-primary:not(.fc-button-active):not(:disabled) {
-  color: #6b7099 !important;
-  background: rgba(255,255,255,0.65) !important;
-  border-color: rgba(255,255,255,0.88) !important;
+  color: #596d87 !important;
+  background: #ffffff !important;
+  border-color: #ffffff !important;
 }
 .fc .fc-button-primary.fc-button-active {
-  background: rgba(108,99,255,0.12) !important;
-  border-color: rgba(108,99,255,0.28) !important;
-  color: #6C63FF !important; font-weight: 700 !important;
+  background: rgba(49,92,224,0.12) !important;
+  border-color: rgba(49,92,224,0.28) !important;
+  color: #315CE0 !important; font-weight: 700 !important;
 }
 .fc .fc-today-button {
-  background: linear-gradient(135deg,#6C63FF,#9B8FFF) !important;
+  background: linear-gradient(135deg,#376fea,#3d59d8 75%,#635bdc) !important;
   border-color: transparent !important; color: white !important;
-  font-weight: 700 !important; box-shadow: 0 4px 12px rgba(108,99,255,0.32) !important;
+  font-weight: 700 !important; box-shadow: 0 4px 12px rgba(49,92,224,0.32) !important;
 }
 .fc .fc-col-header-cell {
   background: rgba(255,255,255,0.45) !important;
-  border-color: rgba(200,205,230,0.35) !important; padding: 9px 0 !important;
+  border-color: #dce6f3 !important; padding: 9px 0 !important;
 }
 .fc .fc-col-header-cell-cushion {
-  font-size: 12px !important; font-weight: 700 !important; color: #9ca3af !important;
-  text-decoration: none !important; text-transform: uppercase !important; letter-spacing: .5px !important;
+  font-size: 12px !important; font-weight: 700 !important; color: #6d7e99 !important;
+  text-decoration: none !important; !important; letter-spacing: 0 !important;
 }
 .fc .fc-daygrid-day { background: rgba(255,255,255,0.28) !important; transition: background .15s; }
-.fc .fc-daygrid-day:hover { background: rgba(255,255,255,0.52) !important; cursor: pointer; }
-.fc .fc-day-today { background: rgba(108,99,255,0.06) !important; }
+.fc .fc-daygrid-day:hover { background: #ffffff !important; cursor: pointer; }
+.fc .fc-day-today { background: rgba(49,92,224,0.06) !important; }
 .fc .fc-daygrid-day-number {
-  font-size: 13px !important; font-weight: 500 !important; color: #4a5568 !important;
+  font-size: 13px !important; font-weight: 500 !important; color: #3b4e6c !important;
   text-decoration: none !important; padding: 7px 9px !important;
 }
-.fc .fc-day-today .fc-daygrid-day-number { color: #6C63FF !important; font-weight: 800 !important; }
+.fc .fc-day-today .fc-daygrid-day-number { color: #315CE0 !important; font-weight: 800 !important; }
 .fc .fc-day-other .fc-daygrid-day-number { color: #d1d5db !important; }
 .fc .fc-event {
   border-radius: 7px !important; padding: 3px 7px !important;
@@ -207,20 +207,20 @@ const CAL_CSS = `
 }
 .fc .fc-event:hover { transform: translateY(-1px) !important; filter: brightness(1.06) !important; box-shadow: 0 3px 10px rgba(0,0,0,0.14) !important; }
 .fc .fc-daygrid-more-link {
-  font-size: 11px !important; font-weight: 700 !important; color: #6C63FF !important;
-  background: rgba(108,99,255,0.09) !important; border-radius: 20px !important; padding: 2px 8px !important;
+  font-size: 11px !important; font-weight: 700 !important; color: #315CE0 !important;
+  background: rgba(49,92,224,0.09) !important; border-radius: 20px !important; padding: 2px 8px !important;
 }
 .fc .fc-popover {
-  background: rgba(255,255,255,0.95) !important;
-  backdrop-filter: blur(20px) !important; border: 1px solid rgba(255,255,255,0.92) !important;
-  border-radius: 14px !important; box-shadow: 0 8px 32px rgba(100,110,200,0.16) !important;
+  background: #ffffff !important;
+  backdrop-filter: blur(20px) !important; border: 1px solid #dce6f3 !important;
+  border-radius: 14px !important; box-shadow: 0 8px 32px rgba(38,75,134,0.16) !important;
 }
 .fc .fc-popover-header {
-  background: rgba(108,99,255,0.06) !important; border-radius: 14px 14px 0 0 !important;
-  padding: 9px 14px !important; font-size: 13px !important; font-weight: 700 !important; color: #1a1a2e !important;
+  background: rgba(49,92,224,0.06) !important; border-radius: 14px 14px 0 0 !important;
+  padding: 9px 14px !important; font-size: 13px !important; font-weight: 700 !important; color: #142443 !important;
 }
 .fc-scroller::-webkit-scrollbar { width: 4px; }
-.fc-scroller::-webkit-scrollbar-thumb { background: rgba(108,99,255,0.2); border-radius: 4px; }
+.fc-scroller::-webkit-scrollbar-thumb { background: rgba(49,92,224,0.2); border-radius: 4px; }
 @keyframes cal-fade { from{opacity:0;transform:scale(.97)} to{opacity:1;transform:scale(1)} }
 @keyframes cal-slide { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
 /* Deadline heatmap stripe on calendar events (§7) */
@@ -243,7 +243,7 @@ const CAL_CSS = `
 .fc-evt-tt { font-size: 12px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* More-link popover: always on top, scrollable, never overlaps the page below */
-.fc .fc-popover { z-index: 140 !important; max-height: 60vh; overflow-y: auto; border-radius: 14px !important; box-shadow: 0 12px 40px rgba(60,70,130,0.28) !important; border: 1px solid rgba(255,255,255,0.95) !important; }
+.fc .fc-popover { z-index: 140 !important; max-height: 60vh; overflow-y: auto; border-radius: 14px !important; box-shadow: 0 12px 40px rgba(60,70,130,0.28) !important; border: 1px solid #dce6f3 !important; }
 .fc .fc-popover-body { padding: 8px !important; }
 /* Easier-to-tap day cells & events — tall enough for 3 readable blocks */
 .fc .fc-daygrid-day-frame { min-height: 92px; }
@@ -345,7 +345,7 @@ function TaskSidebar({ event, onClose, onEdit, onDelete, onUnschedule, onPatch, 
           {imageUrls.length > 1 && (
             <>
               <button onClick={e=>{e.stopPropagation();setImgIndex(i=>Math.max(i-1,0))}} disabled={imgIndex===0} style={{ width:36,height:36,borderRadius:10,background:'rgba(255,255,255,0.15)',border:'1px solid rgba(255,255,255,0.2)',color:'white',cursor:imgIndex===0?'default':'pointer',fontSize:16,opacity:imgIndex===0?.3:1 }}>←</button>
-              <span style={{ color:'rgba(255,255,255,0.6)', fontSize:13 }}>{imgIndex+1} / {imageUrls.length}</span>
+              <span style={{ color:'#ffffff', fontSize:13 }}>{imgIndex+1} / {imageUrls.length}</span>
               <button onClick={e=>{e.stopPropagation();setImgIndex(i=>Math.min(i+1,imageUrls.length-1))}} disabled={imgIndex===imageUrls.length-1} style={{ width:36,height:36,borderRadius:10,background:'rgba(255,255,255,0.15)',border:'1px solid rgba(255,255,255,0.2)',color:'white',cursor:imgIndex===imageUrls.length-1?'default':'pointer',fontSize:16,opacity:imgIndex===imageUrls.length-1?.3:1 }}>→</button>
             </>
           )}
@@ -364,8 +364,8 @@ function TaskSidebar({ event, onClose, onEdit, onDelete, onUnschedule, onPatch, 
     animation:'ts-fade .18s ease',
   }
   const panelStyle = {
-    background:'rgba(255,255,255,0.96)', backdropFilter:'blur(40px)', WebkitBackdropFilter:'blur(40px)',
-    border:'1px solid rgba(255,255,255,0.99)', overflowY:'auto', fontFamily:'inherit',
+    background:'#ffffff', backdropFilter:'blur(40px)', WebkitBackdropFilter:'blur(40px)',
+    border:'1px solid #dce6f3', overflowY:'auto', fontFamily:'inherit',
     boxShadow:'-12px 0 48px rgba(60,70,130,0.18)',
     ...(isMobile
       ? { width:'100%', maxHeight:'92dvh', borderRadius:'24px 24px 0 0', animation:'ts-sheet .26s cubic-bezier(.2,.8,.2,1)' }
@@ -375,9 +375,9 @@ function TaskSidebar({ event, onClose, onEdit, onDelete, onUnschedule, onPatch, 
   const segBtn = (active, color) => ({
     flex:1, padding:'8px 6px', borderRadius:9, fontSize:12, fontWeight:active?700:500, cursor:'pointer',
     fontFamily:'inherit', transition:'all .12s',
-    border:'1px solid '+(active?color:'rgba(200,210,240,0.6)'),
-    background: active ? color+'18' : 'rgba(255,255,255,0.6)',
-    color: active ? color : '#6b7099',
+    border:'1px solid '+(active?color:'#dce6f3'),
+    background: active ? color+'18' : '#ffffff',
+    color: active ? color : '#596d87',
   })
 
   return (
@@ -396,8 +396,8 @@ function TaskSidebar({ event, onClose, onEdit, onDelete, onUnschedule, onPatch, 
         <div style={{ padding:'18px 20px 24px' }}>
           {/* Top bar */}
           <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:12 }}>
-            <span style={{ fontSize:11, fontWeight:700, color:'#9ca3af', letterSpacing:1 }}>รายละเอียดงาน</span>
-            <button onClick={onClose} style={{ width:30, height:30, borderRadius:9, background:'rgba(0,0,0,0.04)', border:'none', fontSize:18, cursor:'pointer', color:'#6b7099' }}>×</button>
+            <span style={{ fontSize:11, fontWeight:700, color:'#6d7e99', letterSpacing:1 }}>รายละเอียดงาน</span>
+            <button onClick={onClose} style={{ width:30, height:30, borderRadius:9, background:'rgba(0,0,0,0.04)', border:'none', fontSize:18, cursor:'pointer', color:'#596d87' }}>×</button>
           </div>
 
           {/* Chips */}
@@ -407,14 +407,14 @@ function TaskSidebar({ event, onClose, onEdit, onDelete, onUnschedule, onPatch, 
           </div>
 
           {/* Title + time */}
-          <div style={{ fontSize:19, fontWeight:700, color:'#1a1a2e', lineHeight:1.3, marginBottom:6 }}>{title}</div>
-          <div style={{ fontSize:12.5, color:'#9ca3af', marginBottom:4 }}>📅 {fmtDate(date)}</div>
+          <div style={{ fontSize:19, fontWeight:700, color:'#142443', lineHeight:1.3, marginBottom:6 }}>{title}</div>
+          <div style={{ fontSize:12.5, color:'#6d7e99', marginBottom:4 }}>📅 {fmtDate(date)}</div>
           {timeRange
             ? <div style={{ fontSize:12.5, color:cat.color, fontWeight:600, marginBottom:12 }}>🕐 {timeRange}</div>
-            : <div style={{ fontSize:12.5, color:'#9ca3af', marginBottom:12 }}>🕐 ยังไม่จัดเวลา</div>}
+            : <div style={{ fontSize:12.5, color:'#6d7e99', marginBottom:12 }}>🕐 ยังไม่จัดเวลา</div>}
 
           {/* Tabs */}
-          <div style={{ display:'flex', gap:4, marginBottom:14, background:'rgba(108,99,255,0.06)', padding:4, borderRadius:12 }}>
+          <div style={{ display:'flex', gap:4, marginBottom:14, background:'rgba(49,92,224,0.06)', padding:4, borderRadius:12 }}>
             {[
               ['overview', 'ภาพรวม'],
               ['artwork', `🖼️ ชิ้นงาน${artworks.length ? ` ${artworks.length}` : ''}`],
@@ -425,27 +425,27 @@ function TaskSidebar({ event, onClose, onEdit, onDelete, onUnschedule, onPatch, 
                 flex:1, padding:'7px 4px', borderRadius:9, border:'none', cursor:'pointer', fontFamily:'inherit',
                 fontSize:11.5, fontWeight:tab===k?700:500, whiteSpace:'nowrap',
                 background: tab===k ? '#fff' : 'transparent',
-                color: tab===k ? '#6C63FF' : '#6b7099',
-                boxShadow: tab===k ? '0 1px 5px rgba(108,99,255,0.18)' : 'none',
+                color: tab===k ? '#315CE0' : '#596d87',
+                boxShadow: tab===k ? '0 1px 5px rgba(49,92,224,0.18)' : 'none',
               }}>{l}</button>
             ))}
           </div>
 
           {tab==='overview' && (<>
           {/* Inline editors */}
-          <div style={{ background:'rgba(248,249,255,0.7)', border:'1px solid rgba(200,210,240,0.5)', borderRadius:14, padding:14, marginBottom:14 }}>
-            <div style={{ fontSize:10, fontWeight:700, color:'#9ca3af', letterSpacing:.5, marginBottom:7 }}>สถานะ</div>
+          <div style={{ background:'rgba(248,249,255,0.7)', border:'1px solid #dce6f3', borderRadius:14, padding:14, marginBottom:14 }}>
+            <div style={{ fontSize:10, fontWeight:700, color:'#6d7e99', letterSpacing:.5, marginBottom:7 }}>สถานะ</div>
             <div style={{ display:'flex', gap:6, marginBottom:13 }}>
               {STATUSES.map(s => <button key={s.id} onClick={()=>pickStatus(s.id)} style={segBtn(status===s.id, s.color)}>{s.label}</button>)}
             </div>
-            <div style={{ fontSize:10, fontWeight:700, color:'#9ca3af', letterSpacing:.5, marginBottom:7 }}>ความสำคัญ (Priority)</div>
+            <div style={{ fontSize:10, fontWeight:700, color:'#6d7e99', letterSpacing:.5, marginBottom:7 }}>ความสำคัญ (Priority)</div>
             <div style={{ display:'flex', gap:6, marginBottom:13 }}>
               {PRIORITIES.map(p => <button key={p.id} onClick={()=>pickPriority(p.id)} style={segBtn(priority===p.id, p.color)}>{p.label}</button>)}
             </div>
-            <div style={{ fontSize:10, fontWeight:700, color:'#9ca3af', letterSpacing:.5, marginBottom:7 }}>กำหนดส่ง (Deadline)</div>
+            <div style={{ fontSize:10, fontWeight:700, color:'#6d7e99', letterSpacing:.5, marginBottom:7 }}>กำหนดส่ง (Deadline)</div>
             <div style={{ display:'flex', gap:8, alignItems:'center' }}>
-              <input type="date" value={dueDate || ''} onChange={e=>pickDue(e.target.value)} style={{ flex:1, padding:'8px 10px', background:'rgba(255,255,255,0.8)', border:'1px solid rgba(200,210,240,0.6)', borderRadius:9, fontSize:13, color:'#1a1a2e', fontFamily:'inherit', outline:'none' }} />
-              {dueDate && <button onClick={()=>pickDue('')} style={{ padding:'8px 12px', background:'rgba(255,255,255,0.6)', border:'1px solid rgba(200,210,240,0.6)', borderRadius:9, fontSize:12, color:'#9ca3af', cursor:'pointer', fontFamily:'inherit' }}>ล้าง</button>}
+              <input type="date" value={dueDate || ''} onChange={e=>pickDue(e.target.value)} style={{ flex:1, padding:'8px 10px', background:'#ffffff', border:'1px solid #dce6f3', borderRadius:9, fontSize:13, color:'#142443', fontFamily:'inherit', outline:'none' }} />
+              {dueDate && <button onClick={()=>pickDue('')} style={{ padding:'8px 12px', background:'#ffffff', border:'1px solid #dce6f3', borderRadius:9, fontSize:12, color:'#6d7e99', cursor:'pointer', fontFamily:'inherit' }}>ล้าง</button>}
             </div>
           </div>
 
@@ -453,66 +453,66 @@ function TaskSidebar({ event, onClose, onEdit, onDelete, onUnschedule, onPatch, 
           <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr 1fr', gap:8, marginBottom:14 }}>
             {[
               { label:'ชั่วโมง', value:`${hours}`, color:cat.color },
-              { label:'ไฟล์แนบ', value:`${imageUrls.length}`, color:'#6C63FF' },
+              { label:'ไฟล์แนบ', value:`${imageUrls.length}`, color:'#315CE0' },
               { label:'แท็ก', value:`${tags.length}`, color:'#8B5CF6' },
             ].map((s,i) => (
-              <div key={i} style={{ background:'rgba(255,255,255,0.6)', border:'1px solid rgba(200,210,240,0.4)', borderRadius:11, padding:'9px 8px', textAlign:'center' }}>
+              <div key={i} style={{ background:'#ffffff', border:'1px solid #dce6f3', borderRadius:11, padding:'9px 8px', textAlign:'center' }}>
                 <div style={{ fontSize:18, fontWeight:700, color:s.color, lineHeight:1 }}>{s.value}</div>
-                <div style={{ fontSize:10, color:'#9ca3af', marginTop:3 }}>{s.label}</div>
+                <div style={{ fontSize:10, color:'#6d7e99', marginTop:3 }}>{s.label}</div>
               </div>
             ))}
           </div>
 
           {/* AI summary / description */}
           {aiSummary && (
-            <div style={{ background:'linear-gradient(135deg,rgba(108,99,255,0.07),rgba(167,139,250,0.04))', border:'1px solid rgba(108,99,255,0.16)', borderRadius:13, padding:'12px 14px', marginBottom:12 }}>
-              <div style={{ fontSize:9, fontWeight:700, color:'#6C63FF', letterSpacing:1, marginBottom:5 }}>✨ AI SUMMARY</div>
-              <div style={{ fontSize:13, color:'#4a5568', lineHeight:1.7 }}>{aiSummary}</div>
+            <div style={{ background:'linear-gradient(135deg,rgba(49,92,224,0.07),rgba(167,139,250,0.04))', border:'1px solid rgba(49,92,224,0.16)', borderRadius:13, padding:'12px 14px', marginBottom:12 }}>
+              <div style={{ fontSize:9, fontWeight:700, color:'#315CE0', letterSpacing:1, marginBottom:5 }}>✨ AI SUMMARY</div>
+              <div style={{ fontSize:13, color:'#3b4e6c', lineHeight:1.7 }}>{aiSummary}</div>
             </div>
           )}
           {!aiSummary && description && (
-            <div style={{ background:'rgba(255,255,255,0.55)', border:'1px solid rgba(200,210,240,0.4)', borderRadius:13, padding:'12px 14px', marginBottom:12 }}>
-              <div style={{ fontSize:9, fontWeight:700, color:'#9ca3af', letterSpacing:1, marginBottom:5 }}>DESCRIPTION</div>
-              <div style={{ fontSize:13, color:'#4a5568', lineHeight:1.7 }}>{description}</div>
+            <div style={{ background:'#ffffff', border:'1px solid #dce6f3', borderRadius:13, padding:'12px 14px', marginBottom:12 }}>
+              <div style={{ fontSize:9, fontWeight:700, color:'#6d7e99', letterSpacing:1, marginBottom:5 }}>DESCRIPTION</div>
+              <div style={{ fontSize:13, color:'#3b4e6c', lineHeight:1.7 }}>{description}</div>
             </div>
           )}
 
           {/* Tags */}
           {tags.length > 0 && (
             <div style={{ display:'flex', gap:5, flexWrap:'wrap', marginBottom:16 }}>
-              {tags.map((t,i) => <span key={'ov'+i} style={{ background:'rgba(108,99,255,0.09)', border:'1px solid rgba(108,99,255,0.18)', color:'#6C63FF', fontSize:11, fontWeight:500, padding:'3px 9px', borderRadius:20 }}>#{t}</span>)}
+              {tags.map((t,i) => <span key={'ov'+i} style={{ background:'rgba(49,92,224,0.09)', border:'1px solid rgba(49,92,224,0.18)', color:'#315CE0', fontSize:11, fontWeight:500, padding:'3px 9px', borderRadius:20 }}>#{t}</span>)}
             </div>
           )}
           </>)}
 
           {/* ── Tab: ชิ้นงาน ── */}
           {tab==='artwork' && artworks.length === 0 && (
-            <div style={{ textAlign:'center', padding:'26px 10px', color:'#9ca3af', fontSize:12.5, marginBottom:16 }}>
+            <div style={{ textAlign:'center', padding:'26px 10px', color:'#6d7e99', fontSize:12.5, marginBottom:16 }}>
               ยังไม่มีชิ้นงาน — กด "แก้ไขแบบเต็ม" เพื่อเพิ่มชิ้นงานให้งานนี้<br/>
               <span style={{ fontSize:11 }}>(งานที่ไม่มีชิ้นงานนับเป็น 1 ชิ้นใน KPI)</span>
             </div>
           )}
           {tab==='artwork' && artworks.length > 0 && (
             <div style={{ marginBottom:16 }}>
-              <div style={{ fontSize:10, fontWeight:700, color:'#9ca3af', letterSpacing:.5, marginBottom:7, textTransform:'uppercase' }}>
+              <div style={{ fontSize:10, fontWeight:700, color:'#6d7e99', letterSpacing:0, marginBottom:7 }}>
                 🖼️ ชิ้นงาน ({artworks.filter(a=>a.status==='done').length}/{artworks.length})
               </div>
               <div style={{ display:'flex', flexDirection:'column', gap:5 }}>
                 {artworks.map((a,i) => {
                   const s = AW_ST[a.status] || AW_ST.pending
                   return (
-                    <div key={a.id||i} style={{ display:'flex', alignItems:'center', gap:8, background:'rgba(108,99,255,0.05)', border:'1px solid rgba(108,99,255,0.12)', borderRadius:10, padding:'6px 10px', fontSize:12.5 }}>
+                    <div key={a.id||i} style={{ display:'flex', alignItems:'center', gap:8, background:'rgba(49,92,224,0.05)', border:'1px solid rgba(49,92,224,0.12)', borderRadius:10, padding:'6px 10px', fontSize:12.5 }}>
                       {a.thumbnail && <img src={a.thumbnail} alt="" style={{ width:26, height:26, borderRadius:6, objectFit:'cover', flexShrink:0 }}/>}
-                      <span style={{ flex:1, minWidth:0, overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap', color:'#1a1a2e', fontWeight:500 }}>{a.title}</span>
-                      <span style={{ fontSize:10.5, color:'#9ca3af', flexShrink:0 }}>{awTypeLabel(a.type)}</span>
+                      <span style={{ flex:1, minWidth:0, overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap', color:'#142443', fontWeight:500 }}>{a.title}</span>
+                      <span style={{ fontSize:10.5, color:'#6d7e99', flexShrink:0 }}>{awTypeLabel(a.type)}</span>
                       <span style={{ fontSize:10.5, fontWeight:700, color:s.c, flexShrink:0 }}>{s.t}</span>
                     </div>
                   )
                 })}
               </div>
               {/* progress bar: done/total */}
-              <div style={{ marginTop:7, height:6, background:'rgba(108,99,255,0.08)', borderRadius:6, overflow:'hidden' }}>
-                <div style={{ width:`${Math.round(artworks.filter(a=>a.status==='done').length/artworks.length*100)}%`, height:'100%', background:'linear-gradient(90deg,#6C63FF,#EC4899)', borderRadius:6, transition:'width .3s' }}/>
+              <div style={{ marginTop:7, height:6, background:'rgba(49,92,224,0.08)', borderRadius:6, overflow:'hidden' }}>
+                <div style={{ width:`${Math.round(artworks.filter(a=>a.status==='done').length/artworks.length*100)}%`, height:'100%', background:'linear-gradient(90deg,#315CE0,#EC4899)', borderRadius:6, transition:'width .3s' }}/>
               </div>
             </div>
           )}
@@ -522,13 +522,13 @@ function TaskSidebar({ event, onClose, onEdit, onDelete, onUnschedule, onPatch, 
             hasImages ? (
               <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fill,minmax(84px,1fr))', gap:8, marginBottom:16 }}>
                 {imageUrls.map((url,i) => (
-                  <div key={i} onClick={()=>{setImgIndex(i);setFullscreen(true)}} style={{ aspectRatio:'1', borderRadius:10, overflow:'hidden', border:'2px solid '+(i===imgIndex?cat.color:'rgba(200,210,240,0.5)'), cursor:'pointer' }}>
+                  <div key={i} onClick={()=>{setImgIndex(i);setFullscreen(true)}} style={{ aspectRatio:'1', borderRadius:10, overflow:'hidden', border:'2px solid '+(i===imgIndex?cat.color:'#dce6f3'), cursor:'pointer' }}>
                     <img src={url} alt="" style={{ width:'100%', height:'100%', objectFit:'cover' }} loading="lazy" />
                   </div>
                 ))}
               </div>
             ) : (
-              <div style={{ textAlign:'center', padding:'26px 10px', color:'#9ca3af', fontSize:12.5, marginBottom:16 }}>
+              <div style={{ textAlign:'center', padding:'26px 10px', color:'#6d7e99', fontSize:12.5, marginBottom:16 }}>
                 ยังไม่มีไฟล์แนบ — เพิ่มได้จาก "แก้ไขแบบเต็ม"
               </div>
             )
@@ -548,12 +548,12 @@ function TaskSidebar({ event, onClose, onEdit, onDelete, onUnschedule, onPatch, 
                 <div key={i} style={{ display:'flex', gap:12 }}>
                   <div style={{ display:'flex', flexDirection:'column', alignItems:'center' }}>
                     <div style={{ width:28, height:28, borderRadius:'50%', display:'flex', alignItems:'center', justifyContent:'center', fontSize:13, flexShrink:0,
-                      background: s.on ? 'rgba(108,99,255,0.12)' : 'rgba(200,210,240,0.2)', border:'1.5px solid ' + (s.on ? 'rgba(108,99,255,0.35)' : 'rgba(200,210,240,0.5)') }}>{s.icon}</div>
-                    {i < arr.length-1 && <div style={{ width:2, flex:1, minHeight:14, background:'rgba(108,99,255,0.15)' }}/>}
+                      background: s.on ? 'rgba(49,92,224,0.12)' : '#dce6f3', border:'1.5px solid ' + (s.on ? 'rgba(49,92,224,0.35)' : '#dce6f3') }}>{s.icon}</div>
+                    {i < arr.length-1 && <div style={{ width:2, flex:1, minHeight:14, background:'rgba(49,92,224,0.15)' }}/>}
                   </div>
                   <div style={{ paddingBottom:14 }}>
-                    <div style={{ fontSize:10.5, fontWeight:700, color:'#9ca3af' }}>{s.label}</div>
-                    <div style={{ fontSize:13, fontWeight:600, color: s.on ? '#1a1a2e' : '#9ca3af', marginTop:1 }}>{s.value}</div>
+                    <div style={{ fontSize:10.5, fontWeight:700, color:'#6d7e99' }}>{s.label}</div>
+                    <div style={{ fontSize:13, fontWeight:600, color: s.on ? '#142443' : '#6d7e99', marginTop:1 }}>{s.value}</div>
                   </div>
                 </div>
               ))}
@@ -566,7 +566,7 @@ function TaskSidebar({ event, onClose, onEdit, onDelete, onUnschedule, onPatch, 
             {isScheduled && onUnschedule && (
               <button onClick={() => onUnschedule(id)} style={{ padding:'9px 16px', background:'rgba(245,158,11,0.08)', border:'1px solid rgba(245,158,11,0.25)', borderRadius:11, fontSize:13, color:'#F59E0B', cursor:'pointer', fontFamily:'inherit' }}>↩ ยกเลิกเวลา</button>
             )}
-            <button onClick={handleEdit} style={{ flex:1, minWidth:120, padding:'9px 16px', background:'linear-gradient(135deg,#6C63FF,#9B8FFF)', border:'none', borderRadius:11, fontSize:13, fontWeight:700, color:'white', cursor:'pointer', fontFamily:'inherit', boxShadow:'0 4px 12px rgba(108,99,255,0.32)' }}>✏️ แก้ไขแบบเต็ม</button>
+            <button onClick={handleEdit} style={{ flex:1, minWidth:120, padding:'9px 16px', background:'linear-gradient(135deg,#376fea,#3d59d8 75%,#635bdc)', border:'none', borderRadius:11, fontSize:13, fontWeight:700, color:'white', cursor:'pointer', fontFamily:'inherit', boxShadow:'0 4px 12px rgba(49,92,224,0.32)' }}>✏️ แก้ไขแบบเต็ม</button>
           </div>
         </div>
       </div>
@@ -597,42 +597,42 @@ function QuickAddModal({ date, onClose, onAdd }) {
       style={{ position:'fixed', inset:0, background:'rgba(80,90,180,0.18)', backdropFilter:'blur(14px)', WebkitBackdropFilter:'blur(14px)', zIndex:200, display:'flex', alignItems:'center', justifyContent:'center', padding:20, animation:'cal-fade .15s ease' }}
       onClick={e => e.target === e.currentTarget && onClose()}
     >
-      <div style={{ background:'rgba(255,255,255,0.94)', backdropFilter:'blur(40px)', WebkitBackdropFilter:'blur(40px)', border:'1px solid rgba(255,255,255,0.99)', borderRadius:24, maxWidth:380, width:'100%', padding:26, boxShadow:'0 20px 60px rgba(80,90,180,0.22)', animation:'cal-slide .2s ease' }}>
+      <div style={{ background:'#ffffff', backdropFilter:'blur(40px)', WebkitBackdropFilter:'blur(40px)', border:'1px solid #dce6f3', borderRadius:24, maxWidth:380, width:'100%', padding:26, boxShadow:'0 20px 60px rgba(80,90,180,0.22)', animation:'cal-slide .2s ease' }}>
         <div style={{ marginBottom:18 }}>
-          <div style={{ fontSize:15, fontWeight:700, color:'#1a1a2e', marginBottom:2 }}>เพิ่มงานด่วน</div>
-          <div style={{ fontSize:12, color:'#9ca3af' }}>{fmtDate(date)}</div>
+          <div style={{ fontSize:15, fontWeight:700, color:'#142443', marginBottom:2 }}>เพิ่มงานด่วน</div>
+          <div style={{ fontSize:12, color:'#6d7e99' }}>{fmtDate(date)}</div>
         </div>
 
         <div style={{ marginBottom:12 }}>
-          <label style={{ display:'block', fontSize:10, fontWeight:700, color:'#9ca3af', marginBottom:6, letterSpacing:.5, textTransform:'uppercase' }}>ชื่องาน *</label>
+          <label style={{ display:'block', fontSize:10, fontWeight:700, color:'#6d7e99', marginBottom:6, letterSpacing:0 }}>ชื่องาน *</label>
           <input
             ref={inputRef}
             value={title}
             onChange={e => setTitle(e.target.value)}
             onKeyDown={e => e.key === 'Enter' && handleAdd()}
             placeholder="เช่น ออกแบบโปสเตอร์..."
-            style={{ width:'100%', padding:'10px 13px', background:'rgba(255,255,255,0.65)', border:'1px solid rgba(200,210,240,0.5)', borderRadius:10, fontSize:14, color:'#1a1a2e', fontFamily:'inherit', outline:'none', boxSizing:'border-box' }}
+            style={{ width:'100%', padding:'10px 13px', background:'#ffffff', border:'1px solid #dce6f3', borderRadius:10, fontSize:14, color:'#142443', fontFamily:'inherit', outline:'none', boxSizing:'border-box' }}
           />
         </div>
 
         <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:10, marginBottom:18 }}>
           <div>
-            <label style={{ display:'block', fontSize:10, fontWeight:700, color:'#9ca3af', marginBottom:6, letterSpacing:.5, textTransform:'uppercase' }}>หมวดหมู่</label>
-            <select value={category} onChange={e => setCategory(e.target.value)} style={{ width:'100%', padding:'9px 10px', background:'rgba(255,255,255,0.65)', border:'1px solid rgba(200,210,240,0.5)', borderRadius:10, fontSize:13, color:'#1a1a2e', fontFamily:'inherit', outline:'none' }}>
+            <label style={{ display:'block', fontSize:10, fontWeight:700, color:'#6d7e99', marginBottom:6, letterSpacing:0 }}>หมวดหมู่</label>
+            <select value={category} onChange={e => setCategory(e.target.value)} style={{ width:'100%', padding:'9px 10px', background:'#ffffff', border:'1px solid #dce6f3', borderRadius:10, fontSize:13, color:'#142443', fontFamily:'inherit', outline:'none' }}>
               {CATS.map(c => <option key={c.id} value={c.id}>{c.icon} {c.label}</option>)}
             </select>
           </div>
           <div>
-            <label style={{ display:'block', fontSize:10, fontWeight:700, color:'#9ca3af', marginBottom:6, letterSpacing:.5, textTransform:'uppercase' }}>เวลา (ชม.)</label>
-            <select value={hours} onChange={e => setHours(parseFloat(e.target.value))} style={{ width:'100%', padding:'9px 10px', background:'rgba(255,255,255,0.65)', border:'1px solid rgba(200,210,240,0.5)', borderRadius:10, fontSize:13, color:'#1a1a2e', fontFamily:'inherit', outline:'none' }}>
+            <label style={{ display:'block', fontSize:10, fontWeight:700, color:'#6d7e99', marginBottom:6, letterSpacing:0 }}>เวลา (ชม.)</label>
+            <select value={hours} onChange={e => setHours(parseFloat(e.target.value))} style={{ width:'100%', padding:'9px 10px', background:'#ffffff', border:'1px solid #dce6f3', borderRadius:10, fontSize:13, color:'#142443', fontFamily:'inherit', outline:'none' }}>
               {[0.5,1,1.5,2,3,4,5,6,8].map(h => <option key={h} value={h}>{h} ชม.</option>)}
             </select>
           </div>
         </div>
 
         <div style={{ display:'flex', gap:8, justifyContent:'flex-end' }}>
-          <button onClick={onClose} style={{ padding:'9px 20px', background:'rgba(255,255,255,0.65)', border:'1px solid rgba(200,210,240,0.5)', borderRadius:10, fontSize:13, color:'#6b7099', cursor:'pointer', fontFamily:'inherit' }}>ยกเลิก</button>
-          <button onClick={handleAdd} disabled={!(title||'').trim()} style={{ padding:'9px 22px', background:(title||'').trim()?'linear-gradient(135deg,#6C63FF,#9B8FFF)':'rgba(200,210,240,0.4)', border:'none', borderRadius:10, fontSize:13, fontWeight:700, color:(title||'').trim()?'white':'#9ca3af', cursor:(title||'').trim()?'pointer':'default', fontFamily:'inherit' }}>บันทึก →</button>
+          <button onClick={onClose} style={{ padding:'9px 20px', background:'#ffffff', border:'1px solid #dce6f3', borderRadius:10, fontSize:13, color:'#596d87', cursor:'pointer', fontFamily:'inherit' }}>ยกเลิก</button>
+          <button onClick={handleAdd} disabled={!(title||'').trim()} style={{ padding:'9px 22px', background:(title||'').trim()?'linear-gradient(135deg,#376fea,#3d59d8 75%,#635bdc)':'#dce6f3', border:'none', borderRadius:10, fontSize:13, fontWeight:700, color:(title||'').trim()?'white':'#6d7e99', cursor:(title||'').trim()?'pointer':'default', fontFamily:'inherit' }}>บันทึก →</button>
         </div>
       </div>
     </div>
@@ -661,7 +661,7 @@ function CalendarStats({ logs }) {
     : { label:'🔴 หนักเกิน', color:'#EF4444' }
 
   const cards = [
-    { icon:'🗓', label:'จัดเวลาแล้ว',  value:scheduled.length, unit:'งาน', color:'#6C63FF' },
+    { icon:'🗓', label:'จัดเวลาแล้ว',  value:scheduled.length, unit:'งาน', color:'#315CE0' },
     { icon:'✅', label:'เสร็จแล้ว',     value:done.length,      unit:'งาน', color:'#10B981' },
     { icon:'📥', label:'ยังไม่จัดเวลา', value:unsched.length,   unit:'งาน', color:'#F59E0B' },
     { icon:'📐', label:'ชม.ที่วางแผน',  value:plannedH,         unit:'ชม.', color:'#06B6D4' },
@@ -672,11 +672,11 @@ function CalendarStats({ logs }) {
   return (
     <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(150px,1fr))', gap:12, marginBottom:18 }}>
       {cards.map((s,i) => (
-        <div key={i} style={{ background:'rgba(255,255,255,0.68)', backdropFilter:'blur(20px)', WebkitBackdropFilter:'blur(20px)', border:'1px solid rgba(255,255,255,0.92)', borderRadius:16, padding:'14px 16px', boxShadow:'0 2px 12px rgba(100,110,200,0.08)' }}>
-          <div style={{ fontSize:12, color:'#9ca3af', marginBottom:6, fontWeight:500 }}>{s.icon} {s.label}</div>
+        <div key={i} style={{ background:'#ffffff', backdropFilter:'blur(20px)', WebkitBackdropFilter:'blur(20px)', border:'1px solid #dce6f3', borderRadius:16, padding:'14px 16px', boxShadow:'0 2px 12px rgba(38,75,134,0.08)' }}>
+          <div style={{ fontSize:12, color:'#6d7e99', marginBottom:6, fontWeight:500 }}>{s.icon} {s.label}</div>
           <div style={{ fontSize:20, fontWeight:700, color:s.color, lineHeight:1.1 }}>
             {s.value}
-            {s.unit && <span style={{ fontSize:13, fontWeight:400, color:'#9ca3af', marginLeft:3 }}>{s.unit}</span>}
+            {s.unit && <span style={{ fontSize:13, fontWeight:400, color:'#6d7e99', marginLeft:3 }}>{s.unit}</span>}
           </div>
         </div>
       ))}
@@ -726,48 +726,48 @@ function CalendarAnalytics({ logs }) {
   const overdue = all.filter(l => l.status !== 'done' && l.dueDate && l.dueDate < today).length
 
   const insights = [
-    { label:'หมวดเด่น',        value: topCat ? `${topCat.icon} ${topCat.label}` : '—', color: topCat?.color || '#9ca3af' },
+    { label:'หมวดเด่น',        value: topCat ? `${topCat.icon} ${topCat.label}` : '—', color: topCat?.color || '#6d7e99' },
     { label:'เฉลี่ย/วัน',      value: `${avgDaily} ชม.`,         color:'#06B6D4' },
-    { label:'วันที่ทำงานสูงสุด', value: maxDay.hours ? `${maxDay.label} (${maxDay.hours}ชม.)` : '—', color:'#6C63FF' },
+    { label:'วันที่ทำงานสูงสุด', value: maxDay.hours ? `${maxDay.label} (${maxDay.hours}ชม.)` : '—', color:'#315CE0' },
     { label:'อัตราเสร็จ',      value: `${completionRate}%`,      color:'#10B981' },
-    { label:'งานเลยกำหนด',     value: `${overdue}`,              color: overdue ? '#EF4444' : '#9ca3af' },
+    { label:'งานเลยกำหนด',     value: `${overdue}`,              color: overdue ? '#EF4444' : '#6d7e99' },
   ]
 
   return (
-    <div style={{ marginTop:18, background:'rgba(255,255,255,0.58)', backdropFilter:'blur(24px)', WebkitBackdropFilter:'blur(24px)', border:'1px solid rgba(255,255,255,0.92)', borderRadius:20, padding:18, boxShadow:'0 8px 32px rgba(100,110,200,0.08)' }}>
-      <div style={{ fontSize:14, fontWeight:700, color:'#1a1a2e', marginBottom:14 }}>📊 ภาพรวมสัปดาห์นี้</div>
+    <div style={{ marginTop:18, background:'#ffffff', backdropFilter:'blur(24px)', WebkitBackdropFilter:'blur(24px)', border:'1px solid #dce6f3', borderRadius:20, padding:18, boxShadow:'0 8px 32px rgba(38,75,134,0.08)' }}>
+      <div style={{ fontSize:14, fontWeight:700, color:'#142443', marginBottom:14 }}>📊 ภาพรวมสัปดาห์นี้</div>
       <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(220px,1fr))', gap:16 }}>
 
         {/* Resource utilization (§8) */}
         <div>
           <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:8, marginBottom:10 }}>
             {[
-              { label:'ชม.ที่วางแผน', value:plannedH,   color:'#6C63FF' },
+              { label:'ชม.ที่วางแผน', value:plannedH,   color:'#315CE0' },
               { label:'ทำเสร็จแล้ว',  value:completedH, color:'#10B981' },
               { label:'คงเหลือ',     value:remainingH, color:'#F59E0B' },
               { label:'Utilization', value:util+'%',   color:'#06B6D4' },
             ].map((s,i) => (
-              <div key={i} style={{ background:'rgba(255,255,255,0.7)', border:'1px solid rgba(200,210,240,0.4)', borderRadius:11, padding:'9px 11px' }}>
+              <div key={i} style={{ background:'#ffffff', border:'1px solid #dce6f3', borderRadius:11, padding:'9px 11px' }}>
                 <div style={{ fontSize:17, fontWeight:700, color:s.color, lineHeight:1 }}>{s.value}</div>
-                <div style={{ fontSize:10, color:'#9ca3af', marginTop:3 }}>{s.label}</div>
+                <div style={{ fontSize:10, color:'#6d7e99', marginTop:3 }}>{s.label}</div>
               </div>
             ))}
           </div>
           <div style={{ height:8, background:'#EEF0FA', borderRadius:4, overflow:'hidden' }}>
-            <div style={{ height:8, width:`${Math.min(100,util)}%`, background:'linear-gradient(90deg,#6C63FF,#9B8FFF)', borderRadius:4 }} />
+            <div style={{ height:8, width:`${Math.min(100,util)}%`, background:'linear-gradient(90deg,#536ee3,#62b6f4)', borderRadius:4 }} />
           </div>
         </div>
 
         {/* Daily hours chart (§14) */}
         <div>
-          <div style={{ fontSize:11, color:'#9ca3af', fontWeight:600, marginBottom:6 }}>ชั่วโมงต่อวัน</div>
+          <div style={{ fontSize:11, color:'#6d7e99', fontWeight:600, marginBottom:6 }}>ชั่วโมงต่อวัน</div>
           <div style={{ height:120 }}>
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={days} margin={{ top:4, right:4, bottom:0, left:-26 }}>
-                <XAxis dataKey="label" tick={{ fontSize:11, fill:'#9ca3af' }} axisLine={false} tickLine={false} />
-                <Tooltip cursor={{ fill:'rgba(108,99,255,0.06)' }} formatter={v => [`${v} ชม.`, 'รวม']} labelStyle={{ fontSize:12 }} contentStyle={{ borderRadius:10, fontSize:12, border:'1px solid #E8E0FF' }} />
+                <XAxis dataKey="label" tick={{ fontSize:11, fill:'#6d7e99' }} axisLine={false} tickLine={false} />
+                <Tooltip cursor={{ fill:'rgba(49,92,224,0.06)' }} formatter={v => [`${v} ชม.`, 'รวม']} labelStyle={{ fontSize:12 }} contentStyle={{ borderRadius:10, fontSize:12, border:'1px solid #E8E0FF' }} />
                 <Bar dataKey="hours" radius={[5,5,0,0]}>
-                  {days.map((d,i) => <Cell key={i} fill={d.label===maxDay.label && d.hours>0 ? '#6C63FF' : '#C7C3F5'} />)}
+                  {days.map((d,i) => <Cell key={i} fill={d.label===maxDay.label && d.hours>0 ? '#315CE0' : '#C7C3F5'} />)}
                 </Bar>
               </BarChart>
             </ResponsiveContainer>
@@ -778,7 +778,7 @@ function CalendarAnalytics({ logs }) {
         <div style={{ display:'flex', flexDirection:'column', gap:7, justifyContent:'center' }}>
           {insights.map((s,i) => (
             <div key={i} style={{ display:'flex', alignItems:'center', justifyContent:'space-between', fontSize:12.5 }}>
-              <span style={{ color:'#9ca3af' }}>{s.label}</span>
+              <span style={{ color:'#6d7e99' }}>{s.label}</span>
               <span style={{ fontWeight:700, color:s.color }}>{s.value}</span>
             </div>
           ))}
@@ -796,8 +796,8 @@ function UnscheduledPanel({ tasks, panelRef, isMobile }) {
     <div style={{ width: isMobile ? '100%' : 240, flexShrink:0 }}>
       <div style={{ position: isMobile ? 'static' : 'sticky', top:12 }}>
         <div style={{ display:'flex', alignItems:'center', gap:7, marginBottom:10 }}>
-          <span style={{ fontSize:13, fontWeight:700, color:'#1a1a2e' }}>📥 งานที่ยังไม่จัดเวลา</span>
-          <span style={{ fontSize:11, fontWeight:700, color:'#6C63FF', background:'rgba(108,99,255,0.1)', borderRadius:20, padding:'1px 8px' }}>{tasks.length}</span>
+          <span style={{ fontSize:13, fontWeight:700, color:'#142443' }}>📥 งานที่ยังไม่จัดเวลา</span>
+          <span style={{ fontSize:11, fontWeight:700, color:'#315CE0', background:'rgba(49,92,224,0.1)', borderRadius:20, padding:'1px 8px' }}>{tasks.length}</span>
         </div>
         <div
           ref={panelRef}
@@ -806,7 +806,7 @@ function UnscheduledPanel({ tasks, panelRef, isMobile }) {
             : { display:'flex', flexDirection:'column', gap:7, maxHeight:560, overflowY:'auto', paddingRight:4 } }
         >
           {tasks.length === 0 && (
-            <div style={{ fontSize:12, color:'#9ca3af', textAlign:'center', padding:'18px 8px', border:'1px dashed rgba(200,210,240,0.7)', borderRadius:12, width:'100%' }}>
+            <div style={{ fontSize:12, color:'#6d7e99', textAlign:'center', padding:'18px 8px', border:'1px dashed #dce6f3', borderRadius:12, width:'100%' }}>
               ทุกงานถูกจัดเวลาแล้ว 🎉
             </div>
           )}
@@ -822,14 +822,14 @@ function UnscheduledPanel({ tasks, panelRef, isMobile }) {
                 data-hours={hrsOf(t) || 1}
                 title="ลากไปวางบนตารางเวลาเพื่อจัดเวลา"
                 style={{
-                  cursor:'grab', background:'rgba(255,255,255,0.9)', borderLeft:`3px solid ${cat.color}`,
-                  border:'1px solid rgba(200,210,240,0.55)', borderLeftWidth:3, borderRadius:10,
-                  padding:'8px 10px', boxShadow:'0 1px 4px rgba(100,110,200,0.06)',
+                  cursor:'grab', background:'#ffffff', borderLeft:`3px solid ${cat.color}`,
+                  border:'1px solid #dce6f3', borderLeftWidth:3, borderRadius:10,
+                  padding:'8px 10px', boxShadow:'0 1px 4px rgba(38,75,134,0.06)',
                   ...(isMobile ? { minWidth:180, flexShrink:0 } : {}),
                 }}
               >
-                <div style={{ fontSize:12.5, fontWeight:600, color:'#1a1a2e', lineHeight:1.3, marginBottom:3, overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{safe(t.title,'งาน')}</div>
-                <div style={{ fontSize:10.5, color:'#9ca3af', display:'flex', gap:6, alignItems:'center', flexWrap:'wrap' }}>
+                <div style={{ fontSize:12.5, fontWeight:600, color:'#142443', lineHeight:1.3, marginBottom:3, overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{safe(t.title,'งาน')}</div>
+                <div style={{ fontSize:10.5, color:'#6d7e99', display:'flex', gap:6, alignItems:'center', flexWrap:'wrap' }}>
                   <span>{cat.icon} {cat.label}</span>
                   <span>· {hrsOf(t) || 1} ชม.</span>
                   {(() => { const dl = deadlineInfo(t.dueDate); return dl ? <span style={{ color:dl.color, fontWeight:700 }}>· {dl.emoji} {dl.label}</span> : null })()}
@@ -838,7 +838,7 @@ function UnscheduledPanel({ tasks, panelRef, isMobile }) {
             )
           })}
         </div>
-        <div style={{ fontSize:11, color:'#9ca3af', marginTop:10, lineHeight:1.5 }}>
+        <div style={{ fontSize:11, color:'#6d7e99', marginTop:10, lineHeight:1.5 }}>
           💡 {isMobile ? 'แตะค้างที่การ์ดแล้วลากลงบนตารางเวลา' : 'ลากการ์ดไปวางบนตารางเวลาเพื่อจัดเวลา'}
         </div>
       </div>
@@ -855,9 +855,9 @@ function CategoryLegend({ logs }) {
   return (
     <div style={{ display:'flex', gap:7, flexWrap:'wrap', marginBottom:16 }}>
       {CATS.filter(c => used.includes(c.id)).map(cat => (
-        <div key={cat.id} style={{ display:'flex', alignItems:'center', gap:6, background:'rgba(255,255,255,0.6)', border:'1px solid rgba(255,255,255,0.88)', borderRadius:20, padding:'5px 12px', boxShadow:'0 1px 4px rgba(100,110,200,0.06)' }}>
+        <div key={cat.id} style={{ display:'flex', alignItems:'center', gap:6, background:'#ffffff', border:'1px solid #dce6f3', borderRadius:20, padding:'5px 12px', boxShadow:'0 1px 4px rgba(38,75,134,0.06)' }}>
           <div style={{ width:8, height:8, borderRadius:'50%', background:cat.color }}/>
-          <span style={{ fontSize:12, color:'#4a5568', fontWeight:500 }}>{cat.label}</span>
+          <span style={{ fontSize:12, color:'#3b4e6c', fontWeight:500 }}>{cat.label}</span>
         </div>
       ))}
     </div>
@@ -873,21 +873,21 @@ function PlanPreviewModal({ plan, onAccept, onClose, isMobile }) {
   return (
     <div style={{ position:'fixed', inset:0, background:'rgba(40,50,90,0.28)', backdropFilter:'blur(8px)', WebkitBackdropFilter:'blur(8px)', zIndex:220, display:'flex', alignItems:isMobile?'flex-end':'center', justifyContent:'center', padding:isMobile?0:20, animation:'ts-fade .18s ease' }}
       onClick={e => e.target === e.currentTarget && onClose()}>
-      <div style={{ background:'rgba(255,255,255,0.97)', backdropFilter:'blur(40px)', WebkitBackdropFilter:'blur(40px)', border:'1px solid rgba(255,255,255,0.99)', width: isMobile?'100%':'min(480px,100%)', maxHeight:'88vh', overflowY:'auto', borderRadius: isMobile?'24px 24px 0 0':24, boxShadow:'0 24px 64px rgba(60,70,130,0.22)', padding:22, animation:(isMobile?'ts-sheet':'cal-slide')+' .24s ease' }}>
+      <div style={{ background:'#ffffff', backdropFilter:'blur(40px)', WebkitBackdropFilter:'blur(40px)', border:'1px solid #dce6f3', width: isMobile?'100%':'min(480px,100%)', maxHeight:'88vh', overflowY:'auto', borderRadius: isMobile?'24px 24px 0 0':24, boxShadow:'0 24px 64px rgba(60,70,130,0.22)', padding:22, animation:(isMobile?'ts-sheet':'cal-slide')+' .24s ease' }}>
         <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:6 }}>
-          <div style={{ fontSize:16, fontWeight:700, color:'#1a1a2e' }}>🤖 AI จัดตารางให้</div>
-          <button onClick={onClose} style={{ width:30, height:30, borderRadius:9, background:'rgba(0,0,0,0.04)', border:'none', fontSize:18, cursor:'pointer', color:'#6b7099' }}>×</button>
+          <div style={{ fontSize:16, fontWeight:700, color:'#142443' }}>🤖 AI จัดตารางให้</div>
+          <button onClick={onClose} style={{ width:30, height:30, borderRadius:9, background:'rgba(0,0,0,0.04)', border:'none', fontSize:18, cursor:'pointer', color:'#596d87' }}>×</button>
         </div>
-        {date && <div style={{ fontSize:12.5, color:'#9ca3af', marginBottom:14 }}>{fmtDate(date)} · เวลาทำงาน 09:00–18:00</div>}
+        {date && <div style={{ fontSize:12.5, color:'#6d7e99', marginBottom:14 }}>{fmtDate(date)} · เวลาทำงาน 09:00–18:00</div>}
 
-        {loading && <div style={{ padding:'30px 0', textAlign:'center', color:'#6C63FF', fontSize:14 }}>⏳ กำลังวิเคราะห์และจัดตาราง...</div>}
+        {loading && <div style={{ padding:'30px 0', textAlign:'center', color:'#315CE0', fontSize:14 }}>⏳ กำลังวิเคราะห์และจัดตาราง...</div>}
 
-        {none && <div style={{ padding:'24px 0', textAlign:'center', color:'#9ca3af', fontSize:14 }}>ไม่มีงานที่ยังไม่จัดเวลาสำหรับวันนี้ 🎉</div>}
+        {none && <div style={{ padding:'24px 0', textAlign:'center', color:'#6d7e99', fontSize:14 }}>ไม่มีงานที่ยังไม่จัดเวลาสำหรับวันนี้ 🎉</div>}
 
         {!loading && !none && (
           <>
             {strategy && (
-              <div style={{ background:'linear-gradient(135deg,rgba(108,99,255,0.08),rgba(167,139,250,0.05))', border:'1px solid rgba(108,99,255,0.16)', borderRadius:12, padding:'10px 13px', marginBottom:14, fontSize:12.5, color:'#4a5568', lineHeight:1.6 }}>
+              <div style={{ background:'linear-gradient(135deg,rgba(49,92,224,0.08),rgba(167,139,250,0.05))', border:'1px solid rgba(49,92,224,0.16)', borderRadius:12, padding:'10px 13px', marginBottom:14, fontSize:12.5, color:'#3b4e6c', lineHeight:1.6 }}>
                 ✨ {strategy}
               </div>
             )}
@@ -895,13 +895,13 @@ function PlanPreviewModal({ plan, onAccept, onClose, isMobile }) {
               {placed.map((p,i) => {
                 const cat = getCat(p.category || 'other')
                 return (
-                  <div key={i} style={{ display:'flex', alignItems:'center', gap:10, background:'rgba(255,255,255,0.8)', borderLeft:`3px solid ${cat.color}`, border:'1px solid rgba(200,210,240,0.5)', borderLeftWidth:3, borderRadius:10, padding:'9px 11px' }}>
+                  <div key={i} style={{ display:'flex', alignItems:'center', gap:10, background:'#ffffff', borderLeft:`3px solid ${cat.color}`, border:'1px solid #dce6f3', borderLeftWidth:3, borderRadius:10, padding:'9px 11px' }}>
                     <div style={{ fontSize:13, fontWeight:700, color:cat.color, minWidth:96 }}>{fmtHM(new Date(p.startAt))}–{fmtHM(new Date(p.endAt))}</div>
-                    <div style={{ fontSize:13, color:'#1a1a2e', flex:1, overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{cat.icon} {p.title}</div>
+                    <div style={{ fontSize:13, color:'#142443', flex:1, overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{cat.icon} {p.title}</div>
                   </div>
                 )
               })}
-              {placed.length === 0 && <div style={{ fontSize:13, color:'#9ca3af', textAlign:'center', padding:'12px 0' }}>ไม่มีช่องเวลาว่างพอในวันนี้</div>}
+              {placed.length === 0 && <div style={{ fontSize:13, color:'#6d7e99', textAlign:'center', padding:'12px 0' }}>ไม่มีช่องเวลาว่างพอในวันนี้</div>}
             </div>
             {unplaced.length > 0 && (
               <div style={{ fontSize:12, color:'#F59E0B', background:'rgba(245,158,11,0.08)', border:'1px solid rgba(245,158,11,0.2)', borderRadius:10, padding:'8px 11px', marginBottom:14 }}>
@@ -909,8 +909,8 @@ function PlanPreviewModal({ plan, onAccept, onClose, isMobile }) {
               </div>
             )}
             <div style={{ display:'flex', gap:8, justifyContent:'flex-end' }}>
-              <button onClick={onClose} style={{ padding:'9px 18px', background:'rgba(255,255,255,0.65)', border:'1px solid rgba(200,210,240,0.5)', borderRadius:11, fontSize:13, color:'#6b7099', cursor:'pointer', fontFamily:'inherit' }}>ยกเลิก</button>
-              <button onClick={onAccept} disabled={!placed.length} style={{ padding:'9px 22px', background: placed.length?'linear-gradient(135deg,#6C63FF,#9B8FFF)':'rgba(200,210,240,0.5)', border:'none', borderRadius:11, fontSize:13, fontWeight:700, color: placed.length?'white':'#9ca3af', cursor: placed.length?'pointer':'default', fontFamily:'inherit', boxShadow: placed.length?'0 4px 12px rgba(108,99,255,0.32)':'none' }}>✓ ใช้ตารางนี้</button>
+              <button onClick={onClose} style={{ padding:'9px 18px', background:'#ffffff', border:'1px solid #dce6f3', borderRadius:11, fontSize:13, color:'#596d87', cursor:'pointer', fontFamily:'inherit' }}>ยกเลิก</button>
+              <button onClick={onAccept} disabled={!placed.length} style={{ padding:'9px 22px', background: placed.length?'linear-gradient(135deg,#376fea,#3d59d8 75%,#635bdc)':'#dce6f3', border:'none', borderRadius:11, fontSize:13, fontWeight:700, color: placed.length?'white':'#6d7e99', cursor: placed.length?'pointer':'default', fontFamily:'inherit', boxShadow: placed.length?'0 4px 12px rgba(49,92,224,0.32)':'none' }}>✓ ใช้ตารางนี้</button>
             </div>
           </>
         )}
@@ -1123,17 +1123,17 @@ export default function CalendarPage({ logs, onAddLog, onEditLog, onDeleteLog, o
       <div style={{ marginBottom:18 }}>
         <div style={{ display:'flex', alignItems:'flex-start', justifyContent:'space-between', flexWrap:'wrap', gap:10 }}>
           <div>
-            <div style={{ fontSize:22, fontWeight:700, color:'#1a1a2e' }}>Calendar</div>
-            <div style={{ fontSize:13, color:'#9ca3af', marginTop:2 }}>วางแผนงานแบบ time-blocking · ลากงานมาวางบนตารางเวลา</div>
+            <div style={{ fontSize:22, fontWeight:700, color:'#142443' }}>Calendar</div>
+            <div style={{ fontSize:13, color:'#6d7e99', marginTop:2 }}>วางแผนงานแบบ time-blocking · ลากงานมาวางบนตารางเวลา</div>
           </div>
           {!isMobile && showPanel && (
-            <button onClick={aiPlanDay} disabled={!!planPreview?.loading} style={{ padding:'9px 18px', borderRadius:12, fontSize:13, fontWeight:700, border:'1px solid rgba(108,99,255,0.3)', background:'rgba(108,99,255,0.1)', color:'#6C63FF', cursor:'pointer', fontFamily:'inherit' }}>🤖 จัดตารางให้</button>
+            <button onClick={aiPlanDay} disabled={!!planPreview?.loading} style={{ padding:'9px 18px', borderRadius:12, fontSize:13, fontWeight:700, border:'1px solid rgba(49,92,224,0.3)', background:'rgba(49,92,224,0.1)', color:'#315CE0', cursor:'pointer', fontFamily:'inherit' }}>🤖 จัดตารางให้</button>
           )}
         </div>
 
         {/* View toggle — responsive segmented control (full-width on mobile) */}
         <div style={{ display:'flex', gap:10, marginTop:14, flexWrap:'wrap', alignItems:'center' }}>
-          <div style={{ display:'flex', gap:4, flex: isMobile ? '1 1 100%' : '0 0 auto', background:'rgba(255,255,255,0.55)', border:'1px solid rgba(200,210,240,0.5)', borderRadius:14, padding:4 }}>
+          <div style={{ display:'flex', gap:4, flex: isMobile ? '1 1 100%' : '0 0 auto', background:'#ffffff', border:'1px solid #dce6f3', borderRadius:14, padding:4 }}>
             {[
               { key:'dayGridMonth', label:'เดือน' },
               { key:'timeGridWeek', label:'สัปดาห์' },
@@ -1142,15 +1142,15 @@ export default function CalendarPage({ logs, onAddLog, onEditLog, onDeleteLog, o
               <button key={v.key} onClick={() => { setView(v.key); calendarRef.current?.getApi().changeView(v.key) }} style={{
                 flex:1, padding:'10px 16px', borderRadius:10, fontSize:14, fontWeight: view===v.key?700:600,
                 border:'none', whiteSpace:'nowrap', minWidth: isMobile ? 0 : 78,
-                background: view===v.key ? 'linear-gradient(135deg,#6C63FF,#9B8FFF)' : 'transparent',
-                color: view===v.key ? '#fff' : '#6b7099',
+                background: view===v.key ? 'linear-gradient(135deg,#376fea,#3d59d8 75%,#635bdc)' : 'transparent',
+                color: view===v.key ? '#fff' : '#596d87',
                 cursor:'pointer', fontFamily:'inherit', transition:'all .15s',
-                boxShadow: view===v.key ? '0 2px 8px rgba(108,99,255,0.3)' : 'none',
+                boxShadow: view===v.key ? '0 2px 8px rgba(49,92,224,0.3)' : 'none',
               }}>{v.label}</button>
             ))}
           </div>
           {isMobile && showPanel && (
-            <button onClick={aiPlanDay} disabled={!!planPreview?.loading} style={{ flex:'1 1 100%', padding:'12px', borderRadius:12, fontSize:14, fontWeight:700, border:'1px solid rgba(108,99,255,0.3)', background:'rgba(108,99,255,0.1)', color:'#6C63FF', cursor:'pointer', fontFamily:'inherit' }}>🤖 จัดตารางให้</button>
+            <button onClick={aiPlanDay} disabled={!!planPreview?.loading} style={{ flex:'1 1 100%', padding:'12px', borderRadius:12, fontSize:14, fontWeight:700, border:'1px solid rgba(49,92,224,0.3)', background:'rgba(49,92,224,0.1)', color:'#315CE0', cursor:'pointer', fontFamily:'inherit' }}>🤖 จัดตารางให้</button>
           )}
         </div>
       </div>
@@ -1164,7 +1164,7 @@ export default function CalendarPage({ logs, onAddLog, onEditLog, onDeleteLog, o
       {/* Unscheduled panel (week/day) + Calendar */}
       <div style={{ display:'flex', flexDirection: isMobile ? 'column' : 'row', gap:16, alignItems:'stretch' }}>
         {showPanel && <UnscheduledPanel tasks={unscheduledTasks} panelRef={panelRef} isMobile={isMobile} />}
-        <div onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} style={{ flex:1, minWidth:0, background:'rgba(255,255,255,0.58)', backdropFilter:'blur(24px)', WebkitBackdropFilter:'blur(24px)', border:'1px solid rgba(255,255,255,0.92)', borderRadius:24, padding: isMobile ? 12 : 22, boxShadow:'0 8px 32px rgba(100,110,200,0.1)' }}>
+        <div onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} style={{ flex:1, minWidth:0, background:'#ffffff', backdropFilter:'blur(24px)', WebkitBackdropFilter:'blur(24px)', border:'1px solid #dce6f3', borderRadius:24, padding: isMobile ? 12 : 22, boxShadow:'0 8px 32px rgba(38,75,134,0.1)' }}>
           <FullCalendar
             ref={calendarRef}
             plugins={[dayGridPlugin, timeGridPlugin, interactionPlugin]}
@@ -1206,7 +1206,7 @@ export default function CalendarPage({ logs, onAddLog, onEditLog, onDeleteLog, o
       </div>
 
       {/* Hint */}
-      <div style={{ marginTop:12, fontSize:12, color:'#9ca3af', textAlign:'center', display:'flex', alignItems:'center', justifyContent:'center', gap:12, flexWrap:'wrap' }}>
+      <div style={{ marginTop:12, fontSize:12, color:'#6d7e99', textAlign:'center', display:'flex', alignItems:'center', justifyContent:'center', gap:12, flexWrap:'wrap' }}>
         <span>🖱 ลากงานมาวางบนตารางเพื่อจัดเวลา</span>
         <span>·</span>
         <span>ลาก/ปรับขอบเพื่อเปลี่ยนเวลา (บันทึกอัตโนมัติ)</span>

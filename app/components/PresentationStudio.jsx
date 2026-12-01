@@ -17,7 +17,7 @@ const SlideCanvas = memo(function SlideCanvas({ slide, theme, index, total }) {
   const text = isDark ? '#F1F5F9' : '#1E293B'
   const text2 = isDark ? 'rgba(241,245,249,0.65)' : '#64748B'
   const text3 = isDark ? 'rgba(241,245,249,0.35)' : '#94A3B8'
-  const card = isDark ? 'rgba(255,255,255,0.06)' : 'rgba(255,255,255,0.85)'
+  const card = isDark ? 'rgba(255,255,255,0.06)' : '#ffffff'
   const cardBd = isDark ? 'rgba(255,255,255,0.12)' : 'rgba(226,232,240,0.95)'
 
   const wrap = { width: '100%', height: '100%', background: bg, position: 'relative', overflow: 'hidden', fontFamily: 'Inter,"IBM Plex Sans Thai",system-ui,sans-serif' }
@@ -29,7 +29,7 @@ const SlideCanvas = memo(function SlideCanvas({ slide, theme, index, total }) {
     </>
   )
   const pager = <div style={{ position: 'absolute', bottom: 12, right: 18, fontSize: 10, color: text3, fontWeight: 500 }}>{index + 1}/{total}</div>
-  const eyebrow = (txt) => <div style={{ fontSize: 9, fontWeight: 800, color: accent, letterSpacing: 2.5, marginBottom: 8, opacity: .9, textTransform: 'uppercase' }}>{txt}</div>
+  const eyebrow = (txt) => <div style={{ fontSize: 9, fontWeight: 800, color: accent, letterSpacing: 0, marginBottom: 8, opacity: .9 }}>{txt}</div>
 
   if (slide.type === 'cover') return (
     <div style={wrap}>{orbs}
@@ -72,7 +72,7 @@ const SlideCanvas = memo(function SlideCanvas({ slide, theme, index, total }) {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 10 }}>
           {(slide.stats || []).slice(0, 6).map((s, i) => (
             <div key={i} style={{ background: card, border: `1px solid ${cardBd}`, borderRadius: 12, padding: '14px 10px', textAlign: 'center' }}>
-              <div style={{ fontSize: 9, color: text3, marginBottom: 5, fontWeight: 700, letterSpacing: .8, textTransform: 'uppercase' }}>{s.label}</div>
+              <div style={{ fontSize: 9, color: text3, marginBottom: 5, fontWeight: 700, letterSpacing: 0 }}>{s.label}</div>
               <div style={{ fontSize: 24, fontWeight: 800, color: s.color ? '#' + String(s.color).replace('#', '') : accent, lineHeight: 1 }}>{s.value}</div>
               {s.sub && <div style={{ fontSize: 9, color: text3, marginTop: 4 }}>{s.sub}</div>}
             </div>
@@ -252,7 +252,7 @@ const Thumb = memo(function Thumb({ slide, theme, index, total, active, busy, on
       aria-selected={active}
       aria-label={`Slide ${index + 1}: ${slide.title || slide.section || slide.type}`}
       className="psx-thumb"
-      style={{ borderColor: active ? '#6C63FF' : 'transparent' }}
+      style={{ borderColor: active ? '#315CE0' : 'transparent' }}
     >
       <div style={{ aspectRatio: '16/9', position: 'relative', overflow: 'hidden', background: '#' + theme.bg, borderRadius: 8 }}>
         <div style={{ transform: 'scale(0.22)', transformOrigin: 'top left', width: '454%', height: '454%', pointerEvents: 'none' }}>
@@ -443,7 +443,7 @@ export default function PresentationStudio({ logs = [], brand = 'StayScape' }) {
             {renderPeriod(false)}
 
             <div className="psx-stats4" role="group" aria-label="Selected month summary">
-              {[{ v: stats.total, l: lang === 'th' ? 'งาน' : 'Tasks', c: '#6C63FF' },
+              {[{ v: stats.total, l: lang === 'th' ? 'งาน' : 'Tasks', c: '#315CE0' },
                 { v: stats.hours, l: lang === 'th' ? 'ชั่วโมง' : 'Hours', c: '#06B6D4' },
                 { v: stats.done, l: lang === 'th' ? 'เสร็จ' : 'Done', c: '#10B981' },
                 { v: imgCount, l: lang === 'th' ? 'รูปภาพ' : 'Images', c: '#F59E0B' }].map((s, i) => (
@@ -619,7 +619,7 @@ export default function PresentationStudio({ logs = [], brand = 'StayScape' }) {
 // STYLES — responsive 320px → 1920px, dark-mode aware
 // ─────────────────────────────────────────────────────────────
 const CSS = `
-.psx{--psx-accent:#6C63FF;--psx-fg:#1a1a2e;--psx-muted:#9ca3af;--psx-surface:rgba(255,255,255,.72);--psx-surface2:rgba(255,255,255,.55);--psx-border:rgba(200,210,240,.5);--psx-bg2:rgba(230,233,255,.4);font-family:Inter,'IBM Plex Sans Thai',system-ui,sans-serif;color:var(--psx-fg);height:100%;}
+.psx{--psx-accent:#315CE0;--psx-fg:#142443;--psx-muted:#6d7e99;--psx-surface:#ffffff;--psx-surface2:#ffffff;--psx-border:#dce6f3;--psx-bg2:rgba(230,233,255,.4);font-family: inherit;color:var(--psx-fg);height:100%;}
 @media (prefers-color-scheme: dark){
   .psx{--psx-fg:#e2e8f0;--psx-muted:#64748b;--psx-surface:rgba(30,41,59,.7);--psx-surface2:rgba(30,41,59,.5);--psx-border:rgba(100,116,139,.35);--psx-bg2:rgba(15,23,42,.5);}
 }
@@ -628,28 +628,28 @@ const CSS = `
 .psx-btn:hover:not(:disabled){transform:translateY(-1px)}
 .psx-btn:disabled{opacity:.5;cursor:default}
 .psx-btn:focus-visible{outline:2px solid var(--psx-accent);outline-offset:2px}
-.psx-primary{background:linear-gradient(135deg,#6C63FF,#9B8FFF);color:#fff;box-shadow:0 4px 12px rgba(108,99,255,.3)}
+.psx-primary{background:linear-gradient(135deg,#376fea,#3d59d8 75%,#635bdc);color:#fff;box-shadow:0 4px 12px rgba(49,92,224,.3)}
 .psx-ghost{background:var(--psx-surface2);color:var(--psx-fg);border:1px solid var(--psx-border)}
 .psx-icon{padding:7px 12px}
 .psx-input{width:100%;background:var(--psx-surface2);border:1px solid var(--psx-border);border-radius:11px;padding:10px 13px;font-size:13px;color:var(--psx-fg);font-family:inherit;outline:none;resize:vertical;line-height:1.6}
-.psx-input:focus{border-color:rgba(108,99,255,.5);box-shadow:0 0 0 3px rgba(108,99,255,.12)}
-.psx-select{flex:1;background:var(--psx-surface2);border:1px solid var(--psx-border);border-radius:11px;padding:10px 12px;font-size:13px;color:var(--psx-fg);font-family:inherit;outline:none;cursor:pointer}
-.psx-select:focus{border-color:rgba(108,99,255,.5);box-shadow:0 0 0 3px rgba(108,99,255,.12)}
-.psx-lbl{display:block;font-size:10px;font-weight:700;color:var(--psx-muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:7px}
+.psx-input:focus{border-color:rgba(49,92,224,.5);box-shadow:0 0 0 3px rgba(49,92,224,.12)}
+.psx-select{flex:1;min-width:0;background:var(--psx-surface2);border:1px solid var(--psx-border);border-radius:11px;padding:10px 12px;font-size:13px;color:var(--psx-fg);font-family:inherit;outline:none;cursor:pointer}
+.psx-select:focus{border-color:rgba(49,92,224,.5);box-shadow:0 0 0 3px rgba(49,92,224,.12)}
+.psx-lbl{display:block;font-size:10px;font-weight:700;color:var(--psx-muted);letter-spacing:0;margin-bottom:7px}
 .psx-hint{font-size:11px;color:var(--psx-muted);margin-top:7px}
 .psx-error{font-size:12px;color:#EF4444;background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.25);border-radius:10px;padding:9px 12px;margin-top:10px}
 .psx-field{margin-bottom:16px}
-.psx-card{background:var(--psx-surface);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--psx-border);border-radius:22px;box-shadow:0 8px 40px rgba(100,110,200,.12)}
+.psx-card{background:var(--psx-surface);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--psx-border);border-radius:22px;box-shadow:0 8px 40px rgba(38,75,134,.12)}
 .psx-spin{animation:psx-spin 1.1s linear infinite;display:inline-block}
 @keyframes psx-spin{to{transform:rotate(360deg)}}
-.psx-prog{height:4px;background:rgba(108,99,255,.14);border-radius:2px;overflow:hidden;margin-top:10px}
-.psx-prog-fill{height:100%;background:linear-gradient(90deg,#6C63FF,#9B8FFF);border-radius:2px;transition:width .35s ease}
+.psx-prog{height:4px;background:rgba(49,92,224,.14);border-radius:2px;overflow:hidden;margin-top:10px}
+.psx-prog-fill{height:100%;background:linear-gradient(90deg,#536ee3,#62b6f4);border-radius:2px;transition:width .35s ease}
 
 /* SETUP */
 .psx-setup{display:flex;justify-content:center;padding:18px 14px 90px;min-height:60vh}
 .psx-setup-card{padding:30px 24px;max-width:560px;width:100%;animation:psx-in .3s ease}
 @keyframes psx-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.psx-logo{width:58px;height:58px;border-radius:17px;background:linear-gradient(135deg,#6C63FF,#A78BFA);display:flex;align-items:center;justify-content:center;font-size:27px;margin:0 auto 12px;box-shadow:0 8px 24px rgba(108,99,255,.35)}
+.psx-logo{width:58px;height:58px;border-radius:17px;background:linear-gradient(135deg,#376fea,#3d59d8 75%,#635bdc);display:flex;align-items:center;justify-content:center;font-size:27px;margin:0 auto 12px;box-shadow:0 8px 24px rgba(49,92,224,.35)}
 .psx-h1{font-size:21px;font-weight:800;margin:0;letter-spacing:-.4px;color:var(--psx-fg)}
 .psx-sub{font-size:13px;color:var(--psx-muted);margin:6px 0 0;line-height:1.6}
 .psx-period{margin-bottom:18px}
@@ -658,11 +658,11 @@ const CSS = `
 .psx-stat-l{font-size:11px;color:var(--psx-muted);margin-top:3px}
 .psx-theme-scroll{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
 .psx-theme-card{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:8px 11px;border-radius:12px;border:2px solid var(--psx-border);background:var(--psx-surface2);cursor:pointer;font-family:inherit;font-size:11px;font-weight:500;color:var(--psx-fg);transition:.15s}
-.psx-theme-card.on{border-color:#6C63FF;background:rgba(108,99,255,.1);color:#6C63FF;font-weight:700}
+.psx-theme-card.on{border-color:#315CE0;background:rgba(49,92,224,.1);color:#315CE0;font-weight:700}
 .psx-theme-card:focus-visible{outline:2px solid var(--psx-accent);outline-offset:1px}
 .psx-seg{display:flex;gap:6px}
 .psx-seg button{flex:1;padding:9px;border-radius:10px;border:1px solid var(--psx-border);background:var(--psx-surface2);color:var(--psx-muted);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}
-.psx-seg button.on{background:rgba(108,99,255,.12);border-color:rgba(108,99,255,.4);color:#6C63FF}
+.psx-seg button.on{background:rgba(49,92,224,.12);border-color:rgba(49,92,224,.4);color:#315CE0}
 
 /* ACCORDION */
 .psx-acc{border:1px solid var(--psx-border);border-radius:14px;margin-bottom:12px;overflow:hidden;background:var(--psx-surface2)}
@@ -673,32 +673,32 @@ const CSS = `
 /* WORKSPACE */
 .psx-workspace{display:grid;grid-template-columns:1fr;gap:14px;padding:14px 14px 100px}
 .psx-col{min-width:0}
-.psx-col-title{font-size:11px;font-weight:800;color:var(--psx-muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:10px}
+.psx-col-title{font-size:11px;font-weight:800;color:var(--psx-muted);letter-spacing:0;margin-bottom:10px}
 .psx-col-preview{order:1}
 .psx-col-settings{order:2}
 .psx-col-slides{order:3}
 .psx-thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.psx-thumb{display:block;width:100%;border-radius:10px;overflow:hidden;cursor:pointer;border:2px solid transparent;background:var(--psx-surface);box-shadow:0 2px 8px rgba(100,110,200,.1);padding:0;font-family:inherit;transition:transform .12s}
+.psx-thumb{display:block;width:100%;border-radius:10px;overflow:hidden;cursor:pointer;border:2px solid transparent;background:var(--psx-surface);box-shadow:0 2px 8px rgba(38,75,134,.1);padding:0;font-family:inherit;transition:transform .12s}
 .psx-thumb:hover{transform:translateY(-2px)}
 .psx-thumb:focus-visible{outline:2px solid var(--psx-accent);outline-offset:2px}
 .psx-preview-bar{display:flex;align-items:center;gap:10px;margin-bottom:12px}
 .psx-preview-title{flex:1;text-align:center;font-size:13px;font-weight:600;color:var(--psx-fg);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.psx-stage{width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;box-shadow:0 20px 60px rgba(100,110,200,.22);position:relative}
+.psx-stage{width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;box-shadow:0 20px 60px rgba(38,75,134,.22);position:relative}
 .psx-stage:focus-visible{outline:3px solid var(--psx-accent);outline-offset:2px}
 .psx-stage-inner{width:100%;height:100%;position:relative;animation:psx-fade .25s ease}
 .psx-stage-busy{position:absolute;inset:0;background:rgba(15,23,42,.5);display:flex;align-items:center;justify-content:center}
 @keyframes psx-fade{from{opacity:.4}to{opacity:1}}
 .psx-dots{display:flex;gap:5px;align-items:center;justify-content:center;flex-wrap:wrap;margin:12px 0}
-.psx-dot{width:8px;height:8px;border-radius:4px;border:none;background:rgba(108,99,255,.28);cursor:pointer;padding:0;transition:.2s}
-.psx-dot.on{width:22px;background:#6C63FF}
+.psx-dot{width:8px;height:8px;border-radius:4px;border:none;background:rgba(49,92,224,.28);cursor:pointer;padding:0;transition:.2s}
+.psx-dot.on{width:22px;background:#315CE0}
 .psx-dot:focus-visible{outline:2px solid var(--psx-accent);outline-offset:2px}
 .psx-preview-actions{display:flex;gap:9px;flex-wrap:wrap}
 .psx-preview-actions>.psx-btn:first-child{flex:1;justify-content:center}
 .psx-export-wrap{position:relative}
 .psx-menu-backdrop{position:fixed;inset:0;z-index:15}
-.psx-menu{position:absolute;right:0;bottom:calc(100% + 6px);background:var(--psx-surface);backdrop-filter:blur(20px);border:1px solid var(--psx-border);border-radius:12px;box-shadow:0 8px 30px rgba(100,110,200,.25);padding:6px;min-width:200px;z-index:20;display:flex;flex-direction:column;gap:2px}
+.psx-menu{position:absolute;right:0;bottom:calc(100% + 6px);background:var(--psx-surface);backdrop-filter:blur(20px);border:1px solid var(--psx-border);border-radius:12px;box-shadow:0 8px 30px rgba(38,75,134,.25);padding:6px;min-width:200px;z-index:20;display:flex;flex-direction:column;gap:2px}
 .psx-menu button{text-align:left;padding:10px 12px;border-radius:9px;border:none;background:none;font-family:inherit;font-size:13px;color:var(--psx-fg);cursor:pointer}
-.psx-menu button:hover{background:rgba(108,99,255,.1)}
+.psx-menu button:hover{background:rgba(49,92,224,.1)}
 .psx-menu button:focus-visible{outline:2px solid var(--psx-accent);outline-offset:-2px}
 
 /* Tablet */

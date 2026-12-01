@@ -6,7 +6,7 @@ import { supabase } from '../../lib/supabase'
 
 const SENT = {
   positive: { label: 'บวก', bg: '#dcfce7', fg: '#16a34a' },
-  neutral: { label: 'กลาง', bg: '#f1f5f9', fg: '#64748b' },
+  neutral: { label: 'กลาง', bg: '#eaf0fb', fg: '#596d87' },
   negative: { label: 'ลบ', bg: '#fee2e2', fg: '#dc2626' },
 }
 const EMO = { happy: '😊', excited: '🤩', angry: '😡', frustrated: '😤', neutral: '😐' }
@@ -80,27 +80,26 @@ export default function CommentsPage() {
 }
 
 const CSS = `
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-  .cm-root { min-height:100vh; background:#f6f8fb; font-family:'Inter',sans-serif; color:#0f172a; padding:28px 16px; }
+  .cm-root { min-height:100vh; background:#eff5fc; font-family: inherit; color:#142443; padding:28px 16px; }
   .cm-wrap { max-width:920px; margin:0 auto; }
-  .cm-back { background:none; border:none; color:#2563EB; font-weight:600; font-size:13px; cursor:pointer; font-family:inherit; padding:0; margin-bottom:10px; }
+  .cm-back { background:none; border:none; color:#315CE0; font-weight:600; font-size:13px; cursor:pointer; font-family:inherit; padding:0; margin-bottom:10px; }
   .cm-title { font-size:22px; font-weight:800; margin:0; letter-spacing:-.4px; }
-  .cm-sub { font-size:12.5px; color:#94a3b8; margin:4px 0 16px; }
+  .cm-sub { font-size:12.5px; color:#6d7e99; margin:4px 0 16px; }
   .cm-filters { display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap; }
-  .cm-filters button { padding:7px 15px; border:1px solid #e2e8f0; background:#fff; border-radius:9px; font-size:12.5px; font-weight:600; color:#64748b; cursor:pointer; font-family:inherit; }
-  .cm-filters button.on { background:#2563EB; color:#fff; border-color:#2563EB; }
-  .cm-card { background:#fff; border:1px solid #eef2f7; border-radius:14px; overflow:hidden; box-shadow:0 1px 2px rgba(15,23,42,.04); }
+  .cm-filters button { padding:7px 15px; border:1px solid #dce6f3; background:#fff; border-radius:9px; font-size:12.5px; font-weight:600; color:#596d87; cursor:pointer; font-family:inherit; }
+  .cm-filters button.on { background:#315CE0; color:#fff; border-color:#315CE0; }
+  .cm-card { background:#fff; border:1px solid #dce6f3; border-radius:14px; overflow:hidden; box-shadow:0 1px 2px rgba(15,23,42,.04); }
   .cm-table { width:100%; border-collapse:collapse; font-size:13px; }
-  .cm-table th { text-align:left; padding:12px 14px; font-size:11px; font-weight:700; color:#94a3b8; text-transform:uppercase; border-bottom:1px solid #eef2f7; }
-  .cm-table td { padding:12px 14px; border-bottom:1px solid #f6f8fb; vertical-align:top; }
-  .cm-text > div:first-child { color:#0f172a; }
-  .cm-post { font-size:11px; color:#94a3b8; margin-top:3px; }
+  .cm-table th { text-align:left; padding:12px 14px; font-size:11px; font-weight:700; color:#6d7e99; text-transform:uppercase; border-bottom:1px solid #dce6f3; }
+  .cm-table td { padding:12px 14px; border-bottom:1px solid #eff5fc; vertical-align:top; }
+  .cm-text > div:first-child { color:#142443; }
+  .cm-post { font-size:11px; color:#6d7e99; margin-top:3px; }
   .cm-badge { font-size:11.5px; font-weight:700; padding:3px 10px; border-radius:999px; white-space:nowrap; }
-  .cm-pending { font-size:11px; color:#cbd5e1; }
-  .cm-emo { white-space:nowrap; color:#475569; font-size:12px; }
-  .cm-cat { font-size:11.5px; background:#eff4ff; color:#1d4ed8; padding:2px 9px; border-radius:7px; font-weight:600; }
-  .cm-num { text-align:center; color:#64748b; font-weight:600; }
-  .cm-state, .cm-err { padding:40px; text-align:center; color:#94a3b8; font-size:13px; }
+  .cm-pending { font-size:11px; color:#b8c6da; }
+  .cm-emo { white-space:nowrap; color:#3b4e6c; font-size:12px; }
+  .cm-cat { font-size:11.5px; background:#eaf0ff; color:#2446B4; padding:2px 9px; border-radius:7px; font-weight:600; }
+  .cm-num { text-align:center; color:#596d87; font-weight:600; }
+  .cm-state, .cm-err { padding:40px; text-align:center; color:#6d7e99; font-size:13px; }
   .cm-err { color:#dc2626; }
   @media (max-width:600px){ .cm-emo, .cm-table th:nth-child(3), .cm-table td:nth-child(3){ display:none; } }
 `

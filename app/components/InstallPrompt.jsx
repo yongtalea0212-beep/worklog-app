@@ -47,13 +47,13 @@ export default function InstallPrompt() {
   const wrap = {
     position: 'fixed', left: '50%', bottom: 'calc(env(safe-area-inset-bottom, 0px) + 18px)',
     transform: 'translateX(-50%)', zIndex: 2000, display: 'flex', flexDirection: 'column',
-    alignItems: 'center', gap: 8, fontFamily: 'Inter, system-ui, sans-serif',
+    alignItems: 'center', gap: 8, fontFamily:'inherit',
   }
   const pill = {
     display: 'flex', alignItems: 'center', gap: 10, padding: '11px 16px',
-    background: 'linear-gradient(135deg,#6C63FF,#9B8FFF)', color: '#fff',
+    background: 'linear-gradient(135deg,#376fea,#3d59d8 75%,#635bdc)', color: '#fff',
     borderRadius: 999, border: 'none', cursor: 'pointer', fontSize: 14, fontWeight: 700,
-    boxShadow: '0 8px 28px rgba(108,99,255,0.45)',
+    boxShadow: '0 8px 28px rgba(49,92,224,0.45)',
   }
   const xBtn = {
     background: 'rgba(255,255,255,0.25)', border: 'none', color: '#fff', width: 22, height: 22,

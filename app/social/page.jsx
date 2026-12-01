@@ -38,8 +38,8 @@ const NAV_ROUTES = {
   settings: '/social/settings',
 }
 
-const BLUE = '#2563EB'
-const SENT_COLORS = { Positive: '#16a34a', Neutral: '#94a3b8', Negative: '#dc2626' }
+const BLUE = '#315CE0'
+const SENT_COLORS = { Positive: '#16a34a', Neutral: '#6d7e99', Negative: '#dc2626' }
 
 function KpiCard({ label, value, sub, accent }) {
   return (
@@ -156,9 +156,9 @@ export default function SocialDashboard() {
                         <stop offset="95%" stopColor={BLUE} stopOpacity={0} />
                       </linearGradient>
                     </defs>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#eef2f7" />
-                    <XAxis dataKey="date" tick={{ fontSize: 11, fill: '#94a3b8' }} tickLine={false} axisLine={false} />
-                    <YAxis tick={{ fontSize: 11, fill: '#94a3b8' }} tickLine={false} axisLine={false} width={48} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#dce6f3" />
+                    <XAxis dataKey="date" tick={{ fontSize: 11, fill: '#6d7e99' }} tickLine={false} axisLine={false} />
+                    <YAxis tick={{ fontSize: 11, fill: '#6d7e99' }} tickLine={false} axisLine={false} width={48} />
                     <Tooltip />
                     <Area type="monotone" dataKey="engagement" stroke={BLUE} strokeWidth={2} fill="url(#eng)" />
                   </AreaChart>
@@ -190,9 +190,9 @@ export default function SocialDashboard() {
                 <div className="si-card-hint">โพสต์ที่มี engagement สูงสุด</div>
                 <ResponsiveContainer width="100%" height={260}>
                   <BarChart data={c.topPosts} layout="vertical" margin={{ top: 10, right: 16, left: 10, bottom: 0 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#eef2f7" horizontal={false} />
-                    <XAxis type="number" tick={{ fontSize: 11, fill: '#94a3b8' }} tickLine={false} axisLine={false} />
-                    <YAxis type="category" dataKey="name" width={140} tick={{ fontSize: 11, fill: '#64748b' }} tickLine={false} axisLine={false} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#dce6f3" horizontal={false} />
+                    <XAxis type="number" tick={{ fontSize: 11, fill: '#6d7e99' }} tickLine={false} axisLine={false} />
+                    <YAxis type="category" dataKey="name" width={140} tick={{ fontSize: 11, fill: '#596d87' }} tickLine={false} axisLine={false} />
                     <Tooltip />
                     <Bar dataKey="score" fill={BLUE} radius={[0, 6, 6, 0]} barSize={16} />
                   </BarChart>
@@ -232,53 +232,52 @@ export default function SocialDashboard() {
 }
 
 const CSS = `
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-  .si-root { display:flex; min-height:100vh; background:#f6f8fb; font-family:'Inter',sans-serif; color:#0f172a; }
-  .si-sidebar { width:248px; background:#fff; border-right:1px solid #eef2f7; padding:22px 16px; display:flex; flex-direction:column; position:sticky; top:0; height:100vh; }
+  .si-root { display:flex; min-height:100vh; background:#eff5fc; font-family: inherit; color:#142443; }
+  .si-sidebar { width:248px; background:#fff; border-right:1px solid #dce6f3; padding:22px 16px; display:flex; flex-direction:column; position:sticky; top:0; height:100vh; }
   .si-brand { display:flex; align-items:center; gap:11px; margin-bottom:26px; padding:0 6px; }
-  .si-brand-mark { width:40px; height:40px; border-radius:11px; background:linear-gradient(135deg,#2563EB,#60a5fa); color:#fff; font-weight:800; font-size:15px; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 14px rgba(37,99,235,.35); }
+  .si-brand-mark { width:40px; height:40px; border-radius:11px; background:linear-gradient(135deg,#315CE0,#62B6F4); color:#fff; font-weight:800; font-size:15px; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 14px rgba(49,92,224,.35); }
   .si-brand-name { font-weight:800; font-size:15px; letter-spacing:-.3px; }
-  .si-brand-sub { font-size:11px; color:#94a3b8; }
+  .si-brand-sub { font-size:11px; color:#6d7e99; }
   .si-nav { display:flex; flex-direction:column; gap:2px; flex:1; }
-  .si-nav-item { display:flex; align-items:center; gap:11px; padding:10px 12px; border-radius:10px; font-size:13.5px; font-weight:500; color:#475569; cursor:pointer; }
-  .si-nav-item.active { background:#eff4ff; color:#2563EB; font-weight:700; }
-  .si-nav-item.soon { color:#94a3b8; cursor:default; }
-  .si-nav-item.soon:hover { background:#f8fafc; }
-  .si-nav-item.link { color:#475569; cursor:pointer; }
-  .si-nav-item.link:hover { background:#f1f5f9; }
+  .si-nav-item { display:flex; align-items:center; gap:11px; padding:10px 12px; border-radius:10px; font-size:13.5px; font-weight:500; color:#3b4e6c; cursor:pointer; }
+  .si-nav-item.active { background:#eaf0ff; color:#315CE0; font-weight:700; }
+  .si-nav-item.soon { color:#6d7e99; cursor:default; }
+  .si-nav-item.soon:hover { background:#f2f7ff; }
+  .si-nav-item.link { color:#3b4e6c; cursor:pointer; }
+  .si-nav-item.link:hover { background:#eaf0fb; }
   .si-header-actions { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
-  .si-import-btn { background:#2563EB; color:#fff; border:none; border-radius:10px; padding:9px 16px; font-size:13px; font-weight:700; cursor:pointer; font-family:inherit; box-shadow:0 4px 14px rgba(37,99,235,.3); }
+  .si-import-btn { background:#315CE0; color:#fff; border:none; border-radius:10px; padding:9px 16px; font-size:13px; font-weight:700; cursor:pointer; font-family:inherit; box-shadow:0 4px 14px rgba(49,92,224,.3); }
   .si-nav-icon { font-size:15px; width:18px; text-align:center; }
-  .si-soon { margin-left:auto; font-size:9.5px; background:#f1f5f9; color:#94a3b8; padding:2px 6px; border-radius:6px; font-weight:600; }
-  .si-signout { margin-top:12px; padding:10px; border:1px solid #eef2f7; background:#fff; border-radius:10px; font-size:13px; color:#64748b; cursor:pointer; font-family:inherit; font-weight:600; }
-  .si-signout:hover { background:#f8fafc; }
+  .si-soon { margin-left:auto; font-size:9.5px; background:#eaf0fb; color:#6d7e99; padding:2px 6px; border-radius:6px; font-weight:600; }
+  .si-signout { margin-top:12px; padding:10px; border:1px solid #dce6f3; background:#fff; border-radius:10px; font-size:13px; color:#596d87; cursor:pointer; font-family:inherit; font-weight:600; }
+  .si-signout:hover { background:#f2f7ff; }
   .si-main { flex:1; padding:28px 32px; max-width:1280px; }
   .si-header { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; margin-bottom:24px; flex-wrap:wrap; }
   .si-title { font-size:24px; font-weight:800; letter-spacing:-.5px; margin:0; }
-  .si-subtitle { font-size:13px; color:#94a3b8; margin:4px 0 0; }
-  .si-banner { font-size:12px; font-weight:600; color:#1d4ed8; background:#eff4ff; border:1px solid #dbe6ff; padding:8px 13px; border-radius:10px; text-decoration:none; }
-  .si-state { padding:60px; text-align:center; color:#94a3b8; font-size:14px; }
+  .si-subtitle { font-size:13px; color:#6d7e99; margin:4px 0 0; }
+  .si-banner { font-size:12px; font-weight:600; color:#2446B4; background:#eaf0ff; border:1px solid #c6d7ff; padding:8px 13px; border-radius:10px; text-decoration:none; }
+  .si-state { padding:60px; text-align:center; color:#6d7e99; font-size:14px; }
   .si-err { color:#dc2626; }
-  .si-card { background:#fff; border:1px solid #eef2f7; border-radius:16px; padding:20px; box-shadow:0 1px 2px rgba(15,23,42,.04); }
+  .si-card { background:#fff; border:1px solid #dce6f3; border-radius:16px; padding:20px; box-shadow:0 1px 2px rgba(15,23,42,.04); }
   .si-kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; margin-bottom:18px; }
   .si-kpi { padding:18px; }
-  .si-kpi-label { font-size:12px; font-weight:600; color:#94a3b8; }
+  .si-kpi-label { font-size:12px; font-weight:600; color:#6d7e99; }
   .si-kpi-value { font-size:30px; font-weight:800; letter-spacing:-1px; margin-top:6px; }
-  .si-kpi-sub { font-size:11.5px; color:#94a3b8; margin-top:4px; }
+  .si-kpi-sub { font-size:11.5px; color:#6d7e99; margin-top:4px; }
   .si-grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:18px; }
   .si-card-title { font-size:15px; font-weight:700; }
-  .si-card-hint { font-size:11.5px; color:#94a3b8; margin:2px 0 12px; }
-  .si-legend { display:flex; gap:16px; justify-content:center; font-size:12px; color:#64748b; margin-top:6px; }
+  .si-card-hint { font-size:11.5px; color:#6d7e99; margin:2px 0 12px; }
+  .si-legend { display:flex; gap:16px; justify-content:center; font-size:12px; color:#596d87; margin-top:6px; }
   .si-legend i { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:6px; vertical-align:middle; }
   .si-rank { display:flex; flex-direction:column; gap:14px; margin-top:6px; }
   .si-rank-row { display:flex; align-items:center; gap:12px; }
-  .si-rank-no { width:22px; height:22px; border-radius:7px; background:#eff4ff; color:#2563EB; font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .si-rank-no { width:22px; height:22px; border-radius:7px; background:#eaf0ff; color:#315CE0; font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center; }
   .si-rank-name { font-size:13px; font-weight:600; width:130px; }
-  .si-rank-bar { flex:1; height:8px; background:#f1f5f9; border-radius:6px; overflow:hidden; }
-  .si-rank-bar div { height:100%; background:linear-gradient(90deg,#2563EB,#60a5fa); border-radius:6px; }
-  .si-rank-score { font-size:13px; font-weight:700; color:#2563EB; width:34px; text-align:right; }
+  .si-rank-bar { flex:1; height:8px; background:#eaf0fb; border-radius:6px; overflow:hidden; }
+  .si-rank-bar div { height:100%; background:linear-gradient(90deg,#315CE0,#62B6F4); border-radius:6px; }
+  .si-rank-score { font-size:13px; font-weight:700; color:#315CE0; width:34px; text-align:right; }
   .si-chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
-  .si-chip { font-size:12.5px; font-weight:600; color:#1d4ed8; background:#eff4ff; border:1px solid #dbe6ff; padding:6px 12px; border-radius:999px; }
+  .si-chip { font-size:12.5px; font-weight:600; color:#2446B4; background:#eaf0ff; border:1px solid #c6d7ff; padding:6px 12px; border-radius:999px; }
   @media (max-width:900px) {
     .si-sidebar { display:none; }
     .si-grid-2 { grid-template-columns:1fr; }

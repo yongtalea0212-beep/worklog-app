@@ -72,24 +72,24 @@ function Panel({ title, icon, children, defaultOpen = false }) {
   const [open, setOpen] = useState(defaultOpen)
   return (
     <div style={{
-      border: '1px solid var(--card-border, rgba(200,210,240,0.4))',
+      border: '1px solid var(--card-border, #dce6f3)',
       borderRadius: 16, overflow: 'hidden', marginBottom: 10,
     }}>
       <button
         onClick={() => setOpen(v => !v)}
         style={{
           width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-          padding: '14px 18px', background: 'rgba(255,255,255,0.5)',
+          padding: '14px 18px', background: '#ffffff',
           border: 'none', cursor: 'pointer', fontFamily: 'inherit',
         }}
       >
-        <span style={{ display: 'flex', alignItems: 'center', gap: 10, fontWeight: 600, fontSize: 14, color: 'var(--text, #1a1a2e)' }}>
+        <span style={{ display: 'flex', alignItems: 'center', gap: 10, fontWeight: 600, fontSize: 14, color: 'var(--text, #142443)' }}>
           <span style={{ fontSize: 18 }}>{icon}</span>{title}
         </span>
-        <span style={{ fontSize: 12, color: 'var(--text3, #9ca3af)', transition: 'transform 0.2s', transform: open ? 'rotate(180deg)' : 'rotate(0deg)' }}>▼</span>
+        <span style={{ fontSize: 12, color: 'var(--text3, #6d7e99)', transition: 'transform 0.2s', transform: open ? 'rotate(180deg)' : 'rotate(0deg)' }}>▼</span>
       </button>
       {open && (
-        <div style={{ padding: '16px 18px', background: 'rgba(255,255,255,0.3)', borderTop: '1px solid rgba(200,210,240,0.3)' }}>
+        <div style={{ padding: '16px 18px', background: 'rgba(255,255,255,0.3)', borderTop: '1px solid #dce6f3' }}>
           {children}
         </div>
       )}
@@ -100,7 +100,7 @@ function Panel({ title, icon, children, defaultOpen = false }) {
 // ─── Status dot ────────────────────────────────────────────────────────────
 
 function StatusDot({ status }) {
-  const color = status === 'done' ? '#10B981' : status === 'in_progress' ? '#6C63FF' : '#F59E0B'
+  const color = status === 'done' ? '#10B981' : status === 'in_progress' ? '#315CE0' : '#F59E0B'
   return <span style={{ width: 8, height: 8, borderRadius: '50%', background: color, display: 'inline-block', flexShrink: 0 }} />
 }
 
@@ -273,8 +273,8 @@ const ProfilePage = memo(function ProfilePage({ user, logs, onLogout, onNavigate
         <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63h2.386c.349 0 .63.285.63.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63.349 0 .631.285.631.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.281.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/>
       </svg>
     )}
-    return { bg: 'rgba(108,99,255,0.1)', border: 'rgba(108,99,255,0.3)', color: '#6C63FF', label: 'Email', icon: (
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6C63FF" strokeWidth="2">
+    return { bg: 'rgba(49,92,224,0.1)', border: 'rgba(49,92,224,0.3)', color: '#315CE0', label: 'Email', icon: (
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#315CE0" strokeWidth="2">
         <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
         <polyline points="22,6 12,13 2,6"/>
       </svg>
@@ -283,7 +283,7 @@ const ProfilePage = memo(function ProfilePage({ user, logs, onLogout, onNavigate
 
   // ── KPI cards data ──────────────────────────────────────────────────────
   const kpiCards = [
-    { label: 'งานทั้งหมด', value: stats.total, unit: 'งาน', color: '#6C63FF', bg: 'rgba(108,99,255,0.08)', icon: '📋' },
+    { label: 'งานทั้งหมด', value: stats.total, unit: 'งาน', color: '#315CE0', bg: 'rgba(49,92,224,0.08)', icon: '📋' },
     { label: 'ชั่วโมงรวม', value: stats.totalHours, unit: 'ชม.', color: '#06B6D4', bg: 'rgba(6,182,212,0.08)', icon: '⏱️' },
     { label: 'งานเสร็จ', value: stats.done, unit: 'งาน', color: '#10B981', bg: 'rgba(16,185,129,0.08)', icon: '✅' },
     { label: 'โปรเจกต์', value: stats.projects, unit: 'หมวด', color: '#F59E0B', bg: 'rgba(245,158,11,0.08)', icon: '📁' },
@@ -292,26 +292,26 @@ const ProfilePage = memo(function ProfilePage({ user, logs, onLogout, onNavigate
   ]
 
   const cardStyle = {
-    background: 'var(--card, rgba(255,255,255,0.68))',
+    background: 'var(--card, #ffffff)',
     backdropFilter: 'var(--blur, blur(20px))',
     WebkitBackdropFilter: 'var(--blur, blur(20px))',
-    border: '1px solid var(--card-border, rgba(200,210,240,0.5))',
+    border: '1px solid var(--card-border, #dce6f3)',
     borderRadius: 24,
     padding: 24,
-    boxShadow: 'var(--shadow-card, 0 4px 24px rgba(108,99,255,0.07))',
+    boxShadow: 'var(--shadow-card, 0 4px 24px rgba(49,92,224,0.07))',
   }
 
   const inputStyle = {
     width: '100%', padding: '10px 14px', borderRadius: 10,
-    border: '1px solid rgba(200,210,240,0.6)',
-    background: 'rgba(255,255,255,0.7)',
-    fontFamily: 'inherit', fontSize: 14, color: 'var(--text, #1a1a2e)',
+    border: '1px solid #dce6f3',
+    background: '#ffffff',
+    fontFamily: 'inherit', fontSize: 14, color: 'var(--text, #142443)',
     outline: 'none', marginBottom: 10,
   }
 
   const btnPrimary = {
     padding: '10px 20px', borderRadius: 10, border: 'none',
-    background: 'linear-gradient(135deg,#6C63FF,#9B8FFF)',
+    background: 'linear-gradient(135deg,#376fea,#3d59d8 75%,#635bdc)',
     color: 'white', fontSize: 13, fontWeight: 700,
     cursor: 'pointer', fontFamily: 'inherit',
   }
@@ -329,9 +329,9 @@ const ProfilePage = memo(function ProfilePage({ user, logs, onLogout, onNavigate
       {/* Avatar */}
       <div style={{
         width: 100, height: 100, borderRadius: '50%',
-        background: 'linear-gradient(135deg,#6C63FF,#9B8FFF)',
+        background: 'linear-gradient(135deg,#376fea,#3d59d8 75%,#635bdc)',
         overflow: 'hidden', margin: '0 auto 16px',
-        border: '3px solid rgba(108,99,255,0.25)',
+        border: '3px solid rgba(49,92,224,0.25)',
         display: 'flex', alignItems: 'center', justifyContent: 'center',
         fontSize: 40, fontWeight: 700, color: 'white', flexShrink: 0,
         position: 'relative',
@@ -349,10 +349,10 @@ const ProfilePage = memo(function ProfilePage({ user, logs, onLogout, onNavigate
       </div>
 
       {/* Name */}
-      <div style={{ fontSize: 22, fontWeight: 700, color: 'var(--text, #1a1a2e)', marginBottom: 4 }}>
+      <div style={{ fontSize: 22, fontWeight: 700, color: 'var(--text, #142443)', marginBottom: 4 }}>
         {displayName}
       </div>
-      <div style={{ fontSize: 13, color: 'var(--text3, #9ca3af)', marginBottom: 12 }}>
+      <div style={{ fontSize: 13, color: 'var(--text3, #6d7e99)', marginBottom: 12 }}>
         {user?.email || user?.user_metadata?.line_user_id || '-'}
       </div>
 
@@ -379,7 +379,7 @@ const ProfilePage = memo(function ProfilePage({ user, logs, onLogout, onNavigate
       </div>
 
       {/* Created At */}
-      <div style={{ fontSize: 12, color: 'var(--text3, #9ca3af)' }}>
+      <div style={{ fontSize: 12, color: 'var(--text3, #6d7e99)' }}>
         สมาชิกตั้งแต่: {formatDate(user?.created_at)}
       </div>
     </div>
@@ -388,7 +388,7 @@ const ProfilePage = memo(function ProfilePage({ user, logs, onLogout, onNavigate
   // ── Section: Activity Summary ──────────────────────────────────────────
   const ActivitySummary = (
     <div style={cardStyle}>
-      <div style={{ fontSize: 15, fontWeight: 700, color: 'var(--text, #1a1a2e)', marginBottom: 14, display: 'flex', alignItems: 'center', gap: 8 }}>
+      <div style={{ fontSize: 15, fontWeight: 700, color: 'var(--text, #142443)', marginBottom: 14, display: 'flex', alignItems: 'center', gap: 8 }}>
         <span>📊</span> สรุปกิจกรรม
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 10 }}>
@@ -398,9 +398,9 @@ const ProfilePage = memo(function ProfilePage({ user, logs, onLogout, onNavigate
           }}>
             <div style={{ fontSize: 20, marginBottom: 4 }}>{k.icon}</div>
             <div style={{ fontSize: 20, fontWeight: 700, color: k.color, lineHeight: 1 }}>
-              {k.value}<span style={{ fontSize: 11, fontWeight: 400, color: 'var(--text3, #9ca3af)', marginLeft: 2 }}>{k.unit}</span>
+              {k.value}<span style={{ fontSize: 11, fontWeight: 400, color: 'var(--text3, #6d7e99)', marginLeft: 2 }}>{k.unit}</span>
             </div>
-            <div style={{ fontSize: 11, color: 'var(--text3, #9ca3af)', marginTop: 3, fontWeight: 500 }}>{k.label}</div>
+            <div style={{ fontSize: 11, color: 'var(--text3, #6d7e99)', marginTop: 3, fontWeight: 500 }}>{k.label}</div>
           </div>
         ))}
       </div>
@@ -410,15 +410,15 @@ const ProfilePage = memo(function ProfilePage({ user, logs, onLogout, onNavigate
   // ── Section: Recent Activity ────────────────────────────────────────────
   const RecentActivity = (
     <div style={cardStyle}>
-      <div style={{ fontSize: 15, fontWeight: 700, color: 'var(--text, #1a1a2e)', marginBottom: 14, display: 'flex', alignItems: 'center', gap: 8 }}>
+      <div style={{ fontSize: 15, fontWeight: 700, color: 'var(--text, #142443)', marginBottom: 14, display: 'flex', alignItems: 'center', gap: 8 }}>
         <span>🕐</span> กิจกรรมล่าสุด
         <button
           onClick={() => onNavigate && onNavigate('logs')}
-          style={{ marginLeft: 'auto', fontSize: 12, color: '#6C63FF', background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'inherit', fontWeight: 600 }}
+          style={{ marginLeft: 'auto', fontSize: 12, color: '#315CE0', background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'inherit', fontWeight: 600 }}
         >ดูทั้งหมด →</button>
       </div>
       {recentLogs.length === 0 ? (
-        <div style={{ textAlign: 'center', padding: '24px 0', color: 'var(--text3, #9ca3af)', fontSize: 13 }}>
+        <div style={{ textAlign: 'center', padding: '24px 0', color: 'var(--text3, #6d7e99)', fontSize: 13 }}>
           <div style={{ fontSize: 32, marginBottom: 8 }}>📭</div>
           ยังไม่มีกิจกรรม
         </div>
@@ -431,26 +431,26 @@ const ProfilePage = memo(function ProfilePage({ user, logs, onLogout, onNavigate
               style={{
                 display: 'flex', alignItems: 'center', gap: 10,
                 padding: '10px 12px', borderRadius: 12,
-                background: 'rgba(255,255,255,0.5)',
-                border: '1px solid rgba(200,210,240,0.3)',
+                background: '#ffffff',
+                border: '1px solid #dce6f3',
                 cursor: 'pointer', transition: 'background 0.15s',
               }}
-              onMouseEnter={e => e.currentTarget.style.background = 'rgba(108,99,255,0.05)'}
-              onMouseLeave={e => e.currentTarget.style.background = 'rgba(255,255,255,0.5)'}
+              onMouseEnter={e => e.currentTarget.style.background = 'rgba(49,92,224,0.05)'}
+              onMouseLeave={e => e.currentTarget.style.background = '#ffffff'}
             >
               <StatusDot status={log.status} />
               <div style={{ flex: 1, minWidth: 0 }}>
-                <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--text, #1a1a2e)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--text, #142443)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                   {log.title || log.task || 'Untitled'}
                 </div>
-                <div style={{ fontSize: 11, color: 'var(--text3, #9ca3af)', marginTop: 1 }}>
+                <div style={{ fontSize: 11, color: 'var(--text3, #6d7e99)', marginTop: 1 }}>
                   {formatDate(log.date || log.created_at)}
                 </div>
               </div>
               {log.category && (
                 <span style={{
                   fontSize: 10, fontWeight: 600, padding: '2px 8px', borderRadius: 20,
-                  background: 'rgba(108,99,255,0.1)', color: '#6C63FF', whiteSpace: 'nowrap',
+                  background: 'rgba(49,92,224,0.1)', color: '#315CE0', whiteSpace: 'nowrap',
                 }}>{log.category}</span>
               )}
               <span style={{ fontSize: 12, color: '#06B6D4', fontWeight: 600, whiteSpace: 'nowrap' }}>
@@ -466,7 +466,7 @@ const ProfilePage = memo(function ProfilePage({ user, logs, onLogout, onNavigate
   // ── Section: Device Info ───────────────────────────────────────────────
   const DeviceInfo = (
     <div style={cardStyle}>
-      <div style={{ fontSize: 15, fontWeight: 700, color: 'var(--text, #1a1a2e)', marginBottom: 14, display: 'flex', alignItems: 'center', gap: 8 }}>
+      <div style={{ fontSize: 15, fontWeight: 700, color: 'var(--text, #142443)', marginBottom: 14, display: 'flex', alignItems: 'center', gap: 8 }}>
         <span>💻</span> ข้อมูลอุปกรณ์
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 0 }}>
@@ -480,11 +480,11 @@ const ProfilePage = memo(function ProfilePage({ user, logs, onLogout, onNavigate
           <div key={item.label} style={{
             display: 'flex', alignItems: 'center', gap: 10,
             padding: '10px 0',
-            borderBottom: i < arr.length - 1 ? '1px solid rgba(200,210,240,0.25)' : 'none',
+            borderBottom: i < arr.length - 1 ? '1px solid #dce6f3' : 'none',
           }}>
             <span style={{ fontSize: 16 }}>{item.icon}</span>
-            <span style={{ fontSize: 13, color: 'var(--text3, #9ca3af)', flex: 1 }}>{item.label}</span>
-            <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--text, #1a1a2e)' }}>{item.value}</span>
+            <span style={{ fontSize: 13, color: 'var(--text3, #6d7e99)', flex: 1 }}>{item.label}</span>
+            <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--text, #142443)' }}>{item.value}</span>
           </div>
         ))}
       </div>
@@ -494,7 +494,7 @@ const ProfilePage = memo(function ProfilePage({ user, logs, onLogout, onNavigate
   // ── Section: Account Security ──────────────────────────────────────────
   const AccountSecurity = (
     <div style={cardStyle}>
-      <div style={{ fontSize: 15, fontWeight: 700, color: 'var(--text, #1a1a2e)', marginBottom: 14, display: 'flex', alignItems: 'center', gap: 8 }}>
+      <div style={{ fontSize: 15, fontWeight: 700, color: 'var(--text, #142443)', marginBottom: 14, display: 'flex', alignItems: 'center', gap: 8 }}>
         <span>🔒</span> ความปลอดภัยบัญชี
       </div>
 
@@ -526,15 +526,15 @@ const ProfilePage = memo(function ProfilePage({ user, logs, onLogout, onNavigate
         />
         <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 12 }}>
           {avatarPreview ? (
-            <img src={avatarPreview} style={{ width: 56, height: 56, borderRadius: '50%', objectFit: 'cover', border: '2px solid rgba(108,99,255,0.3)' }} alt="preview" />
+            <img src={avatarPreview} style={{ width: 56, height: 56, borderRadius: '50%', objectFit: 'cover', border: '2px solid rgba(49,92,224,0.3)' }} alt="preview" />
           ) : (
-            <div style={{ width: 56, height: 56, borderRadius: '50%', background: 'linear-gradient(135deg,#6C63FF,#9B8FFF)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 22, color: 'white', fontWeight: 700 }}>
+            <div style={{ width: 56, height: 56, borderRadius: '50%', background: 'linear-gradient(135deg,#376fea,#3d59d8 75%,#635bdc)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 22, color: 'white', fontWeight: 700 }}>
               {displayName[0]?.toUpperCase() || 'U'}
             </div>
           )}
           <button
             onClick={() => avatarInputRef.current?.click()}
-            style={{ ...btnPrimary, background: 'rgba(108,99,255,0.1)', color: '#6C63FF', border: '1px solid rgba(108,99,255,0.3)' }}
+            style={{ ...btnPrimary, background: 'rgba(49,92,224,0.1)', color: '#315CE0', border: '1px solid rgba(49,92,224,0.3)' }}
           >เลือกรูป</button>
         </div>
         {avatarFile && (
@@ -564,7 +564,7 @@ const ProfilePage = memo(function ProfilePage({ user, logs, onLogout, onNavigate
 
       {/* Delete Account */}
       <Panel title="ลบบัญชี" icon="🗑️">
-        <div style={{ fontSize: 13, color: 'var(--text3, #9ca3af)', marginBottom: 12 }}>
+        <div style={{ fontSize: 13, color: 'var(--text3, #6d7e99)', marginBottom: 12 }}>
           การลบบัญชีจะลบข้อมูลทั้งหมดของคุณและไม่สามารถกู้คืนได้
         </div>
         <button onClick={() => { setShowDeleteModal(true); setDeleteStep(1) }} style={btnDanger}>
@@ -592,12 +592,12 @@ const ProfilePage = memo(function ProfilePage({ user, logs, onLogout, onNavigate
         </button>
       ) : (
         <div>
-          <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--text, #1a1a2e)', marginBottom: 4 }}>ยืนยันออกจากระบบ?</div>
-          <div style={{ fontSize: 12, color: 'var(--text3, #9ca3af)', marginBottom: 14 }}>คุณจะถูกนำออกจากระบบทันที</div>
+          <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--text, #142443)', marginBottom: 4 }}>ยืนยันออกจากระบบ?</div>
+          <div style={{ fontSize: 12, color: 'var(--text3, #6d7e99)', marginBottom: 14 }}>คุณจะถูกนำออกจากระบบทันที</div>
           <div style={{ display: 'flex', gap: 10 }}>
             <button
               onClick={() => setShowLogoutConfirm(false)}
-              style={{ flex: 1, padding: '10px', border: '1px solid rgba(200,210,240,0.5)', borderRadius: 10, background: 'rgba(255,255,255,0.6)', fontSize: 13, cursor: 'pointer', fontFamily: 'inherit', color: 'var(--text3, #9ca3af)' }}
+              style={{ flex: 1, padding: '10px', border: '1px solid #dce6f3', borderRadius: 10, background: '#ffffff', fontSize: 13, cursor: 'pointer', fontFamily: 'inherit', color: 'var(--text3, #6d7e99)' }}
             >ยกเลิก</button>
             <button
               onClick={handleLogout}
@@ -636,9 +636,9 @@ const ProfilePage = memo(function ProfilePage({ user, logs, onLogout, onNavigate
         }
       `}</style>
 
-      <div style={{ fontFamily: 'Inter, sans-serif' }}>
+      <div style={{ fontFamily:'inherit' }}>
         {/* Page title */}
-        <div style={{ fontSize: 20, fontWeight: 700, color: 'var(--text, #1a1a2e)', marginBottom: 20, display: 'flex', alignItems: 'center', gap: 10 }}>
+        <div style={{ fontSize: 20, fontWeight: 700, color: 'var(--text, #142443)', marginBottom: 20, display: 'flex', alignItems: 'center', gap: 10 }}>
           <span>👤</span> โปรไฟล์
         </div>
 
@@ -687,7 +687,7 @@ const ProfilePage = memo(function ProfilePage({ user, logs, onLogout, onNavigate
             {deleteStep === 1 ? (
               <>
                 <div style={{ fontSize: 32, marginBottom: 12, textAlign: 'center' }}>⚠️</div>
-                <div style={{ fontSize: 18, fontWeight: 700, color: '#1a1a2e', marginBottom: 8, textAlign: 'center' }}>ลบบัญชีของคุณ?</div>
+                <div style={{ fontSize: 18, fontWeight: 700, color: '#142443', marginBottom: 8, textAlign: 'center' }}>ลบบัญชีของคุณ?</div>
                 <div style={{ fontSize: 13, color: '#6b7280', marginBottom: 20, textAlign: 'center', lineHeight: 1.6 }}>
                   การดำเนินการนี้จะลบข้อมูลทั้งหมดของคุณอย่างถาวร รวมถึง worklog ทั้งหมด และไม่สามารถกู้คืนได้
                 </div>
@@ -699,7 +699,7 @@ const ProfilePage = memo(function ProfilePage({ user, logs, onLogout, onNavigate
             ) : (
               <>
                 <div style={{ fontSize: 32, marginBottom: 12, textAlign: 'center' }}>🗑️</div>
-                <div style={{ fontSize: 16, fontWeight: 700, color: '#1a1a2e', marginBottom: 8 }}>ยืนยันการลบบัญชี</div>
+                <div style={{ fontSize: 16, fontWeight: 700, color: '#142443', marginBottom: 8 }}>ยืนยันการลบบัญชี</div>
                 <div style={{ fontSize: 13, color: '#6b7280', marginBottom: 14 }}>กรอกรหัสผ่านของคุณเพื่อยืนยัน</div>
                 <input
                   type="password"

@@ -86,17 +86,17 @@ function IconPicker({ value, onChange }) {
   return (
     <div>
       <input placeholder="ค้นหา emoji... (วางอิโมจิได้)" value={search} onChange={e=>setSearch(e.target.value)}
-        style={{ width:'100%', padding:'8px 12px', border:'1.5px solid rgba(108,99,255,0.2)', borderRadius:10, fontSize:13, fontFamily:'inherit', outline:'none', marginBottom:8, boxSizing:'border-box' }}/>
+        style={{ width:'100%', padding:'8px 12px', border:'1.5px solid rgba(49,92,224,0.2)', borderRadius:10, fontSize:13, fontFamily:'inherit', outline:'none', marginBottom:8, boxSizing:'border-box' }}/>
       {!search && (
         <div style={{ display:'flex', gap:5, flexWrap:'wrap', marginBottom:8 }}>
           {Object.keys(ICON_GROUPS).map(g => (
-            <button key={g} onClick={()=>setGroup(g)} style={{ padding:'3px 10px', borderRadius:20, fontSize:10, border:'1px solid', cursor:'pointer', fontFamily:'inherit', background:group===g?'rgba(108,99,255,0.1)':'transparent', borderColor:group===g?'rgba(108,99,255,0.3)':'rgba(200,210,240,0.4)', color:group===g?'#6C63FF':'#9ca3af' }}>{g}</button>
+            <button key={g} onClick={()=>setGroup(g)} style={{ padding:'3px 10px', borderRadius:20, fontSize:10, border:'1px solid', cursor:'pointer', fontFamily:'inherit', background:group===g?'rgba(49,92,224,0.1)':'transparent', borderColor:group===g?'rgba(49,92,224,0.3)':'#dce6f3', color:group===g?'#315CE0':'#6d7e99' }}>{g}</button>
           ))}
         </div>
       )}
       <div style={{ display:'grid', gridTemplateColumns:'repeat(8,1fr)', gap:4, maxHeight:170, overflowY:'auto' }}>
         {icons.map((icon,i)=>(
-          <button key={i} onClick={()=>onChange(icon)} style={{ fontSize:20, padding:5, border:'none', cursor:'pointer', borderRadius:8, background:value===icon?'rgba(108,99,255,0.15)':'transparent', outline:value===icon?'2px solid rgba(108,99,255,0.4)':'none' }}>{icon}</button>
+          <button key={i} onClick={()=>onChange(icon)} style={{ fontSize:20, padding:5, border:'none', cursor:'pointer', borderRadius:8, background:value===icon?'rgba(49,92,224,0.15)':'transparent', outline:value===icon?'2px solid rgba(49,92,224,0.4)':'none' }}>{icon}</button>
         ))}
       </div>
     </div>
@@ -107,34 +107,34 @@ function IconPicker({ value, onChange }) {
 function TypeForm({ initial, onSave, onCancel }) {
   const [label, setLabel] = useState(initial?.label || '')
   const [icon, setIcon] = useState(initial?.icon || '🖼️')
-  const [color, setColor] = useState(initial?.color || '#6C63FF')
+  const [color, setColor] = useState(initial?.color || '#315CE0')
   const [description, setDescription] = useState(initial?.description || '')
   const [showIcons, setShowIcons] = useState(false)
-  const inp = { width:'100%', padding:'9px 12px', border:'1.5px solid rgba(200,210,240,0.6)', borderRadius:10, fontSize:13.5, fontFamily:'inherit', outline:'none', boxSizing:'border-box' }
+  const inp = { width:'100%', padding:'9px 12px', border:'1.5px solid #dce6f3', borderRadius:10, fontSize:13.5, fontFamily:'inherit', outline:'none', boxSizing:'border-box' }
   return (
     <div style={{ paddingTop:6 }}>
       <div style={{ display:'flex', alignItems:'center', gap:12, marginBottom:14, padding:'12px 14px', background:color+'14', border:`1.5px solid ${color}35`, borderRadius:14 }}>
         <button onClick={()=>setShowIcons(s=>!s)} style={{ width:48, height:48, borderRadius:12, background:'#fff', border:`1.5px solid ${color}40`, fontSize:24, cursor:'pointer' }}>{icon}</button>
         <div style={{ flex:1 }}>
           <div style={{ fontSize:14, fontWeight:700, color }}>{label || 'ชื่อประเภท'}</div>
-          <div style={{ fontSize:11, color:'#9ca3af' }}>{description || 'คลิกไอคอนเพื่อเปลี่ยน'}</div>
+          <div style={{ fontSize:11, color:'#6d7e99' }}>{description || 'คลิกไอคอนเพื่อเปลี่ยน'}</div>
         </div>
       </div>
       {showIcons && <div style={{ marginBottom:14 }}><IconPicker value={icon} onChange={v=>{setIcon(v);setShowIcons(false)}}/></div>}
-      <label style={{ fontSize:11, fontWeight:700, color:'#9ca3af', display:'block', marginBottom:5 }}>ชื่อประเภท *</label>
+      <label style={{ fontSize:11, fontWeight:700, color:'#6d7e99', display:'block', marginBottom:5 }}>ชื่อประเภท *</label>
       <input style={{ ...inp, marginBottom:12 }} value={label} onChange={e=>setLabel(e.target.value)} placeholder="เช่น Facebook Ads"/>
-      <label style={{ fontSize:11, fontWeight:700, color:'#9ca3af', display:'block', marginBottom:5 }}>รายละเอียด (แสดงตอนเลือกประเภท)</label>
+      <label style={{ fontSize:11, fontWeight:700, color:'#6d7e99', display:'block', marginBottom:5 }}>รายละเอียด (แสดงตอนเลือกประเภท)</label>
       <textarea style={{ ...inp, marginBottom:12, minHeight:56, resize:'vertical' }} value={description} onChange={e=>setDescription(e.target.value)} placeholder="เช่น งานยิงโฆษณา Facebook · Boost Post · Artwork"/>
-      <label style={{ fontSize:11, fontWeight:700, color:'#9ca3af', display:'block', marginBottom:6 }}>สี</label>
+      <label style={{ fontSize:11, fontWeight:700, color:'#6d7e99', display:'block', marginBottom:6 }}>สี</label>
       <div style={{ display:'flex', gap:7, flexWrap:'wrap', marginBottom:16 }}>
         {PRESET_COLORS.map(c=>(
           <button key={c} onClick={()=>setColor(c)} style={{ width:28, height:28, borderRadius:9, background:c, border:color===c?'3px solid #fff':'none', boxShadow:color===c?`0 0 0 2px ${c}`:'0 1px 3px rgba(0,0,0,0.15)', cursor:'pointer' }}/>
         ))}
       </div>
       <div style={{ display:'flex', gap:8, justifyContent:'flex-end' }}>
-        <button onClick={onCancel} style={{ padding:'9px 18px', background:'rgba(0,0,0,0.04)', border:'none', borderRadius:10, fontSize:13, color:'#6b7099', cursor:'pointer', fontFamily:'inherit', fontWeight:600 }}>ยกเลิก</button>
+        <button onClick={onCancel} style={{ padding:'9px 18px', background:'rgba(0,0,0,0.04)', border:'none', borderRadius:10, fontSize:13, color:'#596d87', cursor:'pointer', fontFamily:'inherit', fontWeight:600 }}>ยกเลิก</button>
         <button onClick={()=>label.trim() && onSave({ id:initial?.id, label:label.trim(), icon, color, description:description.trim() })}
-          style={{ padding:'9px 20px', background:'linear-gradient(135deg,#6C63FF,#9B8FFF)', border:'none', borderRadius:10, fontSize:13, color:'#fff', fontWeight:700, cursor:'pointer', fontFamily:'inherit', opacity:label.trim()?1:.5 }}>บันทึก</button>
+          style={{ padding:'9px 20px', background:'linear-gradient(135deg,#376fea,#3d59d8 75%,#635bdc)', border:'none', borderRadius:10, fontSize:13, color:'#fff', fontWeight:700, cursor:'pointer', fontFamily:'inherit', opacity:label.trim()?1:.5 }}>บันทึก</button>
       </div>
     </div>
   )
@@ -196,40 +196,40 @@ export default function ArtworkTypeManager({ onClose, logs = [], onReassign }) {
   return (
     <div style={{ maxHeight:'82vh', display:'flex', flexDirection:'column' }}>
       <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:4 }}>
-        <div style={{ fontSize:18, fontWeight:800, color:'#1a1a2e' }}>🖼️ จัดการประเภทชิ้นงาน</div>
-        <button onClick={onClose} style={{ width:30, height:30, borderRadius:9, background:'rgba(0,0,0,0.04)', border:'none', fontSize:18, cursor:'pointer', color:'#6b7099' }}>×</button>
+        <div style={{ fontSize:18, fontWeight:800, color:'#142443' }}>🖼️ จัดการประเภทชิ้นงาน</div>
+        <button onClick={onClose} style={{ width:30, height:30, borderRadius:9, background:'rgba(0,0,0,0.04)', border:'none', fontSize:18, cursor:'pointer', color:'#596d87' }}>×</button>
       </div>
-      <div style={{ fontSize:12, color:'#9ca3af', marginBottom:14 }}>เพิ่ม / แก้ไข / ลบ / จัดลำดับ — เปลี่ยนแล้วทุกหน้าอัปเดตทันที</div>
+      <div style={{ fontSize:12, color:'#6d7e99', marginBottom:14 }}>เพิ่ม / แก้ไข / ลบ / จัดลำดับ — เปลี่ยนแล้วทุกหน้าอัปเดตทันที</div>
 
       {editing ? (
         <TypeForm initial={editing==='new'?null:editing} onSave={saveType} onCancel={()=>setEditing(null)}/>
       ) : delTarget ? (
         <div style={{ paddingTop:6 }}>
-          <div style={{ fontSize:14, fontWeight:700, color:'#1a1a2e', marginBottom:6 }}>ลบ "{delTarget.icon} {delTarget.label}"</div>
+          <div style={{ fontSize:14, fontWeight:700, color:'#142443', marginBottom:6 }}>ลบ "{delTarget.icon} {delTarget.label}"</div>
           {(counts[delTarget.id]||0) > 0 ? (
             <>
               <div style={{ fontSize:13, color:'#EF4444', marginBottom:12 }}>ประเภทนี้มีชิ้นงานอยู่ {counts[delTarget.id]} ชิ้น — จะย้ายไปไหน?</div>
-              <select value={delMoveTo} onChange={e=>setDelMoveTo(e.target.value)} style={{ width:'100%', padding:'10px 12px', border:'1.5px solid rgba(200,210,240,0.6)', borderRadius:10, fontSize:13.5, fontFamily:'inherit', marginBottom:16 }}>
+              <select value={delMoveTo} onChange={e=>setDelMoveTo(e.target.value)} style={{ width:'100%', padding:'10px 12px', border:'1.5px solid #dce6f3', borderRadius:10, fontSize:13.5, fontFamily:'inherit', marginBottom:16 }}>
                 <option value="__none__">ไม่มีประเภท (อื่นๆ)</option>
                 {types.filter(t=>t.id!==delTarget.id).map(t=><option key={t.id} value={t.id}>{t.icon} {t.label}</option>)}
               </select>
             </>
-          ) : <div style={{ fontSize:13, color:'#6b7099', marginBottom:16 }}>ประเภทนี้ยังไม่มีชิ้นงาน ลบได้เลย</div>}
+          ) : <div style={{ fontSize:13, color:'#596d87', marginBottom:16 }}>ประเภทนี้ยังไม่มีชิ้นงาน ลบได้เลย</div>}
           <div style={{ display:'flex', gap:8, justifyContent:'flex-end' }}>
-            <button onClick={()=>setDelTarget(null)} style={{ padding:'9px 18px', background:'rgba(0,0,0,0.04)', border:'none', borderRadius:10, fontSize:13, color:'#6b7099', cursor:'pointer', fontFamily:'inherit', fontWeight:600 }}>ยกเลิก</button>
+            <button onClick={()=>setDelTarget(null)} style={{ padding:'9px 18px', background:'rgba(0,0,0,0.04)', border:'none', borderRadius:10, fontSize:13, color:'#596d87', cursor:'pointer', fontFamily:'inherit', fontWeight:600 }}>ยกเลิก</button>
             <button onClick={confirmDelete} style={{ padding:'9px 20px', background:'#EF4444', border:'none', borderRadius:10, fontSize:13, color:'#fff', fontWeight:700, cursor:'pointer', fontFamily:'inherit' }}>ยืนยันลบ</button>
           </div>
         </div>
       ) : (
         <>
           <input placeholder="🔍 ค้นหาประเภท..." value={search} onChange={e=>setSearch(e.target.value)}
-            style={{ width:'100%', padding:'9px 12px', border:'1.5px solid rgba(200,210,240,0.6)', borderRadius:10, fontSize:13, fontFamily:'inherit', outline:'none', marginBottom:10, boxSizing:'border-box' }}/>
+            style={{ width:'100%', padding:'9px 12px', border:'1.5px solid #dce6f3', borderRadius:10, fontSize:13, fontFamily:'inherit', outline:'none', marginBottom:10, boxSizing:'border-box' }}/>
           <div style={{ flex:1, overflowY:'auto', display:'flex', flexDirection:'column', gap:6, marginBottom:12 }}>
             {shown.map((t) => {
               const i = types.findIndex(x=>x.id===t.id)
               const inactive = t.is_active === false
               return (
-                <div key={t.id} style={{ display:'flex', alignItems:'center', gap:10, padding:'9px 11px', background:inactive?'rgba(0,0,0,0.02)':t.color+'0D', border:`1px solid ${inactive?'rgba(200,210,240,0.4)':t.color+'26'}`, borderRadius:12, opacity:inactive?0.55:1 }}>
+                <div key={t.id} style={{ display:'flex', alignItems:'center', gap:10, padding:'9px 11px', background:inactive?'rgba(0,0,0,0.02)':t.color+'0D', border:`1px solid ${inactive?'#dce6f3':t.color+'26'}`, borderRadius:12, opacity:inactive?0.55:1 }}>
                   {!search && (
                     <div style={{ display:'flex', flexDirection:'column' }}>
                       <button onClick={()=>move(i,-1)} disabled={i===0} style={{ border:'none', background:'none', cursor:i===0?'default':'pointer', color:'#c0c6d8', fontSize:10, padding:0, opacity:i===0?.3:1 }}>▲</button>
@@ -238,11 +238,11 @@ export default function ArtworkTypeManager({ onClose, logs = [], onReassign }) {
                   )}
                   <div style={{ width:34, height:34, borderRadius:10, background:t.color+'1A', display:'flex', alignItems:'center', justifyContent:'center', fontSize:18, flexShrink:0 }}>{t.icon}</div>
                   <div style={{ flex:1, minWidth:0 }}>
-                    <div style={{ fontSize:13.5, fontWeight:700, color:'#1a1a2e', display:'flex', alignItems:'center', gap:6 }}>
+                    <div style={{ fontSize:13.5, fontWeight:700, color:'#142443', display:'flex', alignItems:'center', gap:6 }}>
                       {t.label}
                       {(counts[t.id]||0)>0 && <span style={{ fontSize:10.5, fontWeight:700, color:t.color, background:t.color+'18', borderRadius:20, padding:'1px 8px' }}>{counts[t.id]}</span>}
                     </div>
-                    {t.description && <div style={{ fontSize:11, color:'#9ca3af', overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{t.description}</div>}
+                    {t.description && <div style={{ fontSize:11, color:'#6d7e99', overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{t.description}</div>}
                   </div>
                   <button onClick={()=>toggleFav(t.id)} title="ปักหมุด" style={{ border:'none', background:'none', cursor:'pointer', fontSize:15, opacity:t.favorite?1:0.3 }}>📌</button>
                   <button onClick={()=>toggleActive(t.id)} title={inactive?'แสดง':'ซ่อน'} style={{ border:'none', background:'none', cursor:'pointer', fontSize:14 }}>{inactive?'🙈':'👁️'}</button>
@@ -253,9 +253,9 @@ export default function ArtworkTypeManager({ onClose, logs = [], onReassign }) {
             })}
           </div>
           <div style={{ display:'flex', gap:8, flexWrap:'wrap' }}>
-            <button onClick={()=>setEditing('new')} style={{ flex:1, minWidth:140, padding:'11px', background:'linear-gradient(135deg,#6C63FF,#9B8FFF)', border:'none', borderRadius:12, fontSize:13.5, color:'#fff', fontWeight:700, cursor:'pointer', fontFamily:'inherit' }}>+ เพิ่มประเภทใหม่</button>
-            <button onClick={exportJSON} title="Export JSON" style={{ padding:'11px 14px', background:'rgba(108,99,255,0.08)', border:'1px solid rgba(108,99,255,0.2)', borderRadius:12, fontSize:12.5, color:'#6C63FF', fontWeight:700, cursor:'pointer', fontFamily:'inherit' }}>⬇ JSON</button>
-            <label style={{ padding:'11px 14px', background:'rgba(108,99,255,0.08)', border:'1px solid rgba(108,99,255,0.2)', borderRadius:12, fontSize:12.5, color:'#6C63FF', fontWeight:700, cursor:'pointer', fontFamily:'inherit' }}>
+            <button onClick={()=>setEditing('new')} style={{ flex:1, minWidth:140, padding:'11px', background:'linear-gradient(135deg,#376fea,#3d59d8 75%,#635bdc)', border:'none', borderRadius:12, fontSize:13.5, color:'#fff', fontWeight:700, cursor:'pointer', fontFamily:'inherit' }}>+ เพิ่มประเภทใหม่</button>
+            <button onClick={exportJSON} title="Export JSON" style={{ padding:'11px 14px', background:'rgba(49,92,224,0.08)', border:'1px solid rgba(49,92,224,0.2)', borderRadius:12, fontSize:12.5, color:'#315CE0', fontWeight:700, cursor:'pointer', fontFamily:'inherit' }}>⬇ JSON</button>
+            <label style={{ padding:'11px 14px', background:'rgba(49,92,224,0.08)', border:'1px solid rgba(49,92,224,0.2)', borderRadius:12, fontSize:12.5, color:'#315CE0', fontWeight:700, cursor:'pointer', fontFamily:'inherit' }}>
               ⬆ Import<input type="file" accept="application/json" style={{display:'none'}} onChange={e=>e.target.files[0]&&importJSON(e.target.files[0])}/>
             </label>
           </div>

@@ -27,7 +27,7 @@ const HOURS_OPT = [0.5,1,1.5,2,3,4,5,6,8]
 
 // Artwork (ชิ้นงาน) types are dynamic (ArtworkTypeManager); statuses are fixed.
 const AW_STATUS = {
-  pending: { label:'📝 รอเริ่ม',  color:'#9ca3af' },
+  pending: { label:'📝 รอเริ่ม',  color:'#6d7e99' },
   doing:   { label:'⏳ กำลังทำ', color:'#F59E0B' },
   done:    { label:'✅ เสร็จ',    color:'#10B981' },
 }
@@ -66,81 +66,81 @@ async function sendLineNotify(log, trigger) {
 // STYLES
 // ─────────────────────────────────────────
 const CSS = `
-.ww { font-family: 'Inter', sans-serif; }
+.ww { font-family: inherit; }
 .ww-glass {
-  background: rgba(255,255,255,0.68);
+  background: #ffffff;
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(255,255,255,0.92);
-  border-radius: 20px;
-  box-shadow: 0 4px 24px rgba(100,110,200,0.09), inset 0 1px 0 rgba(255,255,255,0.85);
+  border: 1px solid #dce6f3;
+  border-radius: 19px;
+  box-shadow: 0 3px 7px #264b8610, 0 12px 30px -20px #38639945;
 }
 .ww-input {
-  width: 100%; background: rgba(255,255,255,0.55);
-  border: 1px solid rgba(200,210,240,0.5); border-radius: 12px;
-  padding: 10px 14px; font-size: 13px; color: #1a1a2e;
+  width: 100%; background: #ffffff;
+  border: 1px solid #cddbef; border-radius: 10px;
+  padding: 10px 14px; font-size: 13px; color: #142443;
   font-family: inherit; outline: none; transition: all .15s; box-sizing: border-box;
 }
 .ww-input:focus {
-  border-color: rgba(108,99,255,0.45);
-  background: rgba(255,255,255,0.85);
-  box-shadow: 0 0 0 3px rgba(108,99,255,0.1);
+  border-color: rgba(49,92,224,0.45);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(49,92,224,0.1);
 }
 .ww-textarea { min-height: 120px; resize: vertical; line-height: 1.7; }
 .ww-btn-primary {
   display: inline-flex; align-items: center; gap: 6px;
-  padding: 9px 20px; background: linear-gradient(135deg,#6C63FF,#9B8FFF);
+  padding: 9px 20px; background: linear-gradient(135deg,#376fea,#3d59d8 75%,#635bdc);
   border: none; border-radius: 11px; font-size: 13px; font-weight: 600; color: white;
   cursor: pointer; font-family: inherit;
-  box-shadow: 0 4px 14px rgba(108,99,255,0.3); transition: all .15s;
+  box-shadow: 0 4px 14px rgba(49,92,224,0.3); transition: all .15s;
 }
-.ww-btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(108,99,255,0.4); }
+.ww-btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(49,92,224,0.4); }
 .ww-btn-primary:disabled { opacity: 0.5; cursor: default; transform: none; }
 .ww-btn-ghost {
   display: inline-flex; align-items: center; gap: 6px;
-  padding: 8px 16px; background: rgba(255,255,255,0.6);
-  border: 1px solid rgba(200,210,240,0.5); border-radius: 11px;
-  font-size: 12px; font-weight: 500; color: #6b7099;
+  padding: 8px 16px; background: #ffffff;
+  border: 1px solid #dce6f3; border-radius: 11px;
+  font-size: 12px; font-weight: 500; color: #596d87;
   cursor: pointer; font-family: inherit; transition: all .15s;
 }
-.ww-btn-ghost:hover { background: rgba(255,255,255,0.85); color: #1a1a2e; }
+.ww-btn-ghost:hover { background: #ffffff; color: #142443; }
 .ww-label {
-  display: block; font-size: 10px; font-weight: 700;
-  color: #9ca3af; letter-spacing: 1px; margin-bottom: 7px; text-transform: uppercase;
+  display: block; font-size: 14px; font-weight: 550;
+  color: #3b4e6c; margin-bottom: 6px;
 }
 .ww-tag {
   display: inline-flex; align-items: center; gap: 3px;
-  background: rgba(108,99,255,0.1); border: 1px solid rgba(108,99,255,0.2);
-  color: #6C63FF; font-size: 11px; font-weight: 500;
+  background: rgba(49,92,224,0.1); border: 1px solid rgba(49,92,224,0.2);
+  color: #315CE0; font-size: 11px; font-weight: 500;
   padding: 3px 9px; border-radius: 20px;
 }
 .ww-mini {
-  background: rgba(255,255,255,0.5);
-  border: 1px solid rgba(255,255,255,0.85);
+  background: #ffffff;
+  border: 1px solid #dce6f3;
   border-radius: 12px; padding: 11px 13px;
 }
 .ww-ai-box {
-  background: linear-gradient(135deg,rgba(108,99,255,0.07),rgba(167,139,250,0.04));
-  border: 1px solid rgba(108,99,255,0.2); border-radius: 14px;
+  background: linear-gradient(135deg,rgba(49,92,224,0.07),rgba(167,139,250,0.04));
+  border: 1px solid rgba(49,92,224,0.2); border-radius: 14px;
   padding: 14px 16px; margin-top: 12px;
 }
 .ww-ai-lbl {
-  font-size: 9px; font-weight: 700; color: #6C63FF;
-  letter-spacing: 1.2px; margin-bottom: 7px; text-transform: uppercase;
+  font-size: 9px; font-weight: 700; color: #315CE0;
+  letter-spacing: 0; margin-bottom: 7px; 
 }
 .ww-drop {
-  border: 2px dashed rgba(108,99,255,0.3); border-radius: 14px; padding: 20px;
-  text-align: center; background: rgba(108,99,255,0.03); cursor: pointer; transition: all .2s;
+  border: 2px dashed rgba(49,92,224,0.3); border-radius: 14px; padding: 20px;
+  text-align: center; background: rgba(49,92,224,0.03); cursor: pointer; transition: all .2s;
 }
 .ww-drop:hover, .ww-drop.drag {
-  border-color: rgba(108,99,255,0.6); background: rgba(108,99,255,0.07);
+  border-color: rgba(49,92,224,0.6); background: rgba(49,92,224,0.07);
 }
 .ww-prog {
-  height: 4px; background: rgba(108,99,255,0.12);
+  height: 4px; background: rgba(49,92,224,0.12);
   border-radius: 2px; overflow: hidden; margin-top: 6px;
 }
 .ww-prog-fill {
-  height: 100%; background: linear-gradient(90deg,#6C63FF,#9B8FFF);
+  height: 100%; background: linear-gradient(90deg,#536ee3,#62b6f4);
   border-radius: 2px; transition: width .3s ease;
 }
 @keyframes ww-slide { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
@@ -168,7 +168,7 @@ const CSS = `
 const STATUS_CONFIG = {
   done:        { label:'✅ เสร็จแล้ว',  color:'#10B981', bg:'rgba(16,185,129,0.12)',  border:'rgba(16,185,129,0.35)',  dot:'#10B981' },
   in_progress: { label:'🔄 กำลังทำ',   color:'#F59E0B', bg:'rgba(245,158,11,0.12)',  border:'rgba(245,158,11,0.35)',  dot:'#F59E0B' },
-  draft:       { label:'📝 ร่าง',       color:'#6C63FF', bg:'rgba(108,99,255,0.10)',  border:'rgba(108,99,255,0.28)',  dot:'#6C63FF' },
+  draft:       { label:'📝 ร่าง',       color:'#315CE0', bg:'rgba(49,92,224,0.10)',  border:'rgba(49,92,224,0.28)',  dot:'#315CE0' },
 }
 
 // Keywords that trigger status change
@@ -225,9 +225,9 @@ function StatusSelector({ value, onChange, timerRunning }) {
               borderRadius:10, fontSize:12, fontWeight:600,
               cursor:'pointer', fontFamily:'inherit', textAlign:'center',
               transition:'all .15s',
-              borderColor: active ? cfg.border : 'rgba(200,210,240,0.4)',
+              borderColor: active ? cfg.border : '#dce6f3',
               background:  active ? cfg.bg    : 'rgba(255,255,255,0.4)',
-              color:       active ? cfg.color : '#9ca3af',
+              color:       active ? cfg.color : '#6d7e99',
               transform:   active ? 'scale(1.03)' : 'scale(1)',
             }}>
               {s==='done' ? '✅ เสร็จ' : s==='in_progress' ? '🔄 กำลังทำ' : '📝 ร่าง'}
@@ -269,7 +269,7 @@ function LiveTimer({ onHoursChange, onStart, onStop }) {
   function reset() { setRunning(false); setElapsed(0); onHoursChange(0) }
 
   const progress = Math.min((elapsed / (8 * 3600)) * 100, 100)
-  const color = running ? '#10B981' : elapsed > 0 ? '#6C63FF' : '#9ca3af'
+  const color = running ? '#10B981' : elapsed > 0 ? '#315CE0' : '#6d7e99'
 
   return (
     <div className="ww-mini" style={{ display:'flex', alignItems:'center', gap:12 }}>
@@ -293,7 +293,7 @@ function LiveTimer({ onHoursChange, onStart, onStop }) {
         <div style={{ fontSize:22, fontWeight:700, color, fontVariantNumeric:'tabular-nums', lineHeight:1 }}>
           {fmtTimer(elapsed)}
         </div>
-        <div style={{ fontSize:10, color:'#9ca3af', marginTop:2 }}>
+        <div style={{ fontSize:10, color:'#6d7e99', marginTop:2 }}>
           {running ? '🟢 กำลังนับเวลา...' : elapsed > 0 ? '⏸ หยุดชั่วคราว' : 'กดเพื่อเริ่มนับ'}
         </div>
         <div className="ww-prog"><div className="ww-prog-fill" style={{ width:progress+'%', background:color }}/></div>
@@ -303,16 +303,16 @@ function LiveTimer({ onHoursChange, onStart, onStop }) {
         <button onClick={toggle} style={{
           width:44, height:44, border:'none', borderRadius:12,
           fontSize:18, fontWeight:700, cursor:'pointer', fontFamily:'inherit',
-          background: running ? 'rgba(239,68,68,0.12)' : 'linear-gradient(135deg,#6C63FF,#9B8FFF)',
+          background: running ? 'rgba(239,68,68,0.12)' : 'linear-gradient(135deg,#376fea,#3d59d8 75%,#635bdc)',
           color: running ? '#EF4444' : 'white',
           display:'flex', alignItems:'center', justifyContent:'center',
-          boxShadow: running ? 'none' : '0 4px 12px rgba(108,99,255,0.35)',
+          boxShadow: running ? 'none' : '0 4px 12px rgba(49,92,224,0.35)',
           transition:'all .15s',
         }}>{running ? '⏸' : '▶'}</button>
         {elapsed > 0 && (
           <button onClick={reset} style={{
             width:44, height:28, borderRadius:8, fontSize:11, cursor:'pointer', fontFamily:'inherit',
-            border:'1px solid rgba(200,210,240,0.5)', background:'rgba(255,255,255,0.5)', color:'#9ca3af',
+            border:'1px solid #dce6f3', background:'#ffffff', color:'#6d7e99',
           }}>↺</button>
         )}
       </div>
@@ -351,8 +351,8 @@ function VoiceInput({ onText }) {
   return (
     <button onClick={toggle} title="Voice Input" style={{
       width:36, height:36, borderRadius:10, border:'none', flexShrink:0,
-      background: listening ? 'linear-gradient(135deg,#EF4444,#F87171)' : 'rgba(108,99,255,0.1)',
-      color: listening ? 'white' : '#6C63FF', fontSize:15,
+      background: listening ? 'linear-gradient(135deg,#EF4444,#F87171)' : 'rgba(49,92,224,0.1)',
+      color: listening ? 'white' : '#315CE0', fontSize:15,
       cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center',
       boxShadow: listening ? '0 0 0 6px rgba(239,68,68,0.15)' : 'none', transition:'all .2s',
     }}>
@@ -421,43 +421,43 @@ function AIPanel({ form, onApplySummary, onApplyCategory, onApplyTags }) {
     (form.tags?.length || 0) > 0,
   ]
   const score = Math.round(checks.filter(Boolean).length / checks.length * 100)
-  const scoreColor = score >= 80 ? '#10B981' : score >= 50 ? '#F59E0B' : '#9ca3af'
+  const scoreColor = score >= 80 ? '#10B981' : score >= 50 ? '#F59E0B' : '#6d7e99'
 
   return (
     <div style={{ display:'flex', flexDirection:'column', gap:12 }}>
 
       {/* Daily Tip */}
       {tip && (
-        <div style={{ background:'linear-gradient(135deg,rgba(108,99,255,0.08),rgba(167,139,250,0.05))', border:'1px solid rgba(108,99,255,0.15)', borderRadius:14, padding:'11px 14px' }}>
-          <div style={{ fontSize:9, fontWeight:700, color:'#6C63FF', letterSpacing:1, marginBottom:5 }}>💡 TIP OF THE DAY</div>
-          <div style={{ fontSize:12, color:'#1a1a2e', lineHeight:1.6 }}>{tip}</div>
+        <div style={{ background:'linear-gradient(135deg,rgba(49,92,224,0.08),rgba(167,139,250,0.05))', border:'1px solid rgba(49,92,224,0.15)', borderRadius:14, padding:'11px 14px' }}>
+          <div style={{ fontSize:9, fontWeight:700, color:'#315CE0', letterSpacing:1, marginBottom:5 }}>💡 TIP OF THE DAY</div>
+          <div style={{ fontSize:12, color:'#142443', lineHeight:1.6 }}>{tip}</div>
         </div>
       )}
 
       {/* AI Summary */}
       <div className="ww-mini">
         <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:8 }}>
-          <div style={{ fontSize:11, fontWeight:600, color:'#1a1a2e' }}>✨ AI สรุปงาน</div>
+          <div style={{ fontSize:11, fontWeight:600, color:'#142443' }}>✨ AI สรุปงาน</div>
           <button onClick={genSummary} disabled={loadS || !form.description?.trim()} className="ww-btn-primary" style={{ padding:'5px 11px', fontSize:11 }}>
             {loadS ? <span className="ww-spin">⏳</span> : 'สรุป'}
           </button>
         </div>
         {summary ? (
           <div>
-            <div style={{ fontSize:12, color:'#6b7099', lineHeight:1.65, marginBottom:8 }}>{summary}</div>
-            <button onClick={() => { onApplySummary(summary); setSummary('') }} style={{ padding:'4px 11px', background:'rgba(108,99,255,0.1)', border:'1px solid rgba(108,99,255,0.2)', borderRadius:8, fontSize:11, color:'#6C63FF', cursor:'pointer', fontFamily:'inherit', fontWeight:600 }}>
+            <div style={{ fontSize:12, color:'#596d87', lineHeight:1.65, marginBottom:8 }}>{summary}</div>
+            <button onClick={() => { onApplySummary(summary); setSummary('') }} style={{ padding:'4px 11px', background:'rgba(49,92,224,0.1)', border:'1px solid rgba(49,92,224,0.2)', borderRadius:8, fontSize:11, color:'#315CE0', cursor:'pointer', fontFamily:'inherit', fontWeight:600 }}>
               ใช้งาน →
             </button>
           </div>
         ) : (
-          <div style={{ fontSize:11, color:'#9ca3af' }}>พิมพ์รายละเอียดแล้วกด "สรุป"</div>
+          <div style={{ fontSize:11, color:'#6d7e99' }}>พิมพ์รายละเอียดแล้วกด "สรุป"</div>
         )}
       </div>
 
       {/* Auto Category */}
       <div className="ww-mini">
         <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:8 }}>
-          <div style={{ fontSize:11, fontWeight:600, color:'#1a1a2e' }}>🏷️ AI จัดหมวด</div>
+          <div style={{ fontSize:11, fontWeight:600, color:'#142443' }}>🏷️ AI จัดหมวด</div>
           <button onClick={autoCategory} disabled={loadC || !form.title?.trim()} className="ww-btn-primary" style={{ padding:'5px 11px', fontSize:11 }}>
             {loadC ? <span className="ww-spin">⏳</span> : 'วิเคราะห์'}
           </button>
@@ -472,14 +472,14 @@ function AIPanel({ form, onApplySummary, onApplyCategory, onApplyTags }) {
             </button>
           </div>
         ) : (
-          <div style={{ fontSize:11, color:'#9ca3af' }}>AI แนะนำหมวดหมู่จากชื่องาน</div>
+          <div style={{ fontSize:11, color:'#6d7e99' }}>AI แนะนำหมวดหมู่จากชื่องาน</div>
         )}
       </div>
 
       {/* AI Tags */}
       <div className="ww-mini">
         <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:8 }}>
-          <div style={{ fontSize:11, fontWeight:600, color:'#1a1a2e' }}>🔖 AI แนะนำ Tags</div>
+          <div style={{ fontSize:11, fontWeight:600, color:'#142443' }}>🔖 AI แนะนำ Tags</div>
           <button onClick={genTags} disabled={loadT || (!form.title?.trim() && !form.description?.trim())} className="ww-btn-primary" style={{ padding:'5px 11px', fontSize:11 }}>
             {loadT ? <span className="ww-spin">⏳</span> : 'สร้าง'}
           </button>
@@ -489,18 +489,18 @@ function AIPanel({ form, onApplySummary, onApplyCategory, onApplyTags }) {
             <div style={{ display:'flex', gap:4, flexWrap:'wrap', marginBottom:8 }}>
               {tags.map((t,i) => <span key={i} className="ww-tag">#{t}</span>)}
             </div>
-            <button onClick={() => { onApplyTags(tags); setTags([]) }} style={{ padding:'4px 11px', background:'rgba(108,99,255,0.1)', border:'1px solid rgba(108,99,255,0.2)', borderRadius:8, fontSize:11, color:'#6C63FF', cursor:'pointer', fontFamily:'inherit', fontWeight:600 }}>
+            <button onClick={() => { onApplyTags(tags); setTags([]) }} style={{ padding:'4px 11px', background:'rgba(49,92,224,0.1)', border:'1px solid rgba(49,92,224,0.2)', borderRadius:8, fontSize:11, color:'#315CE0', cursor:'pointer', fontFamily:'inherit', fontWeight:600 }}>
               ใช้งานทั้งหมด →
             </button>
           </div>
         ) : (
-          <div style={{ fontSize:11, color:'#9ca3af' }}>AI สร้าง tags อัตโนมัติ</div>
+          <div style={{ fontSize:11, color:'#6d7e99' }}>AI สร้าง tags อัตโนมัติ</div>
         )}
       </div>
 
       {/* Completeness Score */}
       <div className="ww-mini">
-        <div style={{ fontSize:11, fontWeight:600, color:'#1a1a2e', marginBottom:10 }}>📊 ความสมบูรณ์ของงาน</div>
+        <div style={{ fontSize:11, fontWeight:600, color:'#142443', marginBottom:10 }}>📊 ความสมบูรณ์ของงาน</div>
         {[
           { label:'มีชื่องาน',     done: !!form.title?.trim()          },
           { label:'มีรายละเอียด', done: !!form.description?.trim()    },
@@ -519,12 +519,12 @@ function AIPanel({ form, onApplySummary, onApplyCategory, onApplyTags }) {
             }}>
               {s.done && <span style={{ fontSize:8, color:'#10B981' }}>✓</span>}
             </div>
-            <span style={{ fontSize:11, color:s.done?'#1a1a2e':'#9ca3af', fontWeight:s.done?500:400 }}>{s.label}</span>
+            <span style={{ fontSize:11, color:s.done?'#142443':'#6d7e99', fontWeight:s.done?500:400 }}>{s.label}</span>
           </div>
         ))}
         <div style={{ marginTop:8 }}>
           <div style={{ display:'flex', justifyContent:'space-between', marginBottom:4 }}>
-            <span style={{ fontSize:10, color:'#9ca3af' }}>คะแนน</span>
+            <span style={{ fontSize:10, color:'#6d7e99' }}>คะแนน</span>
             <span style={{ fontSize:11, fontWeight:700, color:scoreColor }}>{score}%</span>
           </div>
           <div className="ww-prog">
@@ -664,13 +664,13 @@ export default function SmartWorklogWorkspace({ initial, onSave, onCancel, onUpl
         {/* ── Page Header ── */}
         <div className="ww-header" style={{ display:'flex', alignItems:'center', justifyContent:'space-between', flexWrap:'wrap', gap:10, marginBottom:20 }}>
           <div>
-            <div style={{ fontSize:20, fontWeight:700, color:'#1a1a2e', display:'flex', alignItems:'center', gap:8, flexWrap:'wrap' }}>
+            <div style={{ fontSize:20, fontWeight:700, color:'#142443', display:'flex', alignItems:'center', gap:8, flexWrap:'wrap' }}>
               {initial ? 'แก้ไขงาน' : 'บันทึกงานใหม่'}
               <span style={{ background:cat.bg, color:cat.color, fontSize:11, fontWeight:600, padding:'2px 9px', borderRadius:20 }}>
                 {cat.icon} {cat.label}
               </span>
             </div>
-            <div style={{ fontSize:12, color:'#9ca3af', marginTop:2, display:'flex', alignItems:'center', gap:8 }}>
+            <div style={{ fontSize:12, color:'#6d7e99', marginTop:2, display:'flex', alignItems:'center', gap:8 }}>
               กรอกสั้นๆ แล้วให้ AI ช่วยสรุป
               {autoSaved && <span style={{ color:'#10B981', fontSize:11, fontWeight:500 }}>✓ Auto-saved</span>}
             </div>
@@ -713,7 +713,7 @@ export default function SmartWorklogWorkspace({ initial, onSave, onCancel, onUpl
                 <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:6 }}>
                   <label className="ww-label" style={{ margin:0 }}>รายละเอียด</label>
                   <div style={{ display:'flex', alignItems:'center', gap:8 }}>
-                    <span style={{ fontSize:10, color:'#9ca3af' }}>{wordCount} คำ</span>
+                    <span style={{ fontSize:10, color:'#6d7e99' }}>{wordCount} คำ</span>
                     <VoiceInput onText={t => set('description', form.description ? form.description + ' ' + t : t)}/>
                   </div>
                 </div>
@@ -734,7 +734,7 @@ export default function SmartWorklogWorkspace({ initial, onSave, onCancel, onUpl
                     <button onClick={() => { set('status', statusHint); setStatusHint(null) }} style={{ marginLeft:'auto', padding:'3px 10px', background: STATUS_CONFIG[statusHint].color, border:'none', borderRadius:7, fontSize:11, color:'white', cursor:'pointer', fontFamily:'inherit', fontWeight:600 }}>
                       เปลี่ยนสถานะ
                     </button>
-                    <button onClick={() => setStatusHint(null)} style={{ padding:'3px 8px', background:'transparent', border:'none', fontSize:12, color:'#9ca3af', cursor:'pointer' }}>×</button>
+                    <button onClick={() => setStatusHint(null)} style={{ padding:'3px 8px', background:'transparent', border:'none', fontSize:12, color:'#6d7e99', cursor:'pointer' }}>×</button>
                   </div>
                 )}
               </div>
@@ -743,8 +743,8 @@ export default function SmartWorklogWorkspace({ initial, onSave, onCancel, onUpl
               {form.aiSummary && (
                 <div className="ww-ai-box">
                   <div className="ww-ai-lbl">✨ AI Summary</div>
-                  <div style={{ fontSize:13, color:'#1a1a2e', lineHeight:1.7 }}>{form.aiSummary}</div>
-                  <button onClick={() => set('aiSummary', '')} style={{ fontSize:10, color:'#9ca3af', background:'none', border:'none', cursor:'pointer', marginTop:4 }}>× ลบ</button>
+                  <div style={{ fontSize:13, color:'#142443', lineHeight:1.7 }}>{form.aiSummary}</div>
+                  <button onClick={() => set('aiSummary', '')} style={{ fontSize:10, color:'#6d7e99', background:'none', border:'none', cursor:'pointer', marginTop:4 }}>× ลบ</button>
                 </div>
               )}
             </div>
@@ -769,9 +769,9 @@ export default function SmartWorklogWorkspace({ initial, onSave, onCancel, onUpl
                     <button key={h} onClick={() => set('hours', h)} style={{
                       padding:'6px 10px', borderRadius:8, border:'1.5px solid', fontSize:12,
                       cursor:'pointer', fontFamily:'inherit', transition:'all .15s',
-                      borderColor: form.hours===h ? 'rgba(108,99,255,0.45)' : 'rgba(200,210,240,0.4)',
-                      background:  form.hours===h ? 'rgba(108,99,255,0.12)' : 'rgba(255,255,255,0.4)',
-                      color:       form.hours===h ? '#6C63FF' : '#9ca3af',
+                      borderColor: form.hours===h ? 'rgba(49,92,224,0.45)' : '#dce6f3',
+                      background:  form.hours===h ? 'rgba(49,92,224,0.12)' : 'rgba(255,255,255,0.4)',
+                      color:       form.hours===h ? '#315CE0' : '#6d7e99',
                       fontWeight:  form.hours===h ? 700 : 400,
                       transform:   form.hours===h ? 'scale(1.05)' : 'scale(1)',
                     }}>{h}h</button>
@@ -803,9 +803,9 @@ export default function SmartWorklogWorkspace({ initial, onSave, onCancel, onUpl
                     display:'flex', alignItems:'center', gap:7, padding:'8px 12px',
                     border:'1.5px solid', borderRadius:12, cursor:'pointer', fontFamily:'inherit',
                     fontSize:12, fontWeight:500, textAlign:'left', width:'100%', transition:'all .15s',
-                    borderColor: form.category===c.id ? c.color+'60' : 'rgba(200,210,240,0.4)',
+                    borderColor: form.category===c.id ? c.color+'60' : '#dce6f3',
                     background:  form.category===c.id ? c.bg : 'rgba(255,255,255,0.4)',
-                    color:       form.category===c.id ? c.color : '#6b7099',
+                    color:       form.category===c.id ? c.color : '#596d87',
                   }}>
                     <span style={{ fontSize:14 }}>{c.icon}</span>
                     <span>{c.label}</span>
@@ -822,14 +822,14 @@ export default function SmartWorklogWorkspace({ initial, onSave, onCancel, onUpl
               </label>
               <div style={{ display:'flex', flexDirection:'column', gap:8 }}>
                 {aws.map((a, i) => (
-                  <div key={i} style={{ background:'rgba(108,99,255,0.045)', border:'1px solid rgba(108,99,255,0.14)', borderRadius:12, padding:'9px 11px' }}>
+                  <div key={i} style={{ background:'rgba(49,92,224,0.045)', border:'1px solid rgba(49,92,224,0.14)', borderRadius:12, padding:'9px 11px' }}>
                     <div style={{ display:'flex', gap:6, alignItems:'center', marginBottom:6 }}>
-                      <span style={{ fontSize:11, fontWeight:800, color:'#6C63FF', flexShrink:0 }}>#{i+1}</span>
+                      <span style={{ fontSize:11, fontWeight:800, color:'#315CE0', flexShrink:0 }}>#{i+1}</span>
                       {a.thumbnail
                         ? <img src={a.thumbnail} alt="" onClick={() => { setAwUploadIdx(i); awFileRef.current?.click() }}
-                            style={{ width:32, height:32, borderRadius:8, objectFit:'cover', flexShrink:0, cursor:'pointer', border:'1px solid rgba(108,99,255,0.25)' }}/>
+                            style={{ width:32, height:32, borderRadius:8, objectFit:'cover', flexShrink:0, cursor:'pointer', border:'1px solid rgba(49,92,224,0.25)' }}/>
                         : <button onClick={() => { setAwUploadIdx(i); awFileRef.current?.click() }} title="แนบรูป Preview"
-                            style={{ width:32, height:32, borderRadius:8, border:'1.5px dashed rgba(108,99,255,0.35)', background:'rgba(108,99,255,0.04)', color:'#6C63FF', fontSize:13, cursor:'pointer', flexShrink:0 }}>📎</button>}
+                            style={{ width:32, height:32, borderRadius:8, border:'1.5px dashed rgba(49,92,224,0.35)', background:'rgba(49,92,224,0.04)', color:'#315CE0', fontSize:13, cursor:'pointer', flexShrink:0 }}>📎</button>}
                       <input className="ww-input" placeholder="ชื่อชิ้นงาน เช่น Facebook Cover"
                         value={a.title} onChange={e => setAw(i, 'title', e.target.value)}
                         style={{ flex:1, padding:'7px 10px', fontSize:13 }}/>
@@ -848,16 +848,16 @@ export default function SmartWorklogWorkspace({ initial, onSave, onCancel, onUpl
                       </select>
                     </div>
                     {getArtworkType(a.type).description && (
-                      <div style={{ fontSize:10.5, color:'#9ca3af', marginTop:5, paddingLeft:2 }}>💡 {getArtworkType(a.type).description}</div>
+                      <div style={{ fontSize:10.5, color:'#6d7e99', marginTop:5, paddingLeft:2 }}>💡 {getArtworkType(a.type).description}</div>
                     )}
                   </div>
                 ))}
                 <button onClick={addAw}
-                  style={{ padding:'9px 14px', borderRadius:12, border:'1.5px dashed rgba(108,99,255,0.4)', background:'rgba(108,99,255,0.04)', color:'#6C63FF', fontSize:12.5, fontWeight:700, cursor:'pointer', fontFamily:'inherit' }}>
+                  style={{ padding:'9px 14px', borderRadius:12, border:'1.5px dashed rgba(49,92,224,0.4)', background:'rgba(49,92,224,0.04)', color:'#315CE0', fontSize:12.5, fontWeight:700, cursor:'pointer', fontFamily:'inherit' }}>
                   + เพิ่มชิ้นงาน
                 </button>
                 {aws.length === 0 && (
-                  <div style={{ fontSize:11, color:'#9ca3af' }}>ไม่เพิ่มก็ได้ — งานที่ไม่มีชิ้นงานจะนับเป็น 1 ชิ้นอัตโนมัติ</div>
+                  <div style={{ fontSize:11, color:'#6d7e99' }}>ไม่เพิ่มก็ได้ — งานที่ไม่มีชิ้นงานจะนับเป็น 1 ชิ้นอัตโนมัติ</div>
                 )}
                 <input ref={awFileRef} type="file" accept="image/*" style={{ display:'none' }}
                   onChange={e => { handleAwFile(e.target.files); e.target.value = '' }}/>
@@ -868,7 +868,7 @@ export default function SmartWorklogWorkspace({ initial, onSave, onCancel, onUpl
             <div className="ww-glass" style={{ padding:20 }}>
               <label className="ww-label">
                 รูปภาพ / วิดีโอ
-                {uploading && <span style={{ color:'#6C63FF', marginLeft:8 }}>กำลังอัปโหลด {uploadProgress}%</span>}
+                {uploading && <span style={{ color:'#315CE0', marginLeft:8 }}>กำลังอัปโหลด {uploadProgress}%</span>}
               </label>
               <div className={'ww-drop' + (dragging ? ' drag' : '')}
                 onDragOver={e => { e.preventDefault(); setDragging(true) }}
@@ -877,10 +877,10 @@ export default function SmartWorklogWorkspace({ initial, onSave, onCancel, onUpl
                 onClick={() => !uploading && fileRef.current?.click()}
                 style={{ padding:16, opacity:uploading?0.7:1, cursor:uploading?'default':'pointer' }}>
                 <div style={{ fontSize:24, marginBottom:5 }}>{uploading ? '⏳' : '📎'}</div>
-                <div style={{ fontSize:12, color:'#6b7099', marginBottom:3 }}>
+                <div style={{ fontSize:12, color:'#596d87', marginBottom:3 }}>
                   {uploading ? 'กำลังอัปโหลดไปยัง Gallery...' : 'ลากไฟล์มาวาง หรือคลิกเลือก'}
                 </div>
-                <div style={{ fontSize:11, color:'#9ca3af' }}>JPG · PNG · MP4 — บันทึกใน Gallery อัตโนมัติ</div>
+                <div style={{ fontSize:11, color:'#6d7e99' }}>JPG · PNG · MP4 — บันทึกใน Gallery อัตโนมัติ</div>
                 {uploading && (
                   <div className="ww-prog" style={{ maxWidth:160, margin:'8px auto 0' }}>
                     <div className="ww-prog-fill" style={{ width:uploadProgress+'%' }}/>
@@ -894,7 +894,7 @@ export default function SmartWorklogWorkspace({ initial, onSave, onCancel, onUpl
               {form.imageUrls?.length > 0 && (
                 <div style={{ display:'flex', gap:7, flexWrap:'wrap', marginTop:10 }}>
                   {form.imageUrls.map((url, i) => (
-                    <div key={i} style={{ position:'relative', width:60, height:60, borderRadius:10, overflow:'hidden', border:'1px solid rgba(200,210,240,0.5)', flexShrink:0 }}>
+                    <div key={i} style={{ position:'relative', width:60, height:60, borderRadius:10, overflow:'hidden', border:'1px solid #dce6f3', flexShrink:0 }}>
                       <img src={url} alt="" style={{ width:'100%', height:'100%', objectFit:'cover' }}/>
                       <button onClick={() => set('imageUrls', form.imageUrls.filter((_,j) => j!==i))}
                         style={{ position:'absolute', top:2, right:2, width:16, height:16, borderRadius:'50%', background:'rgba(239,68,68,0.85)', border:'none', color:'white', fontSize:9, cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center', lineHeight:1 }}>
@@ -903,7 +903,7 @@ export default function SmartWorklogWorkspace({ initial, onSave, onCancel, onUpl
                     </div>
                   ))}
                   <div onClick={() => fileRef.current?.click()}
-                    style={{ width:60, height:60, borderRadius:10, border:'2px dashed rgba(108,99,255,0.3)', display:'flex', alignItems:'center', justifyContent:'center', cursor:'pointer', fontSize:20, color:'#9ca3af' }}>
+                    style={{ width:60, height:60, borderRadius:10, border:'2px dashed rgba(49,92,224,0.3)', display:'flex', alignItems:'center', justifyContent:'center', cursor:'pointer', fontSize:20, color:'#6d7e99' }}>
                     +
                   </div>
                 </div>
@@ -942,10 +942,10 @@ export default function SmartWorklogWorkspace({ initial, onSave, onCancel, onUpl
                   : <div style={{ width:36, height:36, borderRadius:10, background:'#06C755', display:'flex', alignItems:'center', justifyContent:'center', fontSize:18, flexShrink:0 }}>💬</div>
                 }
                 <div style={{ flex:1, minWidth:0 }}>
-                  <div style={{ fontSize:12, fontWeight:700, color:'#1a1a2e' }}>
+                  <div style={{ fontSize:12, fontWeight:700, color:'#142443' }}>
                     {lineDisplayName || 'Line Notify'}
                   </div>
-                  <div style={{ fontSize:10, color: lineUserId ? '#10B981' : '#9ca3af' }}>
+                  <div style={{ fontSize:10, color: lineUserId ? '#10B981' : '#6d7e99' }}>
                     {lineUserId ? '✅ เชื่อมต่อแล้ว — แจ้งเตือนทุก action' : 'กดเชื่อมต่อเพื่อรับการแจ้งเตือน'}
                   </div>
                 </div>
@@ -981,7 +981,7 @@ export default function SmartWorklogWorkspace({ initial, onSave, onCancel, onUpl
               <div style={{ marginTop:10 }}>
                 <button onClick={() => setShowLineSetup(s=>!s)} style={{
                   background:'none', border:'none', fontSize:10,
-                  color:'#9ca3af', cursor:'pointer', fontFamily:'inherit',
+                  color:'#6d7e99', cursor:'pointer', fontFamily:'inherit',
                   textDecoration:'underline', padding:0,
                 }}>
                   {showLineSetup ? 'ซ่อน' : 'ใส่ User ID เอง (manual)'}
@@ -1017,7 +1017,7 @@ export default function SmartWorklogWorkspace({ initial, onSave, onCancel, onUpl
           {/* ── RIGHT: AI Sidebar ── */}
           <div className="ww-ai-panel-sticky" style={{ position:'sticky', top:80 }}>
             <div className="ww-glass" style={{ padding:18 }}>
-              <div style={{ fontSize:12, fontWeight:600, color:'#1a1a2e', marginBottom:14, display:'flex', alignItems:'center', gap:6 }}>
+              <div style={{ fontSize:12, fontWeight:600, color:'#142443', marginBottom:14, display:'flex', alignItems:'center', gap:6 }}>
                 🤖 AI Assistant
               </div>
               <AIPanel

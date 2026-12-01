@@ -46,27 +46,27 @@ async function callAI(prompt) {
 // SHARED STYLES
 // ─────────────────────────────────────────
 const panelCard = {
-  background: 'rgba(255,255,255,0.65)',
+  background: '#ffffff',
   backdropFilter: 'blur(24px)',
   WebkitBackdropFilter: 'blur(24px)',
-  border: '1px solid rgba(255,255,255,0.9)',
+  border: '1px solid #dce6f3',
   borderRadius: 20,
   padding: 18,
-  boxShadow: '0 4px 20px rgba(100,110,200,0.08), inset 0 1px 0 rgba(255,255,255,0.8)',
+  boxShadow: '0 4px 20px rgba(38,75,134,0.08), inset 0 1px 0 #ffffff',
   transition: 'all 0.2s',
 }
 const miniCard = {
-  background: 'rgba(255,255,255,0.5)',
-  border: '1px solid rgba(255,255,255,0.85)',
+  background: '#ffffff',
+  border: '1px solid #dce6f3',
   borderRadius: 14,
   padding: '12px 14px',
-  boxShadow: '0 2px 8px rgba(100,110,200,0.06)',
+  boxShadow: '0 2px 8px rgba(38,75,134,0.06)',
 }
 const secLabel = {
-  fontSize: 9, fontWeight: 700, color: '#9ca3af',
-  letterSpacing: 1.2, textTransform: 'uppercase', marginBottom: 10,
+  fontSize: 9, fontWeight: 700, color: '#6d7e99',
+  letterSpacing: 0, marginBottom: 10,
 }
-const secTitle = { fontSize: 13, fontWeight: 600, color: '#1a1a2e', marginBottom: 3 }
+const secTitle = { fontSize: 13, fontWeight: 600, color: '#142443', marginBottom: 3 }
 
 // ─────────────────────────────────────────
 // 1. AI PRODUCTIVITY INSIGHTS
@@ -107,7 +107,7 @@ function AIProductivityInsights({ logs }) {
       <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:14 }}>
         <div style={secLabel}>AI PRODUCTIVITY INSIGHTS</div>
         <button onClick={generate} disabled={loading} style={{
-          padding:'4px 11px', background:'linear-gradient(135deg,#6C63FF,#9B8FFF)',
+          padding:'4px 11px', background:'linear-gradient(135deg,#376fea,#3d59d8 75%,#635bdc)',
           border:'none', borderRadius:20, fontSize:11, fontWeight:600, color:'white',
           cursor: loading ? 'default' : 'pointer', fontFamily:'inherit',
           opacity: loading ? 0.7 : 1,
@@ -128,21 +128,21 @@ function AIProductivityInsights({ logs }) {
           </svg>
           <div style={{ position:'absolute', inset:0, display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center' }}>
             <div style={{ fontSize:16, fontWeight:700, color:scoreColor, lineHeight:1 }}>{score}</div>
-            <div style={{ fontSize:8, color:'#9ca3af', marginTop:1 }}>score</div>
+            <div style={{ fontSize:8, color:'#6d7e99', marginTop:1 }}>score</div>
           </div>
         </div>
 
         {/* Stats */}
         <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:8 }}>
           {[
-            { label:'งานทั้งหมด', value:total,          unit:'งาน',  color:'#6C63FF' },
+            { label:'งานทั้งหมด', value:total,          unit:'งาน',  color:'#315CE0' },
             { label:'ชั่วโมง',    value:hours,          unit:'ชม.',  color:'#06B6D4' },
             { label:'เสร็จแล้ว',  value:completionRate, unit:'%',    color:'#10B981' },
-            { label:'หมวดเด่น',   value:topCat?.label||'—', unit:'', color:topCat?.color||'#9ca3af' },
+            { label:'หมวดเด่น',   value:topCat?.label||'—', unit:'', color:topCat?.color||'#6d7e99' },
           ].map((s, i) => (
             <div key={i} style={{ ...miniCard, padding:'8px 10px' }}>
-              <div style={{ fontSize:9, color:'#9ca3af', marginBottom:2 }}>{s.label}</div>
-              <div style={{ fontSize:13, fontWeight:700, color:s.color }}>{s.value}<span style={{ fontSize:9, color:'#9ca3af', marginLeft:2 }}>{s.unit}</span></div>
+              <div style={{ fontSize:9, color:'#6d7e99', marginBottom:2 }}>{s.label}</div>
+              <div style={{ fontSize:13, fontWeight:700, color:s.color }}>{s.value}<span style={{ fontSize:9, color:'#6d7e99', marginLeft:2 }}>{s.unit}</span></div>
             </div>
           ))}
         </div>
@@ -150,12 +150,12 @@ function AIProductivityInsights({ logs }) {
 
       {/* AI Suggestion */}
       <div style={{
-        background: generated ? 'linear-gradient(135deg,rgba(108,99,255,0.06),rgba(167,139,250,0.04))' : 'rgba(255,255,255,0.4)',
-        border: '1px solid ' + (generated ? 'rgba(108,99,255,0.18)' : 'rgba(200,210,240,0.4)'),
+        background: generated ? 'linear-gradient(135deg,rgba(49,92,224,0.06),rgba(167,139,250,0.04))' : 'rgba(255,255,255,0.4)',
+        border: '1px solid ' + (generated ? 'rgba(49,92,224,0.18)' : '#dce6f3'),
         borderRadius: 12, padding: '10px 13px',
       }}>
-        <div style={{ fontSize:9, fontWeight:700, color:'#6C63FF', letterSpacing:1, marginBottom:4 }}>NEXT ACTION</div>
-        <div style={{ fontSize:12, color: generated ? '#1a1a2e' : '#9ca3af', lineHeight:1.6 }}>
+        <div style={{ fontSize:9, fontWeight:700, color:'#315CE0', letterSpacing:1, marginBottom:4 }}>NEXT ACTION</div>
+        <div style={{ fontSize:12, color: generated ? '#142443' : '#6d7e99', lineHeight:1.6 }}>
           {loading ? '✨ AI กำลังวิเคราะห์...' : insight || 'กด "✨ วิเคราะห์" เพื่อให้ AI แนะนำงานถัดไปที่ควรทำ'}
         </div>
       </div>
@@ -212,7 +212,7 @@ function FocusTimer({ onSessionComplete }) {
   const total = mode === 'focus' ? customMin * 60 : 5 * 60
   const progress = ((total - seconds) / total) * 100
   const isFocus = mode === 'focus'
-  const accentColor = isFocus ? '#6C63FF' : '#10B981'
+  const accentColor = isFocus ? '#315CE0' : '#10B981'
 
   return (
     <div style={panelCard}>
@@ -220,10 +220,10 @@ function FocusTimer({ onSessionComplete }) {
         <div style={secLabel}>FOCUS TIMER</div>
         <div style={{ display:'flex', gap:4 }}>
           {Array.from({ length: Math.min(sessions, 4) }).map((_, i) => (
-            <div key={i} style={{ width:8, height:8, borderRadius:'50%', background:'#6C63FF' }}/>
+            <div key={i} style={{ width:8, height:8, borderRadius:'50%', background:'#315CE0' }}/>
           ))}
           {Array.from({ length: Math.max(0, 4 - sessions) }).map((_, i) => (
-            <div key={i} style={{ width:8, height:8, borderRadius:'50%', background:'rgba(108,99,255,0.15)' }}/>
+            <div key={i} style={{ width:8, height:8, borderRadius:'50%', background:'rgba(49,92,224,0.15)' }}/>
           ))}
         </div>
       </div>
@@ -231,7 +231,7 @@ function FocusTimer({ onSessionComplete }) {
       {/* Mode badge */}
       <div style={{ textAlign:'center', marginBottom:10 }}>
         <span style={{
-          background: isFocus ? 'rgba(108,99,255,0.1)' : 'rgba(16,185,129,0.1)',
+          background: isFocus ? 'rgba(49,92,224,0.1)' : 'rgba(16,185,129,0.1)',
           color: accentColor, fontSize:10, fontWeight:700,
           padding:'3px 12px', borderRadius:20, letterSpacing:0.5,
         }}>
@@ -260,9 +260,9 @@ function FocusTimer({ onSessionComplete }) {
         {PRESETS.map(p => (
           <button key={p.min} onClick={() => setPreset(p.min)} style={{
             padding:'3px 10px', borderRadius:20,
-            background: customMin === p.min ? accentColor + '15' : 'rgba(255,255,255,0.5)',
-            border: '1px solid ' + (customMin === p.min ? accentColor + '40' : 'rgba(200,210,240,0.5)'),
-            color: customMin === p.min ? accentColor : '#9ca3af',
+            background: customMin === p.min ? accentColor + '15' : '#ffffff',
+            border: '1px solid ' + (customMin === p.min ? accentColor + '40' : '#dce6f3'),
+            color: customMin === p.min ? accentColor : '#6d7e99',
             fontSize:10, fontWeight: customMin === p.min ? 700 : 400,
             cursor:'pointer', fontFamily:'inherit',
           }}>{p.label}</button>
@@ -271,10 +271,10 @@ function FocusTimer({ onSessionComplete }) {
 
       {/* Controls */}
       <div style={{ display:'flex', gap:8, justifyContent:'center' }}>
-        <button onClick={reset} style={{ padding:'7px 16px', background:'rgba(255,255,255,0.6)', border:'1px solid rgba(200,210,240,0.5)', borderRadius:9, fontSize:12, color:'#9ca3af', cursor:'pointer', fontFamily:'inherit' }}>↺ รีเซ็ต</button>
+        <button onClick={reset} style={{ padding:'7px 16px', background:'#ffffff', border:'1px solid #dce6f3', borderRadius:9, fontSize:12, color:'#6d7e99', cursor:'pointer', fontFamily:'inherit' }}>↺ รีเซ็ต</button>
         <button onClick={() => setRunning(r => !r)} style={{
           padding:'7px 22px',
-          background: running ? 'rgba(239,68,68,0.1)' : 'linear-gradient(135deg,' + accentColor + ',#9B8FFF)',
+          background: running ? 'rgba(239,68,68,0.1)' : 'linear-gradient(135deg,' + accentColor + ',#6B8CF2)',
           border: running ? '1px solid rgba(239,68,68,0.25)' : 'none',
           borderRadius:9, fontSize:12, fontWeight:600,
           color: running ? '#EF4444' : 'white',
@@ -286,7 +286,7 @@ function FocusTimer({ onSessionComplete }) {
       </div>
 
       {sessions > 0 && (
-        <div style={{ textAlign:'center', marginTop:10, fontSize:11, color:'#6C63FF', fontWeight:600 }}>
+        <div style={{ textAlign:'center', marginTop:10, fontSize:11, color:'#315CE0', fontWeight:600 }}>
           🔥 {sessions} session{sessions > 1 ? 's' : ''} วันนี้
         </div>
       )}
@@ -299,7 +299,7 @@ function FocusTimer({ onSessionComplete }) {
 // ─────────────────────────────────────────
 function WeeklyGoalTracker({ logs }) {
   const [goals, setGoals] = useState([
-    { id:1, label:'งานทั้งหมด',    target:10, unit:'งาน', color:'#6C63FF' },
+    { id:1, label:'งานทั้งหมด',    target:10, unit:'งาน', color:'#315CE0' },
     { id:2, label:'ชั่วโมงรวม',    target:40, unit:'ชม.', color:'#06B6D4' },
     { id:3, label:'งานที่เสร็จ',   target:8,  unit:'งาน', color:'#10B981' },
     { id:4, label:'หมวดหมู่ที่ทำ', target:4,  unit:'ประเภท', color:'#F59E0B' },
@@ -327,17 +327,17 @@ function WeeklyGoalTracker({ logs }) {
           return (
             <div key={g.id}>
               <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:5 }}>
-                <div style={{ fontSize:12, fontWeight:500, color:'#1a1a2e', display:'flex', alignItems:'center', gap:6 }}>
+                <div style={{ fontSize:12, fontWeight:500, color:'#142443', display:'flex', alignItems:'center', gap:6 }}>
                   {done && <span>✅</span>}
                   {g.label}
                 </div>
                 <div style={{ display:'flex', alignItems:'center', gap:6 }}>
                   <span style={{ fontSize:12, fontWeight:700, color: g.color }}>
-                    {actual}<span style={{ fontSize:10, color:'#9ca3af', fontWeight:400 }}>/{g.target} {g.unit}</span>
+                    {actual}<span style={{ fontSize:10, color:'#6d7e99', fontWeight:400 }}>/{g.target} {g.unit}</span>
                   </span>
                   <span style={{
                     fontSize:10, fontWeight:700,
-                    color: done ? '#10B981' : pct >= 60 ? '#F59E0B' : '#9ca3af',
+                    color: done ? '#10B981' : pct >= 60 ? '#F59E0B' : '#6d7e99',
                     background: done ? 'rgba(16,185,129,0.1)' : pct >= 60 ? 'rgba(245,158,11,0.1)' : 'rgba(0,0,0,0.04)',
                     padding:'1px 6px', borderRadius:20,
                   }}>{pct}%</span>
@@ -358,8 +358,8 @@ function WeeklyGoalTracker({ logs }) {
       {/* Overall */}
       <div style={{ marginTop:12, ...miniCard, display:'flex', alignItems:'center', gap:10 }}>
         <div style={{ flex:1 }}>
-          <div style={{ fontSize:10, color:'#9ca3af', marginBottom:2 }}>ความสำเร็จโดยรวม</div>
-          <div style={{ fontSize:15, fontWeight:700, color:'#6C63FF' }}>
+          <div style={{ fontSize:10, color:'#6d7e99', marginBottom:2 }}>ความสำเร็จโดยรวม</div>
+          <div style={{ fontSize:15, fontWeight:700, color:'#315CE0' }}>
             {Math.round(Object.values(goals).reduce((s, g) => s + Math.min((actuals[g.id] || 0) / g.target * 100, 100), 0) / goals.length)}%
           </div>
         </div>
@@ -396,11 +396,11 @@ function SmartActivityFeed({ logs }) {
     <div style={panelCard}>
       <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:12 }}>
         <div style={secLabel}>SMART ACTIVITY FEED</div>
-        <div style={{ fontSize:10, color:'#9ca3af' }}>{logs.length} งานทั้งหมด</div>
+        <div style={{ fontSize:10, color:'#6d7e99' }}>{logs.length} งานทั้งหมด</div>
       </div>
 
       {feedItems.length === 0 ? (
-        <div style={{ textAlign:'center', padding:'16px 0', color:'#9ca3af', fontSize:12 }}>
+        <div style={{ textAlign:'center', padding:'16px 0', color:'#6d7e99', fontSize:12 }}>
           ยังไม่มีงาน เริ่มบันทึกงานแรกได้เลย
         </div>
       ) : (
@@ -418,10 +418,10 @@ function SmartActivityFeed({ logs }) {
                 {i < feedItems.length - 1 && <div style={{ width:1, height:20, background:'rgba(0,0,0,0.06)', marginTop:3 }}/>}
               </div>
               <div style={{ flex:1, minWidth:0 }}>
-                <div style={{ fontSize:12, fontWeight:500, color:'#1a1a2e', overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{item.title}</div>
+                <div style={{ fontSize:12, fontWeight:500, color:'#142443', overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{item.title}</div>
                 <div style={{ display:'flex', alignItems:'center', gap:5, marginTop:2 }}>
                   <span style={{ background:item.color+'15', color:item.color, fontSize:9, fontWeight:600, padding:'1px 6px', borderRadius:20 }}>{item.label}</span>
-                  <span style={{ fontSize:10, color:'#9ca3af' }}>{item.meta}</span>
+                  <span style={{ fontSize:10, color:'#6d7e99' }}>{item.meta}</span>
                 </div>
               </div>
               <div style={{ fontSize:13, flexShrink:0, marginTop:2 }}>{item.icon}</div>
@@ -435,11 +435,11 @@ function SmartActivityFeed({ logs }) {
         {[
           { label:'เสร็จแล้ว', value:logs.filter(l=>l.status==='done').length,        color:'#10B981' },
           { label:'กำลังทำ',  value:logs.filter(l=>l.status==='in_progress').length,   color:'#F59E0B' },
-          { label:'ร่าง',     value:logs.filter(l=>l.status==='draft').length,          color:'#9ca3af' },
+          { label:'ร่าง',     value:logs.filter(l=>l.status==='draft').length,          color:'#6d7e99' },
         ].map((s, i) => (
           <div key={i} style={{ ...miniCard, textAlign:'center', padding:'7px 6px' }}>
             <div style={{ fontSize:15, fontWeight:700, color:s.color }}>{s.value}</div>
-            <div style={{ fontSize:9, color:'#9ca3af' }}>{s.label}</div>
+            <div style={{ fontSize:9, color:'#6d7e99' }}>{s.label}</div>
           </div>
         ))}
       </div>
@@ -481,14 +481,14 @@ function AIRecommendations({ logs }) {
   }
 
   const icons = ['💡', '🎯', '⚡']
-  const colors = ['#6C63FF', '#10B981', '#F59E0B']
+  const colors = ['#315CE0', '#10B981', '#F59E0B']
 
   return (
     <div style={panelCard}>
       <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:12 }}>
         <div style={secLabel}>AI RECOMMENDATIONS</div>
         <button onClick={generate} disabled={loading} style={{
-          padding:'4px 11px', background:'linear-gradient(135deg,#6C63FF,#9B8FFF)',
+          padding:'4px 11px', background:'linear-gradient(135deg,#376fea,#3d59d8 75%,#635bdc)',
           border:'none', borderRadius:20, fontSize:11, fontWeight:600, color:'white',
           cursor: loading ? 'default' : 'pointer', fontFamily:'inherit',
           opacity: loading ? 0.7 : 1,
@@ -498,11 +498,11 @@ function AIRecommendations({ logs }) {
       {!recs && !loading && (
         <div style={{ textAlign:'center', padding:'12px 0' }}>
           <div style={{ fontSize:28, marginBottom:8 }}>🤖</div>
-          <div style={{ fontSize:12, color:'#9ca3af', marginBottom:12, lineHeight:1.6 }}>
+          <div style={{ fontSize:12, color:'#6d7e99', marginBottom:12, lineHeight:1.6 }}>
             AI จะวิเคราะห์ pattern การทำงาน<br/>และแนะนำ action items ที่มีประโยชน์
           </div>
           <button onClick={generate} style={{
-            padding:'7px 18px', background:'linear-gradient(135deg,#6C63FF,#9B8FFF)',
+            padding:'7px 18px', background:'linear-gradient(135deg,#376fea,#3d59d8 75%,#635bdc)',
             border:'none', borderRadius:9, fontSize:12, fontWeight:600, color:'white',
             cursor:'pointer', fontFamily:'inherit',
           }}>🤖 ขอคำแนะนำจาก AI</button>
@@ -512,7 +512,7 @@ function AIRecommendations({ logs }) {
       {loading && (
         <div style={{ textAlign:'center', padding:'16px 0' }}>
           <div style={{ fontSize:20, marginBottom:6 }}>⏳</div>
-          <div style={{ fontSize:12, color:'#6C63FF' }}>AI กำลังวิเคราะห์...</div>
+          <div style={{ fontSize:12, color:'#315CE0' }}>AI กำลังวิเคราะห์...</div>
         </div>
       )}
 
@@ -526,12 +526,12 @@ function AIRecommendations({ logs }) {
               padding:'10px 12px',
             }}>
               <span style={{ fontSize:16, flexShrink:0, marginTop:1 }}>{icons[i]}</span>
-              <div style={{ fontSize:12, color:'#1a1a2e', lineHeight:1.6, fontWeight:500 }}>{rec}</div>
+              <div style={{ fontSize:12, color:'#142443', lineHeight:1.6, fontWeight:500 }}>{rec}</div>
             </div>
           ))}
           <button onClick={() => setRecs(null)} style={{
             padding:'5px', background:'none', border:'none',
-            fontSize:11, color:'#9ca3af', cursor:'pointer', fontFamily:'inherit', textAlign:'center',
+            fontSize:11, color:'#6d7e99', cursor:'pointer', fontFamily:'inherit', textAlign:'center',
           }}>สร้างใหม่ →</button>
         </div>
       )}
@@ -561,14 +561,14 @@ export default function SmartProductivityPanel({ logs, onReport }) {
         display:'flex', alignItems:'center', justifyContent:'space-between',
         marginBottom:14, flexWrap:'wrap', gap:8,
       }}>
-        <div style={{ fontSize:13, fontWeight:600, color:'#1a1a2e' }}>Smart Productivity</div>
+        <div style={{ fontSize:13, fontWeight:600, color:'#142443' }}>Smart Productivity</div>
         <div style={{ display:'flex', gap:4, flexWrap:'wrap' }}>
           {tabs.map(t => (
             <button key={t.id} onClick={() => setActiveTab(t.id)} style={{
               padding:'5px 11px', borderRadius:20,
-              border: '1px solid ' + (activeTab === t.id ? 'rgba(108,99,255,0.3)' : 'rgba(200,210,240,0.5)'),
-              background: activeTab === t.id ? 'rgba(108,99,255,0.1)' : 'rgba(255,255,255,0.5)',
-              color: activeTab === t.id ? '#6C63FF' : '#9ca3af',
+              border: '1px solid ' + (activeTab === t.id ? 'rgba(49,92,224,0.3)' : '#dce6f3'),
+              background: activeTab === t.id ? 'rgba(49,92,224,0.1)' : '#ffffff',
+              color: activeTab === t.id ? '#315CE0' : '#6d7e99',
               fontSize:11, fontWeight: activeTab === t.id ? 700 : 400,
               cursor:'pointer', fontFamily:'inherit', transition:'all .15s',
             }}>{t.label}</button>
@@ -589,14 +589,14 @@ export default function SmartProductivityPanel({ logs, onReport }) {
       }}>
         <button onClick={onReport} style={{
           flex:1, padding:'9px', textAlign:'center',
-          background:'linear-gradient(135deg,rgba(108,99,255,0.1),rgba(167,139,250,0.06))',
-          border:'1px solid rgba(108,99,255,0.18)', borderRadius:12,
-          fontSize:12, fontWeight:600, color:'#6C63FF', cursor:'pointer', fontFamily:'inherit',
+          background:'linear-gradient(135deg,rgba(49,92,224,0.1),rgba(167,139,250,0.06))',
+          border:'1px solid rgba(49,92,224,0.18)', borderRadius:12,
+          fontSize:12, fontWeight:600, color:'#315CE0', cursor:'pointer', fontFamily:'inherit',
         }}>✨ สร้างรายงาน AI</button>
         <div style={{
           flex:1, padding:'9px', textAlign:'center',
-          background:'rgba(255,255,255,0.5)', border:'1px solid rgba(255,255,255,0.85)',
-          borderRadius:12, fontSize:12, color:'#9ca3af',
+          background:'#ffffff', border:'1px solid #dce6f3',
+          borderRadius:12, fontSize:12, color:'#6d7e99',
         }}>
           🔥 {focusSessions} focus sessions
         </div>

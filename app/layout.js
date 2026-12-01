@@ -2,6 +2,7 @@ import { Geist, Geist_Mono } from "next/font/google"
 import "./globals.css"
 import PwaRegister from "./components/PwaRegister"
 import InstallPrompt from "./components/InstallPrompt"
+import { ssInter, ssThai } from "./components/ss/fonts"
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] })
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] })
@@ -71,7 +72,7 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="th">
+    <html lang="th" className={`${ssInter.variable} ${ssThai.variable}`}>
       <body className={`${geistSans.variable} ${geistMono.variable}`} style={{ overflowX: "hidden", maxWidth: "100vw" }}>
         {children}
         <PwaRegister />

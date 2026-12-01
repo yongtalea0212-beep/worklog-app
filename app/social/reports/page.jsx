@@ -69,23 +69,22 @@ export default function ReportsPage() {
 }
 
 const CSS = `
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-  .rp-root { min-height:100vh; background:#f6f8fb; font-family:'Inter',sans-serif; color:#0f172a; padding:28px 16px; }
+  .rp-root { min-height:100vh; background:#eff5fc; font-family: inherit; color:#142443; padding:28px 16px; }
   .rp-wrap { max-width:600px; margin:0 auto; }
-  .rp-back { background:none; border:none; color:#2563EB; font-weight:600; font-size:13px; cursor:pointer; font-family:inherit; padding:0; margin-bottom:10px; }
+  .rp-back { background:none; border:none; color:#315CE0; font-weight:600; font-size:13px; cursor:pointer; font-family:inherit; padding:0; margin-bottom:10px; }
   .rp-title { font-size:22px; font-weight:800; margin:0; letter-spacing:-.4px; }
-  .rp-sub { font-size:12.5px; color:#94a3b8; margin:4px 0 18px; }
+  .rp-sub { font-size:12.5px; color:#6d7e99; margin:4px 0 18px; }
   .rp-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px; }
-  .rp-opt { background:#fff; border:1px solid #eef2f7; border-radius:16px; padding:22px; text-align:left; cursor:pointer; font-family:inherit; box-shadow:0 1px 2px rgba(15,23,42,.04); transition:.15s; }
-  .rp-opt:hover:not(:disabled) { border-color:#2563EB; transform:translateY(-2px); box-shadow:0 8px 24px rgba(37,99,235,.12); }
+  .rp-opt { background:#fff; border:1px solid #dce6f3; border-radius:16px; padding:22px; text-align:left; cursor:pointer; font-family:inherit; box-shadow:0 1px 2px rgba(15,23,42,.04); transition:.15s; }
+  .rp-opt:hover:not(:disabled) { border-color:#315CE0; transform:translateY(-2px); box-shadow:0 8px 24px rgba(49,92,224,.12); }
   .rp-opt:disabled { opacity:.6; cursor:default; }
   .rp-ic { width:48px; height:48px; border-radius:13px; display:flex; align-items:center; justify-content:center; font-size:24px; margin-bottom:12px; }
   .rp-name { font-size:17px; font-weight:800; }
-  .rp-d { font-size:12px; color:#94a3b8; margin-top:3px; }
-  .rp-load { font-size:11.5px; color:#2563EB; font-weight:700; margin-top:8px; }
+  .rp-d { font-size:12px; color:#6d7e99; margin-top:3px; }
+  .rp-load { font-size:11.5px; color:#315CE0; font-weight:700; margin-top:8px; }
   .rp-msg { padding:10px 14px; border-radius:10px; font-size:12.5px; font-weight:500; margin-top:16px; }
   .rp-msg.ok { background:rgba(16,185,129,.08); border:1px solid rgba(16,185,129,.2); color:#059669; }
   .rp-msg.err { background:rgba(239,68,68,.08); border:1px solid rgba(239,68,68,.2); color:#dc2626; }
-  .rp-note { font-size:11px; color:#94a3b8; margin-top:18px; }
+  .rp-note { font-size:11px; color:#6d7e99; margin-top:18px; }
   @media (max-width:480px){ .rp-grid { grid-template-columns:1fr; } }
 `

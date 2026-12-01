@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e9f3ff">
+  <meta name="description" content="StayScape Workspace พื้นที่บันทึกงาน วางแผน และติดตามเวลาทำงานของคุณ">
+  <title>StayScape Workspace</title>
+  <link rel="icon" type="image/png" href="assets/stayscape-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;550;600;650;700;750&family=Noto+Sans+Thai:wght@400;450;500;550;600;650;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="assets/lucide-icons.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">ข้ามไปยังเนื้อหา</a>
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+  <aside class="sidebar" id="sidebar" aria-label="เมนูหลัก">
+    <a class="brand" href="#dashboard" aria-label="StayScape หน้าหลัก"><span class="brand-mark" aria-hidden="true"></span><span class="brand-wordmark">StayScape</span></a>
+    <button class="workspace-select" id="workspace-info" aria-label="ตั้งค่าพื้นที่ทำงานส่วนตัว">
+      <span class="workspace-initial"><i data-icon="layers"></i></span>
+      <span class="workspace-detail"><strong>My workspace</strong><small>พื้นที่ทำงานส่วนตัว</small></span>
+      <i data-icon="chevrons-up-down"></i>
+    </button>
+    <span class="nav-label">Workspace</span>
+    <nav class="main-nav" aria-label="พื้นที่ทำงาน">
+      <a class="nav-item active" href="#dashboard" data-view="dashboard" title="ภาพรวม"><i data-icon="layout"></i><span>ภาพรวม</span></a>
+      <a class="nav-item" href="#tasks" data-view="tasks" title="งานทั้งหมด"><i data-icon="check-square"></i><span>งานทั้งหมด</span><span class="nav-count" id="nav-task-count"></span></a>
+      <a class="nav-item" href="#calendar" data-view="calendar" title="ปฏิทิน"><i data-icon="calendar"></i><span>ปฏิทิน</span></a>
+      <a class="nav-item" href="#reports" data-view="reports" title="รายงาน"><i data-icon="chart"></i><span>รายงาน</span></a>
+    </nav>
+    <span class="nav-label tools-label">Tools</span>
+    <nav class="main-nav" aria-label="เครื่องมือ">
+      <a class="nav-item" href="#hub" data-view="hub" title="Workspace Hub"><i data-icon="grid-2x2-plus"></i><span>Workspace Hub</span></a>
+      <button class="nav-item" data-action="categories" title="หมวดหมู่งาน"><i data-icon="folder"></i><span>หมวดหมู่งาน</span></button>
+      <button class="nav-item" data-action="quick-capture" title="บันทึกด่วน"><i data-icon="message-circle"></i><span>บันทึกด่วน</span></button>
+      <button class="nav-item" data-action="export" title="ส่งออกข้อมูล"><i data-icon="download"></i><span>ส่งออกข้อมูล</span></button>
+    </nav>
+    <div class="sidebar-bottom">
+      <p class="storage-note"><i data-icon="hard-drive"></i><span id="storage-label">บันทึกบนอุปกรณ์นี้</span></p>
+      <button class="user-profile" data-action="profile" title="ตั้งค่าโปรไฟล์"><span class="avatar"></span><span>โปรไฟล์<small>Personal account</small></span><i data-icon="settings"></i></button>
+    </div>
+  </aside>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="breadcrumb">
+        <button class="mobile-brand" id="menu-button" aria-label="เปิดเมนู StayScape" aria-controls="sidebar" aria-expanded="false"><span class="brand-mark" aria-hidden="true"></span>StayScape<i data-icon="chevron-down"></i></button>
+        <span class="desktop-crumb"><i data-icon="layers"></i>Workspace<i data-icon="chevron-right"></i><strong id="breadcrumb-current">ภาพรวม</strong></span>
+      </div>
+      <div class="topbar-actions">
+        <button class="search-trigger" id="search-trigger" aria-label="ค้นหางาน"><i data-icon="search"></i><span>ค้นหางาน</span><kbd>Ctrl K</kbd></button>
+        <button class="icon-button notification-button" id="notifications" aria-label="ดูการแจ้งเตือน"><i data-icon="bell"></i></button>
+        <span class="topbar-divider"></span>
+        <button class="button primary topbar-add" data-action="add-task"><i data-icon="plus"></i>เพิ่มงาน</button>
+        <button class="avatar avatar-small" data-action="profile" aria-label="โปรไฟล์ของคุณ"></button>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <div class="page-heading" id="page-heading" hidden>
+        <div><h1 id="page-title"></h1><p id="page-subtitle"></p></div>
+        <span class="today-label"><i data-icon="calendar"></i><span id="today-date"></span></span>
+      </div>
+      <div id="dashboard-view">
+        <div class="welcome-layout">
+          <section class="hero-stack" aria-labelledby="welcome-title">
+            <div class="welcome-card">
+              <div class="companion-stage">
+                <span class="orbit-light" aria-hidden="true"></span>
+                <img class="hero-mascot" id="hero-mascot" src="assets/mascot-wave.webp" alt="มาสคอต StayScape โบกมือทักทาย" fetchpriority="high" decoding="async">
+              </div>
+              <div class="welcome-copy">
+                <time class="hero-date" id="hero-date"></time>
+                <h1 id="welcome-title">สวัสดีครับ<span id="welcome-name"></span></h1>
+                <p id="welcome-summary"></p>
+              </div>
+              <div class="welcome-actions">
+                <button class="button hero-primary" data-action="add-task"><i data-icon="plus"></i>เพิ่มงาน</button>
+                <button class="button hero-secondary" data-action="quick-capture"><i data-icon="message-circle"></i>บันทึกด่วน</button>
+              </div>
+              <button class="pose-switch" id="pose-switch" type="button" aria-label="เปลี่ยนท่ามาสคอต" title="เปลี่ยนท่ามาสคอต"><i data-icon="shuffle"></i><span>เปลี่ยนท่า</span></button>
+              <span class="sr-only" id="pose-status" role="status"></span>
+            </div>
+          </section>
+          <section class="panel focus-panel" aria-labelledby="focus-heading">
+            <div class="panel-heading">
+              <div class="section-title-inline"><span class="section-icon"><i data-icon="crosshair"></i></span><div><h2 id="focus-heading">โฟกัสวันนี้</h2><p id="focus-date"></p></div></div>
+              <a class="icon-button" href="#calendar" aria-label="ดูปฏิทินงาน" title="ดูปฏิทินงาน"><i data-icon="calendar-days"></i></a>
+            </div>
+            <div id="today-focus" class="focus-list"></div>
+            <div class="daily-progress"><div><span id="progress-label">ความคืบหน้าวันนี้</span><strong id="daily-complete"></strong></div><progress id="daily-progress" aria-label="ความคืบหน้าวันนี้" max="100" value="0"></progress></div>
+          </section>
+        </div>
+        <div class="overview-toolbar">
+          <h2>สรุปการทำงาน</h2>
+          <label class="period-control"><i data-icon="calendar-days"></i><select id="overview-period" aria-label="ช่วงเวลาของสรุปการทำงาน"><option value="month">เดือนนี้</option><option value="all">ทั้งหมด</option></select></label>
+        </div>
+        <section class="stats-grid" aria-label="สถิติการทำงาน">
+          <article class="stat-card stat-blue"><div class="stat-top"><span class="stat-icon"><i data-icon="layers"></i></span><h3>งานทั้งหมด</h3></div><div class="stat-value"><strong id="stat-tasks">0</strong><small>งาน</small></div><p class="stat-note" id="stat-done-caption"></p></article>
+          <article class="stat-card stat-cyan"><div class="stat-top"><span class="stat-icon"><i data-icon="clock"></i></span><h3>เวลาทำงาน</h3></div><div class="stat-value"><strong id="stat-hours">0</strong><small>ชั่วโมง</small></div><p class="stat-note" id="hours-task-count"></p></article>
+          <article class="stat-card stat-violet"><div class="stat-top"><span class="stat-icon"><i data-icon="circle-check-big"></i></span><h3>งานที่สำเร็จ</h3></div><div class="stat-value"><strong id="stat-completion">0</strong><small>%</small><span class="completion-track" aria-hidden="true"><b id="completion-progress"></b></span></div><p class="stat-note" id="completion-caption"></p></article>
+          <article class="stat-card stat-indigo"><div class="stat-top"><span class="stat-icon"><i data-icon="timer"></i></span><h3>เวลาเฉลี่ยต่องาน</h3></div><div class="stat-value"><strong id="stat-average">0</strong><small>ชั่วโมง</small></div><p class="stat-note">ชั่วโมงทำงานต่อหนึ่งงาน</p></article>
+        </section>
+        <div class="dashboard-layout">
+          <section class="panel analytics-panel activity-panel">
+            <div class="panel-heading"><h2>ชั่วโมงการทำงาน</h2><select id="chart-period" aria-label="ช่วงเวลาของกราฟ"><option value="week">สัปดาห์นี้</option><option value="month">เดือนนี้</option></select></div>
+            <div class="activity-summary"><strong id="chart-hours"></strong><span class="chart-legend"><b></b>เวลาที่บันทึก</span></div><div id="weekly-chart" class="weekly-chart" role="img" aria-label="กราฟเวลาทำงาน"></div>
+          </section>
+          <section class="panel hub-panel">
+            <div class="panel-heading"><div><h2>Workspace Hub</h2><p>ทางลัดเครื่องมือ</p></div><a href="#hub" class="text-button" aria-label="เปิด Workspace Hub">ดูทั้งหมด</a></div>
+            <div class="quick-tools">
+              <button data-action="quick-capture"><span class="tool-icon blue"><i data-icon="square-pen"></i></span><span>บันทึกด่วน</span></button>
+              <button data-action="categories"><span class="tool-icon violet"><i data-icon="folder"></i></span><span>หมวดหมู่</span></button>
+              <a href="#reports"><span class="tool-icon cyan"><i data-icon="chart"></i></span><span>รายงาน</span></a>
+              <button data-action="export"><span class="tool-icon indigo"><i data-icon="download"></i></span><span>ส่งออก CSV</span></button>
+            </div>
+          </section>
+          <section class="panel tasks-panel">
+            <div class="panel-heading"><div class="section-title-inline"><h2>งานล่าสุด</h2><span class="count-pill" id="recent-count"></span></div><a class="text-button" href="#tasks">ดูงานทั้งหมด</a></div>
+            <div class="task-tabs" role="group" aria-label="กรองสถานะงาน">
+              <button class="task-tab active" data-filter="all" aria-pressed="true">ทั้งหมด <span id="tab-all-count"></span></button>
+              <button class="task-tab" data-filter="pending" aria-pressed="false">กำลังทำ <span id="tab-pending-count"></span></button>
+              <button class="task-tab" data-filter="done" aria-pressed="false">เสร็จแล้ว <span id="tab-done-count"></span></button>
+              <button class="task-sort" id="task-sort" aria-label="เปลี่ยนลำดับงาน"><i data-icon="list-filter"></i><span>ล่าสุด</span></button>
+            </div>
+            <div class="task-table-head" aria-hidden="true"><span></span><span>ชื่องาน</span><span>สถานะ</span><span>เวลา</span><span>วันที่</span><span></span></div>
+            <div id="recent-tasks" class="task-list"></div>
+            <button class="add-inline" data-action="add-task"><i data-icon="plus"></i>เพิ่มงานใหม่</button>
+            <div class="table-footer"><span id="recent-results"></span></div>
+          </section>
+          <section class="panel breakdown-panel category-panel">
+            <div class="panel-heading"><div><h2>สัดส่วนงาน</h2><p>ตามหมวดหมู่</p></div><button class="icon-button" data-action="categories" aria-label="จัดการหมวดหมู่"><i data-icon="ellipsis"></i></button></div>
+            <div class="breakdown-content"><div class="category-donut" id="category-donut" role="img" aria-label="สัดส่วนงานตามหมวดหมู่"><div><strong id="donut-total">0</strong><span>งานทั้งหมด</span></div></div><div id="category-summary"></div></div>
+            <a class="panel-bottom-link" href="#reports"><i data-icon="chart"></i>ดูรายงานฉบับเต็ม</a>
+          </section>
+        </div>
+      </div>
+      <div id="secondary-view" hidden></div>
+      <footer class="page-footer"><i data-icon="shield-check"></i>StayScape · พื้นที่ทำงานส่วนตัว</footer>
+    </main>
+  </div>
+  <nav class="mobile-bottom-nav" aria-label="เมนูมือถือ">
+    <a href="#dashboard" data-view="dashboard" class="active"><i data-icon="layout"></i><span>ภาพรวม</span></a>
+    <a href="#tasks" data-view="tasks"><i data-icon="check-square"></i><span>งาน</span></a>
+    <button class="mobile-add" data-action="add-task" aria-label="เพิ่มงานใหม่"><i data-icon="plus"></i></button>
+    <a href="#calendar" data-view="calendar"><i data-icon="calendar"></i><span>ปฏิทิน</span></a>
+    <a href="#hub" data-view="hub"><i data-icon="grid-2x2-plus"></i><span>Hub</span></a>
+  </nav>
+  <dialog class="app-dialog" id="app-dialog"><div id="dialog-content"></div></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

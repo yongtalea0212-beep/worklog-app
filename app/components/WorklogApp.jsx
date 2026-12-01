@@ -31,33 +31,34 @@ const CSS = `
 
 :root {
   /* ── Colors ── */
-  --bg: linear-gradient(135deg,#E8EAF6 0%,#EDE7F6 25%,#E3F2FD 50%,#E8F5E9 75%,#FFF8E1 100%);
-  --card: rgba(255,255,255,0.68);
-  --card-h: rgba(255,255,255,0.88);
-  --card-border: rgba(255,255,255,0.92);
-  --sidebar: rgba(255,255,255,0.58);
-  --text: #1a1a2e;
-  --text2: #4a5568;
-  --text3: #9ca3af;
-  --accent: #6C63FF;
-  --accent2: #06B6D4;
-  --accent3: #10B981;
+  /* StayScape reference tokens (see app/components/ss/ss.css) */
+  --bg: linear-gradient(135deg, #edf2ff 0%, #f4f8fd 54%, #eff8fc 100%);
+  --card: #ffffff;
+  --card-h: #f9fbff;
+  --card-border: #dce6f3;
+  --sidebar: #ffffff;
+  --text: #142443;
+  --text2: #3b4e6c;
+  --text3: #596d87;
+  --accent: #315CE0;
+  --accent2: #087d9e;
+  --accent3: #27704e;
   --pink: #EC4899;
   --amber: #F59E0B;
   --red: #EF4444;
-  --blur: blur(24px);
-  --shadow: 0 8px 32px rgba(100,110,200,0.13), 0 2px 8px rgba(100,110,200,0.08);
-  --shadow-h: 0 16px 48px rgba(100,110,200,0.2), 0 4px 16px rgba(100,110,200,0.13);
-  --shadow-card: 0 4px 24px rgba(100,110,200,0.1), inset 0 1px 0 rgba(255,255,255,0.85);
+  --blur: blur(0);
+  --shadow: 0 3px 7px #264b8610, 0 12px 30px -20px #38639945;
+  --shadow-h: 0 4px 12px #375fbf18, 0 14px 32px -18px #38639955;
+  --shadow-card: 0 3px 7px #264b8610, 0 12px 30px -20px #38639945;
 
   /* ── Radii ── */
   --r-sm: 12px;
-  --r-md: 18px;
-  --r-lg: 24px;
-  --r-xl: 32px;
+  --r-md: 17px;
+  --r-lg: 19px;
+  --r-xl: 24px;
 
   /* ── Typography ── */
-  --font: 'Inter', sans-serif;
+  --font: var(--font-ss-inter), var(--font-ss-thai), 'Leelawadee UI', sans-serif;
   --text-xs:   13px;
   --text-sm:   14px;
   --text-base: 16px;
@@ -115,19 +116,19 @@ body::before {
   background: var(--sidebar);
   backdrop-filter: var(--blur);
   -webkit-backdrop-filter: var(--blur);
-  border-right: 1px solid rgba(255,255,255,0.72);
+  border-right: 1px solid #dce6f3;
   display: flex;
   flex-direction: column;
   position: relative;
   height: 100vh;
   height: 100dvh;
   overflow-y: auto;
-  box-shadow: 4px 0 24px rgba(100,110,200,0.08);
+  box-shadow: 4px 0 24px rgba(38,75,134,0.08);
 }
 
 .sb-logo {
   padding: 24px 20px 18px;
-  border-bottom: 1px solid rgba(255,255,255,0.65);
+  border-bottom: 1px solid #dce6f3;
 }
 
 .logo-mark {
@@ -137,14 +138,14 @@ body::before {
   overflow: hidden;
   display: flex; align-items: center; justify-content: center;
   font-size: 18px;
-  box-shadow: 0 4px 14px rgba(108,99,255,0.4);
+  box-shadow: 0 4px 14px rgba(49,92,224,0.4);
   flex-shrink: 0;
 }
 
 .sb-search {
   margin: 12px 14px;
-  background: rgba(255,255,255,0.55);
-  border: 1px solid rgba(255,255,255,0.85);
+  background: #ffffff;
+  border: 1px solid #dce6f3;
   border-radius: var(--r-sm);
   padding: 10px 14px;
   display: flex; align-items: center; gap: 9px;
@@ -153,19 +154,19 @@ body::before {
   font-size: var(--text-sm);
   font-family: var(--font);
   transition: .15s;
-  box-shadow: 0 2px 8px rgba(100,110,200,0.06);
+  box-shadow: 0 2px 8px rgba(38,75,134,0.06);
 }
 
 .sb-search:hover {
-  background: rgba(255,255,255,0.75);
-  border-color: rgba(108,99,255,0.32);
+  background: #ffffff;
+  border-color: rgba(49,92,224,0.32);
   color: var(--text);
 }
 
 .sb-search kbd {
   margin-left: auto;
-  background: rgba(108,99,255,0.09);
-  border: 1px solid rgba(108,99,255,0.18);
+  background: rgba(49,92,224,0.09);
+  border: 1px solid rgba(49,92,224,0.18);
   border-radius: 6px;
   padding: 2px 7px;
   font-size: 11px;
@@ -179,7 +180,7 @@ body::before {
   color: var(--text3);
   letter-spacing: 1.3px;
   padding: 14px 18px 6px;
-  text-transform: uppercase;
+  
 }
 
 .nav {
@@ -202,14 +203,14 @@ body::before {
   line-height: 1.4;
 }
 
-.nav:hover { background: rgba(255,255,255,0.65); color: var(--text); }
+.nav:hover { background: #ffffff; color: var(--text); }
 
 .nav.on {
-  background: rgba(108,99,255,0.11);
+  background: rgba(49,92,224,0.11);
   color: var(--accent);
   font-weight: 600;
-  box-shadow: 0 2px 8px rgba(108,99,255,0.13);
-  border: 1px solid rgba(108,99,255,0.18);
+  box-shadow: 0 2px 8px rgba(49,92,224,0.13);
+  border: 1px solid rgba(49,92,224,0.18);
 }
 
 .nav-icon {
@@ -218,14 +219,14 @@ body::before {
   display: flex; align-items: center; justify-content: center;
   font-size: 15px;
   flex-shrink: 0;
-  background: rgba(255,255,255,0.55);
+  background: #ffffff;
 }
 
-.nav.on .nav-icon { background: rgba(108,99,255,0.15); }
+.nav.on .nav-icon { background: rgba(49,92,224,0.15); }
 
 .nav-badge {
   margin-left: auto;
-  background: rgba(108,99,255,0.13);
+  background: rgba(49,92,224,0.13);
   color: var(--accent);
   font-size: 11px;
   font-weight: 700;
@@ -236,7 +237,7 @@ body::before {
 .sb-foot {
   margin-top: auto;
   padding: 14px;
-  border-top: 1px solid rgba(255,255,255,0.65);
+  border-top: 1px solid #dce6f3;
 }
 
 .sb-user {
@@ -245,18 +246,18 @@ body::before {
   gap: 11px;
   padding: 12px 14px;
   border-radius: var(--r-md);
-  background: rgba(255,255,255,0.52);
-  border: 1px solid rgba(255,255,255,0.75);
+  background: #ffffff;
+  border: 1px solid #dce6f3;
   cursor: pointer;
   transition: .15s;
 }
 
-.sb-user:hover { background: rgba(255,255,255,0.75); }
+.sb-user:hover { background: #ffffff; }
 
 .sb-avatar {
   width: 34px; height: 34px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #6C63FF, #06B6D4);
+  background: linear-gradient(135deg, #315CE0, #06B6D4);
   display: flex; align-items: center; justify-content: center;
   font-size: 13px; font-weight: 700;
   color: white; flex-shrink: 0;
@@ -264,8 +265,8 @@ body::before {
 
 .sb-upgrade {
   margin: 0 14px 12px;
-  background: linear-gradient(135deg, rgba(108,99,255,0.13), rgba(167,139,250,0.08));
-  border: 1px solid rgba(108,99,255,0.2);
+  background: linear-gradient(135deg, rgba(49,92,224,0.13), rgba(167,139,250,0.08));
+  border: 1px solid rgba(49,92,224,0.2);
   border-radius: var(--r-md);
   padding: 12px 14px;
 }
@@ -273,7 +274,7 @@ body::before {
 .upgrade-badge {
   font-size: 11px;
   font-weight: 700;
-  background: linear-gradient(135deg, #6C63FF, #A78BFA);
+  background: linear-gradient(135deg,#376fea,#3d59d8 75%,#635bdc);
   color: white;
   padding: 3px 10px;
   border-radius: 20px;
@@ -289,16 +290,16 @@ body::before {
 
 .topbar {
   padding: 16px 32px;
-  background: rgba(255,255,255,0.55);
+  background: #ffffff;
   backdrop-filter: var(--blur);
   -webkit-backdrop-filter: var(--blur);
-  border-bottom: 1px solid rgba(255,255,255,0.75);
+  border-bottom: 1px solid #dce6f3;
   display: flex;
   align-items: center;
   justify-content: space-between;
   position: sticky;
   top: 0; z-index: 10;
-  box-shadow: 0 2px 16px rgba(100,110,200,0.08);
+  box-shadow: 0 2px 16px rgba(38,75,134,0.08);
 }
 
 .content { padding: 28px 32px; overflow-y: auto; overflow-x: hidden; flex: 1; min-height: 0; }
@@ -310,38 +311,40 @@ body::before {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 10px 22px;
-  border-radius: var(--r-sm);
-  font-size: var(--text-base);
+  justify-content: center;
+  min-height: 39px;
+  padding: 7px 15px;
+  border-radius: 12px;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
-  border: none;
+  border: 1px solid transparent;
   transition: .15s;
   font-family: var(--font);
-  line-height: 1;
+  line-height: 1.55;
 }
 
 .btn:hover { transform: translateY(-1px); }
 .btn:active { transform: scale(.98); }
 
 .btn-primary {
-  background: linear-gradient(135deg, #6C63FF, #9B8FFF);
+  background: linear-gradient(135deg,#376fea,#3d59d8 75%,#635bdc);
   color: white;
-  box-shadow: 0 4px 14px rgba(108,99,255,0.35);
+  border-color: #ffffff36;
+  box-shadow: inset 0 1px 0 #ffffff40, 0 4px 12px #325bc536;
 }
 
-.btn-primary:hover { box-shadow: 0 6px 20px rgba(108,99,255,0.45); }
+.btn-primary:hover { background: #2f4fcc; }
 
 .btn-ghost {
-  background: rgba(255,255,255,0.65);
+  background: #ffffff;
   color: var(--text2);
-  border: 1px solid rgba(255,255,255,0.88);
-  box-shadow: 0 2px 8px rgba(100,110,200,0.08);
+  border: 1px solid #dce6f3;
 }
 
-.btn-ghost:hover { background: rgba(255,255,255,0.9); color: var(--text); }
+.btn-ghost:hover { background: #f2f7ff; border-color: #b2c8ea; color: var(--text); }
 
-.btn-sm { padding: 8px 16px; font-size: var(--text-sm); }
+.btn-sm { min-height: 34px; padding: 6px 12px; font-size: 13px; }
 
 .btn-danger {
   background: rgba(239,68,68,0.09);
@@ -358,20 +361,19 @@ body::before {
   -webkit-backdrop-filter: var(--blur);
   border: 1px solid var(--card-border);
   border-radius: var(--r-lg);
-  padding: 24px;
+  padding: 20px 21px;
   box-shadow: var(--shadow-card);
-  transition: .2s;
+  transition: border-color .15s, box-shadow .15s;
 }
 
-.card:hover { background: var(--card-h); box-shadow: var(--shadow-h); }
+.card:hover { border-color: #c8d8ef; }
 
 .card-t {
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--text3);
-  letter-spacing: 1.2px;
-  margin-bottom: 16px;
-  text-transform: uppercase;
+  font-size: 16px;
+  font-weight: 650;
+  color: var(--text);
+  letter-spacing: -.03em;
+  margin-bottom: 14px;
 }
 
 /* ════════════════════════════════════════
@@ -383,8 +385,8 @@ body::before {
   position: relative;
   overflow: hidden;
   margin-bottom: 24px;
-  background: linear-gradient(135deg, rgba(108,99,255,0.08) 0%, rgba(6,182,212,0.06) 50%, rgba(16,185,129,0.05) 100%);
-  border: 1px solid rgba(255,255,255,0.92);
+  background: linear-gradient(135deg, rgba(49,92,224,0.08) 0%, rgba(6,182,212,0.06) 50%, rgba(16,185,129,0.05) 100%);
+  border: 1px solid #dce6f3;
   box-shadow: var(--shadow-card);
   backdrop-filter: var(--blur);
   -webkit-backdrop-filter: var(--blur);
@@ -444,7 +446,7 @@ body::before {
 .tl-item:not(:last-child)::before {
   content: ''; position: absolute;
   left: 15px; top: 38px; bottom: -11px;
-  width: 1px; background: rgba(108,99,255,0.15);
+  width: 1px; background: rgba(49,92,224,0.15);
 }
 .tl-dot {
   width: 30px; height: 30px;
@@ -484,7 +486,7 @@ body::before {
   transition: .2s;
   position: relative;
   overflow: hidden;
-  box-shadow: 0 2px 12px rgba(100,110,200,0.07);
+  box-shadow: 0 2px 12px rgba(38,75,134,0.07);
 }
 
 .log-card:hover { background: var(--card-h); transform: translateX(3px); box-shadow: var(--shadow); }
@@ -495,21 +497,20 @@ body::before {
 ════════════════════════════════════════ */
 .label {
   display: block;
-  font-size: var(--text-xs);
-  font-weight: 700;
-  color: var(--text3);
-  margin-bottom: 7px;
-  letter-spacing: .6px;
-  text-transform: uppercase;
+  font-size: 14px;
+  font-weight: 550;
+  color: var(--text2);
+  margin-bottom: 6px;
 }
 
 .input {
   width: 100%;
-  padding: 11px 15px;
-  background: rgba(255,255,255,0.62);
-  border: 1px solid rgba(200,210,240,0.55);
-  border-radius: var(--r-sm);
-  font-size: var(--text-md);
+  min-height: 42px;
+  padding: 9px 11px;
+  background: #ffffff;
+  border: 1px solid #cddbef;
+  border-radius: 10px;
+  font-size: 14px;
   color: var(--text);
   font-family: var(--font);
   outline: none;
@@ -519,10 +520,11 @@ body::before {
 }
 
 .input:focus {
-  border-color: rgba(108,99,255,0.45);
-  background: rgba(255,255,255,0.92);
-  box-shadow: 0 0 0 3px rgba(108,99,255,0.1);
+  border-color: #7397ee;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px #315ce01f;
 }
+.input::placeholder { color: #7687a1; }
 
 .textarea { min-height: 100px; resize: vertical; line-height: 1.7; }
 
@@ -530,8 +532,8 @@ body::before {
    AI BOX
 ════════════════════════════════════════ */
 .ai-box {
-  background: linear-gradient(135deg, rgba(108,99,255,0.07), rgba(167,139,250,0.04));
-  border: 1px solid rgba(108,99,255,0.2);
+  background: linear-gradient(135deg, rgba(49,92,224,0.07), rgba(167,139,250,0.04));
+  border: 1px solid rgba(49,92,224,0.2);
   border-radius: var(--r-md);
   padding: 16px 18px;
   margin-top: 12px;
@@ -543,7 +545,7 @@ body::before {
   color: var(--accent);
   letter-spacing: 1px;
   margin-bottom: 7px;
-  text-transform: uppercase;
+  
 }
 
 /* ════════════════════════════════════════
@@ -553,8 +555,8 @@ body::before {
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  background: rgba(108,99,255,0.1);
-  border: 1px solid rgba(108,99,255,0.22);
+  background: rgba(49,92,224,0.1);
+  border: 1px solid rgba(49,92,224,0.22);
   color: var(--accent);
   font-size: var(--text-xs);
   font-weight: 500;
@@ -567,7 +569,7 @@ body::before {
 ════════════════════════════════════════ */
 .overlay {
   position: fixed; inset: 0;
-  background: rgba(100,110,200,0.22);
+  background: rgba(38,75,134,0.22);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   z-index: 200;
@@ -577,21 +579,21 @@ body::before {
 }
 
 .cmd-box {
-  background: rgba(255,255,255,0.94);
+  background: #ffffff;
   backdrop-filter: blur(40px);
   -webkit-backdrop-filter: blur(40px);
-  border: 1px solid rgba(255,255,255,0.99);
+  border: 1px solid #dce6f3;
   border-radius: var(--r-xl);
   width: 580px;
   max-height: 460px;
   overflow: hidden;
-  box-shadow: 0 32px 80px rgba(100,110,200,0.28);
+  box-shadow: 0 32px 80px rgba(38,75,134,0.28);
 }
 
 .cmd-input-wrap {
   display: flex; align-items: center; gap: 12px;
   padding: 16px 20px;
-  border-bottom: 1px solid rgba(200,210,240,0.45);
+  border-bottom: 1px solid #dce6f3;
 }
 
 .cmd-input {
@@ -608,7 +610,7 @@ body::before {
   font-size: 11px; font-weight: 700;
   color: var(--text3); letter-spacing: 1.2px;
   padding: 10px 16px 5px;
-  text-transform: uppercase;
+  
 }
 
 .cmd-items { padding: 8px; max-height: 360px; overflow-y: auto; }
@@ -620,7 +622,7 @@ body::before {
   cursor: pointer; transition: .1s;
 }
 
-.cmd-item:hover, .cmd-item.sel { background: rgba(108,99,255,0.09); }
+.cmd-item:hover, .cmd-item.sel { background: rgba(49,92,224,0.09); }
 
 .cmd-icon {
   width: 36px; height: 36px;
@@ -634,9 +636,9 @@ body::before {
 ════════════════════════════════════════ */
 .modal-wrap {
   position: fixed; inset: 0;
-  background: rgba(100,110,200,0.22);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: #182e5659;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
   z-index: 100;
   display: flex; align-items: center; justify-content: center;
   padding: 24px;
@@ -644,15 +646,15 @@ body::before {
 }
 
 .modal {
-  background: rgba(255,255,255,0.93);
+  background: #ffffff;
   backdrop-filter: blur(40px);
   -webkit-backdrop-filter: blur(40px);
-  border: 1px solid rgba(255,255,255,0.99);
-  border-radius: var(--r-xl);
+  border: 1px solid #dce6f3;
+  border-radius: 22px;
   max-width: 640px; width: 100%;
-  max-height: 90vh; overflow-y: auto;
-  padding: 32px;
-  box-shadow: 0 30px 80px rgba(100,110,200,0.22);
+  max-height: 88dvh; overflow-y: auto;
+  padding: 22px;
+  box-shadow: 0 24px 95px #152a5c40;
   animation: slideUp .2s ease;
 }
 
@@ -661,11 +663,11 @@ body::before {
 ════════════════════════════════════════ */
 .toast {
   position: fixed; bottom: 32px; right: 32px;
-  background: rgba(255,255,255,0.93);
+  background: #ffffff;
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   color: var(--text);
-  border: 1px solid rgba(255,255,255,0.99);
+  border: 1px solid #dce6f3;
   border-radius: var(--r-md);
   padding: 14px 22px;
   font-size: var(--text-base);
@@ -685,18 +687,18 @@ body::before {
   font-size: var(--text-sm);
   font-weight: 500;
   cursor: pointer;
-  border: 1px solid rgba(200,210,240,0.55);
-  background: rgba(255,255,255,0.55);
+  border: 1px solid #dce6f3;
+  background: #ffffff;
   color: var(--text2);
   transition: .15s;
   font-family: var(--font);
 }
 
 .pill.on {
-  background: rgba(108,99,255,0.11);
-  color: var(--accent);
-  border-color: rgba(108,99,255,0.28);
-  font-weight: 600;
+  background: linear-gradient(110deg,#dce7ff,#edf1ff);
+  color: #274fcb;
+  border-color: #c6d7ff;
+  font-weight: 650;
 }
 
 /* ════════════════════════════════════════
@@ -733,8 +735,8 @@ body::before {
 ════════════════════════════════════════ */
 ::-webkit-scrollbar { width: 5px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: rgba(108,99,255,0.22); border-radius: 10px; }
-::-webkit-scrollbar-thumb:hover { background: rgba(108,99,255,0.38); }
+::-webkit-scrollbar-thumb { background: rgba(49,92,224,0.22); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(49,92,224,0.38); }
 
 /* ════════════════════════════════════════
    MOBILE — ALL PAGES
@@ -793,11 +795,11 @@ body::before {
   .mob-nav {
     display: flex;
     position: fixed; bottom: 0; left: 0; right: 0;
-    background: rgba(255,255,255,0.88);
+    background: #ffffff;
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
-    border-top: 1px solid rgba(255,255,255,0.85);
-    box-shadow: 0 -4px 24px rgba(100,110,200,0.12);
+    border-top: 1px solid #dce6f3;
+    box-shadow: 0 -4px 24px rgba(38,75,134,0.12);
     justify-content: space-around; align-items: center;
     padding: 8px 0 18px;
     z-index: 100;
@@ -812,17 +814,17 @@ body::before {
     transition: .15s; min-width: 52px;
   }
   .mob-nav-item .ni { font-size: 20px; }
-  .mob-nav-item.on { color: var(--accent); background: rgba(108,99,255,0.08); }
+  .mob-nav-item.on { color: var(--accent); background: rgba(49,92,224,0.08); }
 
   .mob-nav-fab {
     width: 52px; height: 52px; border-radius: 16px;
-    background: linear-gradient(135deg, #6C63FF, #9B8FFF);
+    background: linear-gradient(135deg,#376fea,#3d59d8 75%,#635bdc);
     color: white; font-size: 26px; font-weight: 300;
     display: flex; align-items: center; justify-content: center;
     border: none; cursor: pointer;
     margin-top: -20px;
-    box-shadow: 0 6px 20px rgba(108,99,255,0.4);
-    border: 3px solid rgba(255,255,255,0.9);
+    box-shadow: 0 6px 20px rgba(49,92,224,0.4);
+    border: 3px solid #ffffff;
     font-family: var(--font);
     transition: .15s;
   }
@@ -852,26 +854,26 @@ body::before {
 
 .mob-sheet {
   position: absolute; bottom: 0; left: 0; right: 0;
-  background: rgba(255,255,255,0.96);
+  background: #ffffff;
   backdrop-filter: blur(30px);
   -webkit-backdrop-filter: blur(30px);
   border-radius: 24px 24px 0 0;
-  border-top: 1px solid rgba(255,255,255,0.9);
+  border-top: 1px solid #dce6f3;
   padding: 0 14px 32px;
-  box-shadow: 0 -8px 40px rgba(100,110,200,0.18);
+  box-shadow: 0 -8px 40px rgba(38,75,134,0.18);
   animation: slideUp .25s ease;
 }
 
 .mob-sheet-handle {
   width: 36px; height: 4px;
-  background: rgba(108,99,255,0.25);
+  background: rgba(49,92,224,0.25);
   border-radius: 2px;
   margin: 12px auto 4px;
 }
 
 .mob-sheet-label {
   font-size: 11px; font-weight: 700; color: var(--text3);
-  letter-spacing: 1px; text-transform: uppercase;
+  letter-spacing: 0; 
   padding: 12px 6px 8px;
 }
 
@@ -881,18 +883,18 @@ body::before {
 }
 
 .mob-sheet-item {
-  background: rgba(255,255,255,0.75);
-  border: 1px solid rgba(255,255,255,0.9);
+  background: #ffffff;
+  border: 1px solid #dce6f3;
   border-radius: 14px; padding: 13px 12px;
   display: flex; align-items: center; gap: 10px;
   cursor: pointer; transition: .15s;
-  box-shadow: 0 2px 8px rgba(100,110,200,0.06);
+  box-shadow: 0 2px 8px rgba(38,75,134,0.06);
 }
-.mob-sheet-item:active { background: rgba(108,99,255,0.07); }
+.mob-sheet-item:active { background: rgba(49,92,224,0.07); }
 
 .mob-sheet-icon {
   width: 36px; height: 36px; border-radius: 10px;
-  background: rgba(108,99,255,0.09);
+  background: rgba(49,92,224,0.09);
   display: flex; align-items: center; justify-content: center;
   font-size: 17px; flex-shrink: 0;
 }
@@ -908,24 +910,24 @@ body::before {
 
 .mob-quick-chip {
   flex-shrink: 0;
-  background: rgba(255,255,255,0.75);
-  border: 1px solid rgba(255,255,255,0.9);
+  background: #ffffff;
+  border: 1px solid #dce6f3;
   border-radius: 20px; padding: 8px 14px;
   display: flex; align-items: center; gap: 6px;
   font-size: 12px; font-weight: 500; color: var(--text);
   cursor: pointer; white-space: nowrap;
   font-family: var(--font);
-  box-shadow: 0 2px 8px rgba(100,110,200,0.06);
+  box-shadow: 0 2px 8px rgba(38,75,134,0.06);
   transition: .15s;
 }
-.mob-quick-chip:active { background: rgba(108,99,255,0.09); color: var(--accent); }
+.mob-quick-chip:active { background: rgba(49,92,224,0.09); color: var(--accent); }
 `
 
 // ─────────────────────────────────────────
 // DATA
 // ─────────────────────────────────────────
 const CATS = [
-  { id:"graphic",   label:"Graphic",   color:"#6C63FF", bg:"rgba(108,99,255,0.1)",  icon:"🎨" },
+  { id:"graphic",   label:"Graphic",   color:"#315CE0", bg:"rgba(49,92,224,0.1)",  icon:"🎨" },
   { id:"video",     label:"Video",     color:"#06B6D4", bg:"rgba(6,182,212,0.1)",   icon:"🎬" },
   { id:"photo",     label:"Photo",     color:"#F59E0B", bg:"rgba(245,158,11,0.1)",  icon:"📷" },
   { id:"marketing", label:"Marketing", color:"#EF4444", bg:"rgba(239,68,68,0.1)",   icon:"📢" },
@@ -949,7 +951,7 @@ const HOURS_OPT = [0.5,1,1.5,2,3,4,5,6,8]
 // ── Artwork (ชิ้นงาน) inside a task ── types are now dynamic (ArtworkTypeManager)
 const getAwType = id => getArtworkType(id)
 const AW_STATUS = {
-  pending: { label:'📝 รอเริ่ม',  color:'#9ca3af' },
+  pending: { label:'📝 รอเริ่ม',  color:'#6d7e99' },
   doing:   { label:'⏳ กำลังทำ', color:'#F59E0B' },
   done:    { label:'✅ เสร็จ',    color:'#10B981' },
 }
@@ -980,7 +982,7 @@ function getArtworkStats(logs){
 }
 
 const CMD_ITEMS = [
-  { icon:"➕", bg:"rgba(108,99,255,0.15)", name:"เพิ่มงานใหม่",     desc:"บันทึกงานที่ทำวันนี้",  action:"add" },
+  { icon:"➕", bg:"rgba(49,92,224,0.15)", name:"เพิ่มงานใหม่",     desc:"บันทึกงานที่ทำวันนี้",  action:"add" },
   { icon:"✨", bg:"rgba(139,92,246,0.15)", name:"สร้างรายงาน AI",   desc:"สรุปผลงานรายเดือน",    action:"report" },
   { icon:"📥", bg:"rgba(239,68,68,0.15)",  name:"Export PDF",        desc:"ดาวน์โหลดรายงาน PDF",  action:"export" },
   { icon:"🖼", bg:"rgba(245,158,11,0.15)", name:"Gallery",           desc:"ดูไฟล์ทั้งหมด",        action:"gallery" },
@@ -1070,7 +1072,7 @@ function CommandPalette({onClose,onAction}){
         <div className="cmd-input-wrap">
           <span style={{fontSize:16,color:"var(--text3)"}}>⌘</span>
           <input ref={inputRef} className="cmd-input" placeholder="ค้นหาคำสั่ง..." value={query} onChange={e=>{setQuery(e.target.value);setSel(0)}}/>
-          <kbd style={{background:"rgba(108,99,255,0.08)",border:"1px solid rgba(108,99,255,0.15)",borderRadius:5,padding:"2px 7px",fontSize:10,color:"var(--accent)",fontFamily:"var(--font)"}}>ESC</kbd>
+          <kbd style={{background:"rgba(49,92,224,0.08)",border:"1px solid rgba(49,92,224,0.15)",borderRadius:5,padding:"2px 7px",fontSize:10,color:"var(--accent)",fontFamily:"var(--font)"}}>ESC</kbd>
         </div>
         <div className="cmd-items">
           <div className="cmd-section">Actions</div>
@@ -1081,7 +1083,7 @@ function CommandPalette({onClose,onAction}){
                 <div className="cmd-name">{item.name}</div>
                 <div className="cmd-desc">{item.desc}</div>
               </div>
-              {sel===i&&<kbd style={{marginLeft:"auto",background:"rgba(108,99,255,0.08)",border:"1px solid rgba(108,99,255,0.2)",borderRadius:5,padding:"2px 7px",fontSize:10,color:"var(--accent)",fontFamily:"var(--font)"}}>↵</kbd>}
+              {sel===i&&<kbd style={{marginLeft:"auto",background:"rgba(49,92,224,0.08)",border:"1px solid rgba(49,92,224,0.2)",borderRadius:5,padding:"2px 7px",fontSize:10,color:"var(--accent)",fontFamily:"var(--font)"}}>↵</kbd>}
             </div>
           ))}
         </div>
@@ -1108,7 +1110,7 @@ function LogForm({ initial, onSave, onCancel }) {
   })
   const labelStyle = {
   display:'block', fontSize:10, fontWeight:700,
-  color:'#9ca3af', letterSpacing:1, marginBottom:6, textTransform:'uppercase',
+  color:'#6d7e99', letterSpacing:0, marginBottom:6,
 }
   const [aiLoading, setAiLoading] = useState(false)
   const [tagInput, setTagInput] = useState("")
@@ -1185,7 +1187,7 @@ function LogForm({ initial, onSave, onCancel }) {
       <div style={{marginBottom:14}}>
         <label style={labelStyle}>รายละเอียด</label>
         <textarea className="input textarea" placeholder="พิมพ์สั้นๆ แล้วให้ AI สรุปให้..." value={form.description} onChange={e=>set("description",e.target.value)}/>
-        <button onClick={summarize} disabled={aiLoading||!form.description.trim()} style={{marginTop:8,padding:"7px 16px",background:aiLoading?"rgba(108,99,255,0.08)":"linear-gradient(135deg,#6C63FF,#9B8FFF)",color:aiLoading?"var(--text3)":"white",border:"none",borderRadius:8,fontSize:12,fontWeight:600,cursor:aiLoading?"default":"pointer",fontFamily:"inherit",display:"inline-flex",alignItems:"center",gap:6}}>
+        <button onClick={summarize} disabled={aiLoading||!form.description.trim()} style={{marginTop:8,padding:"7px 16px",background:aiLoading?"rgba(49,92,224,0.08)":"linear-gradient(135deg,#376fea,#3d59d8 75%,#635bdc)",color:aiLoading?"var(--text3)":"white",border:"none",borderRadius:8,fontSize:12,fontWeight:600,cursor:aiLoading?"default":"pointer",fontFamily:"inherit",display:"inline-flex",alignItems:"center",gap:6}}>
           {aiLoading?"✨ กำลังสรุป...":"✨ ให้ AI สรุปให้"}
         </button>
         {form.aiSummary && (
@@ -1219,7 +1221,7 @@ function LogForm({ initial, onSave, onCancel }) {
 
       {/* Upload Zone */}
       <div style={{marginBottom:14}}>
-        <label style={labelStyle}>รูปภาพ / ไฟล์ {uploading && <span style={{color:"#6C63FF"}}>กำลังอัปโหลด...</span>}</label>
+        <label style={labelStyle}>รูปภาพ / ไฟล์ {uploading && <span style={{color:"#315CE0"}}>กำลังอัปโหลด...</span>}</label>
         <div
           className={"upload-zone" + (dragging?" drag":"")}
           onDragOver={e=>{e.preventDefault();setDragging(true)}}
@@ -1241,7 +1243,7 @@ function LogForm({ initial, onSave, onCancel }) {
         {form.imageUrls?.length > 0 && (
           <div style={{display:"flex",gap:8,flexWrap:"wrap",marginTop:10}}>
             {form.imageUrls.map((url,i) => (
-              <div key={i} style={{position:"relative",width:64,height:64,borderRadius:10,overflow:"hidden",border:"1px solid rgba(200,210,240,0.5)"}}>
+              <div key={i} style={{position:"relative",width:64,height:64,borderRadius:10,overflow:"hidden",border:"1px solid #dce6f3"}}>
                 <img src={url} alt="" style={{width:"100%",height:"100%",objectFit:"cover"}}/>
                 <button
                   onClick={()=>set("imageUrls",form.imageUrls.filter((_,j)=>j!==i))}
@@ -1258,13 +1260,13 @@ function LogForm({ initial, onSave, onCancel }) {
         <label style={labelStyle}>🖼️ ชิ้นงาน (Artwork){aws.length>0 ? ` · ${aws.length} ชิ้น` : ''}</label>
         <div style={{display:"flex",flexDirection:"column",gap:8}}>
           {aws.map((a,i)=>(
-            <div key={i} style={{display:"flex",gap:6,alignItems:"center",background:"rgba(108,99,255,0.045)",border:"1px solid rgba(108,99,255,0.14)",borderRadius:12,padding:"8px 10px",flexWrap:isMobile?"wrap":"nowrap"}}>
-              <span style={{fontSize:11,fontWeight:800,color:"#6C63FF",flexShrink:0,width:22,textAlign:"center"}}>#{i+1}</span>
+            <div key={i} style={{display:"flex",gap:6,alignItems:"center",background:"rgba(49,92,224,0.045)",border:"1px solid rgba(49,92,224,0.14)",borderRadius:12,padding:"8px 10px",flexWrap:isMobile?"wrap":"nowrap"}}>
+              <span style={{fontSize:11,fontWeight:800,color:"#315CE0",flexShrink:0,width:22,textAlign:"center"}}>#{i+1}</span>
               {a.thumbnail
                 ? <img src={a.thumbnail} alt="" onClick={()=>{setAwUploadIdx(i);awFileRef.current?.click()}}
-                    style={{width:30,height:30,borderRadius:8,objectFit:"cover",flexShrink:0,cursor:"pointer",border:"1px solid rgba(108,99,255,0.25)"}}/>
+                    style={{width:30,height:30,borderRadius:8,objectFit:"cover",flexShrink:0,cursor:"pointer",border:"1px solid rgba(49,92,224,0.25)"}}/>
                 : <button onClick={()=>{setAwUploadIdx(i);awFileRef.current?.click()}} title="แนบรูป Preview"
-                    style={{width:30,height:30,borderRadius:8,border:"1.5px dashed rgba(108,99,255,0.35)",background:"rgba(108,99,255,0.04)",color:"#6C63FF",fontSize:12,cursor:"pointer",flexShrink:0}}>📎</button>}
+                    style={{width:30,height:30,borderRadius:8,border:"1.5px dashed rgba(49,92,224,0.35)",background:"rgba(49,92,224,0.04)",color:"#315CE0",fontSize:12,cursor:"pointer",flexShrink:0}}>📎</button>}
               <input className="input" placeholder="ชื่อชิ้นงาน เช่น Facebook Cover" value={a.title}
                 onChange={e=>setAw(i,"title",e.target.value)} style={{flex:isMobile?"1 1 100%":2,minWidth:120,padding:"7px 10px",fontSize:13}}/>
               <select className="input" value={a.type} onChange={e=>setAw(i,"type",e.target.value)} style={{flex:1,minWidth:104,padding:"7px 8px",fontSize:12.5}}>
@@ -1280,7 +1282,7 @@ function LogForm({ initial, onSave, onCancel }) {
             </div>
           ))}
           <button onClick={addAw}
-            style={{padding:"9px 14px",borderRadius:12,border:"1.5px dashed rgba(108,99,255,0.4)",background:"rgba(108,99,255,0.04)",color:"#6C63FF",fontSize:12.5,fontWeight:700,cursor:"pointer",fontFamily:"inherit",textAlign:"center"}}>
+            style={{padding:"9px 14px",borderRadius:12,border:"1.5px dashed rgba(49,92,224,0.4)",background:"rgba(49,92,224,0.04)",color:"#315CE0",fontSize:12.5,fontWeight:700,cursor:"pointer",fontFamily:"inherit",textAlign:"center"}}>
             + เพิ่มชิ้นงาน
           </button>
         </div>
@@ -1300,7 +1302,7 @@ function LogForm({ initial, onSave, onCancel }) {
         </div>
       </div>
 
-      <div style={{display:"flex",justifyContent:"flex-end",gap:8,paddingTop:12,borderTop:"1px solid rgba(200,210,240,0.4)"}}>
+      <div style={{display:"flex",justifyContent:"flex-end",gap:8,paddingTop:12,borderTop:"1px solid #dce6f3"}}>
         <button onClick={onCancel} className="btn btn-ghost">ยกเลิก</button>
         <button onClick={()=>form.title.trim()&&onSave(form)} className="btn btn-primary" style={{opacity:form.title.trim()?1:.5}}>บันทึก →</button>
       </div>
@@ -1335,7 +1337,7 @@ function ReportModal({logs,onClose}){
           <button onClick={onClose} style={{border:"none",background:"none",fontSize:20,cursor:"pointer",color:"var(--text3)"}}>×</button>
         </div>
         <div className="g3" style={{marginBottom:16}}>
-          {[{l:"งาน",v:stats.total,c:"#6C63FF"},{l:"ชั่วโมง",v:stats.hours,c:"#06B6D4"},{l:"หมวด",v:Object.keys(stats.byCategory).length,c:"#10B981"}].map(s=>(
+          {[{l:"งาน",v:stats.total,c:"#315CE0"},{l:"ชั่วโมง",v:stats.hours,c:"#06B6D4"},{l:"หมวด",v:Object.keys(stats.byCategory).length,c:"#10B981"}].map(s=>(
             <div key={s.l} className="card" style={{textAlign:"center",padding:14}}>
               <div style={{fontSize:11,color:"var(--text3)"}}>{s.l}</div>
               <div style={{fontSize:24,fontWeight:700,color:s.c}}>{s.v}</div>
@@ -1420,9 +1422,9 @@ function ArtworkExportCard({ logs, showT }){
 
   const chip = (active) => ({
     padding:'6px 13px', borderRadius:9, cursor:'pointer', fontFamily:'inherit', fontSize:12, fontWeight:600,
-    border:'1.5px solid ' + (active ? '#6C63FF' : 'rgba(200,210,240,0.6)'),
-    background: active ? 'rgba(108,99,255,0.1)' : 'rgba(255,255,255,0.6)',
-    color: active ? '#6C63FF' : '#6b7099',
+    border:'1.5px solid ' + (active ? '#315CE0' : '#dce6f3'),
+    background: active ? 'rgba(49,92,224,0.1)' : '#ffffff',
+    color: active ? '#315CE0' : '#596d87',
   })
 
   return (
@@ -1446,9 +1448,9 @@ function ArtworkExportCard({ logs, showT }){
       )}
 
       {/* Live preview of selection */}
-      <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",flexWrap:"wrap",gap:10,background:"rgba(108,99,255,0.05)",border:"1px solid rgba(108,99,255,0.12)",borderRadius:12,padding:"10px 14px"}}>
+      <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",flexWrap:"wrap",gap:10,background:"rgba(49,92,224,0.05)",border:"1px solid rgba(49,92,224,0.12)",borderRadius:12,padding:"10px 14px"}}>
         <div style={{fontSize:12.5,color:"var(--text2)"}}>
-          <b style={{color:"#6C63FF"}}>{periodLabel}</b> · {filtered.length} งาน · {awStats.total} ชิ้นงาน · เสร็จ {awStats.done}
+          <b style={{color:"#315CE0"}}>{periodLabel}</b> · {filtered.length} งาน · {awStats.total} ชิ้นงาน · เสร็จ {awStats.done}
         </div>
         <div style={{display:"flex",gap:8}}>
           <button onClick={()=>doExport('pdf')} disabled={!!busy} className="btn btn-primary" style={{opacity:busy?0.6:1}}>{busy==='pdf'?'⏳ กำลังสร้าง...':'📄 PDF'}</button>
@@ -1466,7 +1468,7 @@ function ArtworkExportCard({ logs, showT }){
 const STATUS_CFG = {
   done:        { label:"เสร็จแล้ว", emoji:"✅", color:"#10B981", bg:"rgba(16,185,129,0.10)", border:"rgba(16,185,129,0.28)", dot:"#10B981" },
   in_progress: { label:"กำลังทำ",   emoji:"🔄", color:"#F59E0B", bg:"rgba(245,158,11,0.10)", border:"rgba(245,158,11,0.28)", dot:"#F59E0B" },
-  draft:       { label:"ร่าง",       emoji:"📝", color:"#6C63FF", bg:"rgba(108,99,255,0.10)", border:"rgba(108,99,255,0.22)", dot:"#6C63FF" },
+  draft:       { label:"ร่าง",       emoji:"📝", color:"#315CE0", bg:"rgba(49,92,224,0.10)", border:"rgba(49,92,224,0.22)", dot:"#315CE0" },
 }
 function StatusBadge({status, size="sm"}){
   const s = STATUS_CFG[status] || STATUS_CFG.draft
@@ -1503,7 +1505,7 @@ function LogCard({log, onEdit, onDelete, onStatusChange}){
             <Badge category={log.category}/>
             <StatusBadge status={log.status}/>
             {log.artworks?.length>0 &&
-              <span style={{fontSize:10,fontWeight:700,color:'#6C63FF',background:'rgba(108,99,255,0.1)',borderRadius:20,padding:'2px 8px'}}>
+              <span style={{fontSize:10,fontWeight:700,color:'#315CE0',background:'rgba(49,92,224,0.1)',borderRadius:20,padding:'2px 8px'}}>
                 🖼️ {log.artworks.length} ชิ้น{log.artworks.filter(a=>a.status==='done').length>0 ? ` · เสร็จ ${log.artworks.filter(a=>a.status==='done').length}` : ''}
               </span>}
             {log.dueDate && log.status!=='done' && (()=>{
@@ -1546,7 +1548,7 @@ function LogCard({log, onEdit, onDelete, onStatusChange}){
                 {log.artworks.map((a,i)=>{
                   const t=getAwType(a.type), s=AW_STATUS[a.status]||AW_STATUS.pending
                   return (
-                    <div key={a.id||i} style={{display:"flex",alignItems:"center",gap:8,fontSize:12,background:"rgba(108,99,255,0.04)",borderRadius:8,padding:"5px 9px"}}>
+                    <div key={a.id||i} style={{display:"flex",alignItems:"center",gap:8,fontSize:12,background:"rgba(49,92,224,0.04)",borderRadius:8,padding:"5px 9px"}}>
                       {a.thumbnail
                         ? <img src={a.thumbnail} alt="" style={{width:26,height:26,borderRadius:6,objectFit:"cover",flexShrink:0}}/>
                         : <span style={{flexShrink:0}}>{t.icon}</span>}
@@ -1572,8 +1574,8 @@ function LogCard({log, onEdit, onDelete, onStatusChange}){
                   padding:"5px 10px", border:"1.5px solid",
                   borderRadius:8, fontSize:11, fontWeight:600,
                   cursor:"pointer", fontFamily:"var(--font)", transition:"all .15s",
-                  borderColor: log.status===k ? s.border : "rgba(200,210,240,0.4)",
-                  background:  log.status===k ? s.bg    : "rgba(255,255,255,0.5)",
+                  borderColor: log.status===k ? s.border : "#dce6f3",
+                  background:  log.status===k ? s.bg    : "#ffffff",
                   color:       log.status===k ? s.color : "var(--text3)",
                   transform:   log.status===k ? "scale(1.03)" : "scale(1)",
                 }}>
@@ -1651,7 +1653,7 @@ function LogsPage({logs, onEdit, onDelete, onAdd, onStatusChange}){
             style={{position:"absolute",right:10,top:"50%",transform:"translateY(-50%)",background:"none",border:"none",color:"var(--text3)",cursor:"pointer",fontSize:13}}>×</button>}
         </div>
         <select className="input" value={awTypeFilter} onChange={e=>setAwTypeFilter(e.target.value)}
-          style={{width:"auto",minWidth:150,fontWeight:600,color:awTypeFilter!=="all"?"#6C63FF":undefined}}>
+          style={{width:"auto",minWidth:150,fontWeight:600,color:awTypeFilter!=="all"?"#315CE0":undefined}}>
           <option value="all">🖼️ ทุกประเภทชิ้นงาน</option>
           {awTypesList.map(t=><option key={t.id} value={t.id}>{t.icon} {t.label}</option>)}
         </select>
@@ -1659,7 +1661,7 @@ function LogsPage({logs, onEdit, onDelete, onAdd, onStatusChange}){
       </div>
 
       {/* Status filter tabs */}
-      <div style={{display:"flex",gap:6,marginBottom:12,background:"rgba(255,255,255,0.5)",padding:"6px",borderRadius:14,border:"1px solid rgba(255,255,255,0.85)",width:"fit-content",flexWrap:"wrap"}}>
+      <div style={{display:"flex",gap:6,marginBottom:12,background:"#ffffff",padding:"6px",borderRadius:14,border:"1px solid #dce6f3",width:"fit-content",flexWrap:"wrap"}}>
         {[
           {k:"all",   label:"ทั้งหมด", emoji:"📋"},
           {k:"done",        ...STATUS_CFG.done},
@@ -1671,7 +1673,7 @@ function LogsPage({logs, onEdit, onDelete, onAdd, onStatusChange}){
             padding:"6px 12px", borderRadius:10, border:"none",
             fontSize:12, fontWeight:600, cursor:"pointer", fontFamily:"var(--font)",
             transition:"all .15s",
-            background: statusFilter===s.k ? (s.bg||"rgba(108,99,255,0.11)") : "transparent",
+            background: statusFilter===s.k ? (s.bg||"rgba(49,92,224,0.11)") : "transparent",
             color: statusFilter===s.k ? (s.color||"var(--accent)") : "var(--text3)",
             boxShadow: statusFilter===s.k ? "0 2px 8px rgba(0,0,0,0.06)" : "none",
           }}>
@@ -1698,7 +1700,7 @@ function LogsPage({logs, onEdit, onDelete, onAdd, onStatusChange}){
               <div style={{fontSize:11,fontWeight:700,color:"var(--text3)",letterSpacing:.5}}>
                 📅 {fmtDate(date).toUpperCase()}
               </div>
-              <div style={{flex:1,height:1,background:"rgba(108,99,255,0.1)"}}/>
+              <div style={{flex:1,height:1,background:"rgba(49,92,224,0.1)"}}/>
               <div style={{fontSize:10,color:"var(--text3)"}}>
                 {dayLogs.length} งาน · {dayLogs.reduce((s,l)=>s+(l.hours||0),0)} ชม.
               </div>
@@ -1727,7 +1729,7 @@ function ComingSoonPage({icon,title,desc,features=[]}){
         {features.length>0&&(
           <div style={{display:"flex",flexWrap:"wrap",gap:8,justifyContent:"center"}}>
             {features.map((f,i)=>(
-              <span key={i} style={{background:"rgba(108,99,255,0.08)",border:"1px solid rgba(108,99,255,0.15)",color:"var(--accent)",fontSize:12,fontWeight:500,padding:"4px 12px",borderRadius:20}}>{f}</span>
+              <span key={i} style={{background:"rgba(49,92,224,0.08)",border:"1px solid rgba(49,92,224,0.15)",color:"var(--accent)",fontSize:12,fontWeight:500,padding:"4px 12px",borderRadius:20}}>{f}</span>
             ))}
           </div>
         )}
@@ -1759,17 +1761,17 @@ function PortfolioView({logs, profile, embedded}){
   return (
     <div style={{maxWidth:760,margin:'0 auto'}}>
       {/* Hero */}
-      <div style={{position:'relative',overflow:'hidden',background:'linear-gradient(135deg,#6C63FF 0%,#9B8FFF 55%,#06B6D4 130%)',borderRadius:'var(--r-xl)',padding:'34px 28px',marginBottom:18,boxShadow:'0 12px 40px rgba(108,99,255,0.28)'}}>
+      <div style={{position:'relative',overflow:'hidden',background:'linear-gradient(135deg,#315CE0 0%,#6B8CF2 55%,#06B6D4 130%)',borderRadius:'var(--r-xl)',padding:'34px 28px',marginBottom:18,boxShadow:'0 12px 40px rgba(49,92,224,0.28)'}}>
         <div style={{position:'absolute',top:-40,right:-30,width:160,height:160,borderRadius:'50%',background:'rgba(255,255,255,0.12)'}}/>
         <div style={{position:'absolute',bottom:-50,left:-20,width:140,height:140,borderRadius:'50%',background:'rgba(255,255,255,0.08)'}}/>
         <div style={{position:'relative',display:'flex',alignItems:'center',gap:18,flexWrap:'wrap'}}>
-          <div style={{width:84,height:84,borderRadius:'50%',background:'rgba(255,255,255,0.25)',border:'3px solid rgba(255,255,255,0.7)',display:'flex',alignItems:'center',justifyContent:'center',overflow:'hidden',flexShrink:0,fontSize:32,fontWeight:800,color:'white'}}>
+          <div style={{width:84,height:84,borderRadius:'50%',background:'rgba(255,255,255,0.25)',border:'3px solid #ffffff',display:'flex',alignItems:'center',justifyContent:'center',overflow:'hidden',flexShrink:0,fontSize:32,fontWeight:800,color:'white'}}>
             {profile.avatar ? <img src={profile.avatar} alt="" style={{width:'100%',height:'100%',objectFit:'cover'}}/> : initials}
           </div>
           <div style={{flex:1,minWidth:200}}>
             <div style={{fontSize:24,fontWeight:800,color:'white',letterSpacing:-.4}}>{name}</div>
-            {profile.title&&<div style={{fontSize:14,fontWeight:600,color:'rgba(255,255,255,0.92)',marginTop:2}}>{profile.title}</div>}
-            {profile.bio&&<div style={{fontSize:12.5,color:'rgba(255,255,255,0.85)',marginTop:8,lineHeight:1.6,maxWidth:460}}>{profile.bio}</div>}
+            {profile.title&&<div style={{fontSize:14,fontWeight:600,color:'#ffffff',marginTop:2}}>{profile.title}</div>}
+            {profile.bio&&<div style={{fontSize:12.5,color:'#ffffff',marginTop:8,lineHeight:1.6,maxWidth:460}}>{profile.bio}</div>}
             <div style={{display:'flex',gap:8,flexWrap:'wrap',marginTop:12}}>
               {profile.email&&<a href={`mailto:${profile.email}`} style={{textDecoration:'none',background:'rgba(255,255,255,0.2)',color:'white',fontSize:11.5,fontWeight:600,padding:'5px 12px',borderRadius:20}}>✉️ {profile.email}</a>}
               {profile.phone&&<span style={{background:'rgba(255,255,255,0.2)',color:'white',fontSize:11.5,fontWeight:600,padding:'5px 12px',borderRadius:20}}>📞 {profile.phone}</span>}
@@ -1782,7 +1784,7 @@ function PortfolioView({logs, profile, embedded}){
       {/* Stats */}
       <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(120px,1fr))',gap:10,marginBottom:16}}>
         {[
-          {icon:'✦',l:'ผลงาน',v:stats.total,c:'#6C63FF'},
+          {icon:'✦',l:'ผลงาน',v:stats.total,c:'#315CE0'},
           {icon:'🖼️',l:'ชิ้นงาน',v:aw.total,c:'#EC4899'},
           {icon:'⏱',l:'ชั่วโมง',v:stats.hours,c:'#06B6D4'},
           {icon:'✓',l:'สำเร็จ',v:`${stats.completionRate}%`,c:'#10B981'},
@@ -1807,7 +1809,7 @@ function PortfolioView({logs, profile, embedded}){
                   <span style={{fontSize:12.5,fontWeight:600,color:'var(--text)'}}>{cat.label}</span>
                   <span style={{marginLeft:'auto',fontSize:11,fontWeight:700,color:cat.color}}>{count} งาน</span>
                 </div>
-                <div style={{height:8,borderRadius:8,background:'rgba(108,99,255,0.08)',overflow:'hidden'}}>
+                <div style={{height:8,borderRadius:8,background:'rgba(49,92,224,0.08)',overflow:'hidden'}}>
                   <div style={{height:'100%',width:`${Math.round((count/maxCat)*100)}%`,background:`linear-gradient(90deg,${cat.color},${cat.color}aa)`,borderRadius:8}}/>
                 </div>
               </div>
@@ -1829,7 +1831,7 @@ function PortfolioView({logs, profile, embedded}){
                   <span style={{marginLeft:'auto',fontSize:11,fontWeight:700,color:'#EC4899'}}>{t.count} ชิ้น</span>
                 </div>
                 <div style={{height:8,borderRadius:8,background:'rgba(236,72,153,0.08)',overflow:'hidden'}}>
-                  <div style={{height:'100%',width:`${Math.round((t.count/maxAwType)*100)}%`,background:'linear-gradient(90deg,#6C63FF,#EC4899)',borderRadius:8}}/>
+                  <div style={{height:'100%',width:`${Math.round((t.count/maxAwType)*100)}%`,background:'linear-gradient(90deg,#315CE0,#EC4899)',borderRadius:8}}/>
                 </div>
               </div>
             ))}
@@ -1843,7 +1845,7 @@ function PortfolioView({logs, profile, embedded}){
           <div className="card-t">ผลงานเด่น ({gallery.length})</div>
           <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fill,minmax(110px,1fr))',gap:8}}>
             {gallery.slice(0,12).map((g,i)=>(
-              <a key={i} href={g.url} target="_blank" rel="noreferrer" style={{display:'block',aspectRatio:'1',borderRadius:12,overflow:'hidden',border:'1px solid rgba(108,99,255,0.12)',background:'rgba(108,99,255,0.04)'}}>
+              <a key={i} href={g.url} target="_blank" rel="noreferrer" style={{display:'block',aspectRatio:'1',borderRadius:12,overflow:'hidden',border:'1px solid rgba(49,92,224,0.12)',background:'rgba(49,92,224,0.04)'}}>
                 <img src={g.url} alt={g.title} loading="lazy" style={{width:'100%',height:'100%',objectFit:'cover'}}/>
               </a>
             ))}
@@ -1859,7 +1861,7 @@ function PortfolioView({logs, profile, embedded}){
             const cat=getCat(log.category)
             const img=(log.imageUrls||[])[0]
             return (
-              <div key={log.id} style={{display:'flex',gap:12,alignItems:'flex-start',padding:'10px',borderRadius:12,background:'rgba(255,255,255,0.5)',border:'1px solid rgba(108,99,255,0.08)'}}>
+              <div key={log.id} style={{display:'flex',gap:12,alignItems:'flex-start',padding:'10px',borderRadius:12,background:'#ffffff',border:'1px solid rgba(49,92,224,0.08)'}}>
                 <div style={{width:52,height:52,borderRadius:10,flexShrink:0,overflow:'hidden',background:cat.bg,display:'flex',alignItems:'center',justifyContent:'center',fontSize:20}}>
                   {img?<img src={img} alt="" style={{width:'100%',height:'100%',objectFit:'cover'}}/>:cat.icon}
                 </div>
@@ -1922,7 +1924,7 @@ function PortfolioPage({logs, user}){
       .catch(()=>{ window.prompt('คัดลอกลิงก์นี้:', url) })
   }
 
-  const inp={width:'100%',padding:'9px 12px',background:'rgba(255,255,255,0.7)',border:'1.5px solid rgba(200,210,240,0.6)',borderRadius:10,fontSize:13,color:'var(--text)',fontFamily:'inherit',outline:'none',boxSizing:'border-box',marginBottom:8}
+  const inp={width:'100%',padding:'9px 12px',background:'#ffffff',border:'1.5px solid #dce6f3',borderRadius:10,fontSize:13,color:'var(--text)',fontFamily:'inherit',outline:'none',boxSizing:'border-box',marginBottom:8}
 
   return (
     <div>
@@ -2432,7 +2434,7 @@ export default function App(){
               {user?.user_metadata?.line_display_name||"เข้าสู่ระบบผ่าน LINE เพื่อรับการแจ้งเตือน"}
             </div>
           </div>
-          <div style={{fontSize:12,fontWeight:700,color:user?.user_metadata?.line_user_id?"#06B6D4":"#9ca3af"}}>
+          <div style={{fontSize:12,fontWeight:700,color:user?.user_metadata?.line_user_id?"#06B6D4":"#6d7e99"}}>
             {user?.user_metadata?.line_user_id?"✓":"—"}
           </div>
         </div>
@@ -2495,7 +2497,7 @@ function ProjectsPage({ logs, onAdd, onNavigate }) {
   const STATUS_CFG = {
     done:        { label:'เสร็จแล้ว', color:'#10B981', bg:'rgba(16,185,129,0.1)' },
     in_progress: { label:'กำลังทำ',   color:'#F59E0B', bg:'rgba(245,158,11,0.1)' },
-    draft:       { label:'ร่าง',       color:'#6C63FF', bg:'rgba(108,99,255,0.1)' },
+    draft:       { label:'ร่าง',       color:'#315CE0', bg:'rgba(49,92,224,0.1)' },
   }
 
   const categories = Object.keys(stats)
@@ -2527,8 +2529,8 @@ function ProjectsPage({ logs, onAdd, onNavigate }) {
                   <div style={{fontSize:11,color:'var(--text3)'}}>{s.hours} ชม.</div>
                 </div>
                 {/* Progress bar */}
-                <div style={{height:4,background:'rgba(108,99,255,0.1)',borderRadius:2,overflow:'hidden',marginBottom:10}}>
-                  <div style={{height:'100%',width:pct+'%',background:'linear-gradient(90deg,#6C63FF,#9B8FFF)',borderRadius:2,transition:'.3s'}}/>
+                <div style={{height:4,background:'rgba(49,92,224,0.1)',borderRadius:2,overflow:'hidden',marginBottom:10}}>
+                  <div style={{height:'100%',width:pct+'%',background:'linear-gradient(90deg,#536ee3,#62b6f4)',borderRadius:2,transition:'.3s'}}/>
                 </div>
                 <div style={{display:'flex',gap:8,marginBottom:12}}>
                   {Object.entries(STATUS_CFG).map(([k,cfg]) => (
@@ -2541,7 +2543,7 @@ function ProjectsPage({ logs, onAdd, onNavigate }) {
                 {/* Recent logs */}
                 {catLogs.map(l => (
                   <div key={l.id} style={{display:'flex',alignItems:'center',gap:8,padding:'5px 0',borderTop:'0.5px solid rgba(0,0,0,0.05)'}}>
-                    <div style={{width:6,height:6,borderRadius:'50%',background:STATUS_CFG[l.status]?.color||'#9ca3af',flexShrink:0}}/>
+                    <div style={{width:6,height:6,borderRadius:'50%',background:STATUS_CFG[l.status]?.color||'#6d7e99',flexShrink:0}}/>
                     <div style={{fontSize:12,color:'var(--text2)',flex:1,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{l.title}</div>
                     <div style={{fontSize:10,color:'var(--text3)'}}>{l.hours}h</div>
                   </div>

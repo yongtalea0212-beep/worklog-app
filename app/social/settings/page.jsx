@@ -96,29 +96,28 @@ export default function SettingsPage() {
 }
 
 const CSS = `
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-  .se-root { min-height:100vh; background:#f6f8fb; font-family:'Inter',sans-serif; color:#0f172a; padding:28px 16px; }
+  .se-root { min-height:100vh; background:#eff5fc; font-family: inherit; color:#142443; padding:28px 16px; }
   .se-wrap { max-width:560px; margin:0 auto; }
-  .se-back { background:none; border:none; color:#2563EB; font-weight:600; font-size:13px; cursor:pointer; font-family:inherit; padding:0; margin-bottom:10px; }
+  .se-back { background:none; border:none; color:#315CE0; font-weight:600; font-size:13px; cursor:pointer; font-family:inherit; padding:0; margin-bottom:10px; }
   .se-title { font-size:22px; font-weight:800; margin:0; letter-spacing:-.4px; }
-  .se-sub { font-size:12.5px; color:#94a3b8; margin:4px 0 16px; }
-  .se-card { background:#fff; border:1px solid #eef2f7; border-radius:14px; padding:18px; box-shadow:0 1px 2px rgba(15,23,42,.04); }
+  .se-sub { font-size:12.5px; color:#6d7e99; margin:4px 0 16px; }
+  .se-card { background:#fff; border:1px solid #dce6f3; border-radius:14px; padding:18px; box-shadow:0 1px 2px rgba(15,23,42,.04); }
   .se-field { margin-bottom:16px; }
-  .se-field > label { display:block; font-size:12px; font-weight:700; color:#475569; margin-bottom:7px; }
-  .se-field input { width:100%; box-sizing:border-box; padding:10px 12px; border:1.5px solid #e2e8f0; border-radius:9px; font-size:13px; font-family:inherit; outline:none; }
-  .se-field input:focus { border-color:#2563EB; }
-  .se-hint { display:block; font-size:11px; color:#94a3b8; margin-top:6px; }
+  .se-field > label { display:block; font-size:12px; font-weight:700; color:#3b4e6c; margin-bottom:7px; }
+  .se-field input { width:100%; box-sizing:border-box; padding:10px 12px; border:1.5px solid #dce6f3; border-radius:9px; font-size:13px; font-family:inherit; outline:none; }
+  .se-field input:focus { border-color:#315CE0; }
+  .se-hint { display:block; font-size:11px; color:#6d7e99; margin-top:6px; }
   .se-tabs { display:flex; gap:8px; }
-  .se-tabs button { flex:1; padding:8px; border:1px solid #e2e8f0; background:#fff; border-radius:9px; font-size:12.5px; font-weight:600; color:#64748b; cursor:pointer; font-family:inherit; }
-  .se-tabs button.on { background:#2563EB; color:#fff; border-color:#2563EB; }
-  .se-check { display:flex; align-items:center; gap:9px; font-size:13px; color:#334155; font-weight:500; margin-top:10px; }
+  .se-tabs button { flex:1; padding:8px; border:1px solid #dce6f3; background:#fff; border-radius:9px; font-size:12.5px; font-weight:600; color:#596d87; cursor:pointer; font-family:inherit; }
+  .se-tabs button.on { background:#315CE0; color:#fff; border-color:#315CE0; }
+  .se-check { display:flex; align-items:center; gap:9px; font-size:13px; color:#3b4e6c; font-weight:500; margin-top:10px; }
   .se-msg { padding:10px 14px; border-radius:10px; font-size:12.5px; font-weight:500; margin:14px 0; }
   .se-msg.ok { background:rgba(16,185,129,.08); border:1px solid rgba(16,185,129,.2); color:#059669; }
   .se-msg.err { background:rgba(239,68,68,.08); border:1px solid rgba(239,68,68,.2); color:#dc2626; }
   .se-actions { display:flex; gap:12px; margin-top:16px; flex-wrap:wrap; }
-  .se-btn { padding:12px 22px; background:#2563EB; color:#fff; border:none; border-radius:11px; font-size:14px; font-weight:700; cursor:pointer; font-family:inherit; box-shadow:0 4px 14px rgba(37,99,235,.3); }
+  .se-btn { padding:12px 22px; background:#315CE0; color:#fff; border:none; border-radius:11px; font-size:14px; font-weight:700; cursor:pointer; font-family:inherit; box-shadow:0 4px 14px rgba(49,92,224,.3); }
   .se-btn:disabled { opacity:.55; cursor:default; }
-  .se-btn.ghost { background:#fff; color:#2563EB; border:1.5px solid #dbe6ff; box-shadow:none; }
-  .se-note { font-size:11px; color:#94a3b8; margin-top:14px; }
-  .se-note code { background:#f1f5f9; padding:1px 6px; border-radius:5px; }
+  .se-btn.ghost { background:#fff; color:#315CE0; border:1.5px solid #c6d7ff; box-shadow:none; }
+  .se-note { font-size:11px; color:#6d7e99; margin-top:14px; }
+  .se-note code { background:#eaf0fb; padding:1px 6px; border-radius:5px; }
 `

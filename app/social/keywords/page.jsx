@@ -83,29 +83,28 @@ export default function KeywordsPage() {
 }
 
 const CSS = `
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-  .kw-root { min-height:100vh; background:#f6f8fb; font-family:'Inter',sans-serif; color:#0f172a; padding:28px 16px; }
+  .kw-root { min-height:100vh; background:#eff5fc; font-family: inherit; color:#142443; padding:28px 16px; }
   .kw-wrap { max-width:680px; margin:0 auto; }
-  .kw-back { background:none; border:none; color:#2563EB; font-weight:600; font-size:13px; cursor:pointer; font-family:inherit; padding:0; margin-bottom:10px; }
+  .kw-back { background:none; border:none; color:#315CE0; font-weight:600; font-size:13px; cursor:pointer; font-family:inherit; padding:0; margin-bottom:10px; }
   .kw-title { font-size:22px; font-weight:800; margin:0; letter-spacing:-.4px; }
-  .kw-sub { font-size:12.5px; color:#94a3b8; margin:4px 0 16px; }
+  .kw-sub { font-size:12.5px; color:#6d7e99; margin:4px 0 16px; }
   .kw-add { display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap; }
-  .kw-add input { flex:1; min-width:160px; padding:10px 12px; border:1.5px solid #e2e8f0; border-radius:9px; font-size:13px; font-family:inherit; outline:none; }
-  .kw-add input:focus { border-color:#2563EB; }
-  .kw-btn { padding:10px 16px; background:#2563EB; color:#fff; border:none; border-radius:9px; font-size:13px; font-weight:700; cursor:pointer; font-family:inherit; }
-  .kw-btn.ghost { background:#fff; color:#2563EB; border:1.5px solid #dbe6ff; }
+  .kw-add input { flex:1; min-width:160px; padding:10px 12px; border:1.5px solid #dce6f3; border-radius:9px; font-size:13px; font-family:inherit; outline:none; }
+  .kw-add input:focus { border-color:#315CE0; }
+  .kw-btn { padding:10px 16px; background:#315CE0; color:#fff; border:none; border-radius:9px; font-size:13px; font-weight:700; cursor:pointer; font-family:inherit; }
+  .kw-btn.ghost { background:#fff; color:#315CE0; border:1.5px solid #c6d7ff; }
   .kw-btn:disabled { opacity:.55; }
   .kw-msg { font-size:12.5px; color:#059669; margin-bottom:12px; }
-  .kw-state { padding:36px; text-align:center; color:#94a3b8; font-size:13px; }
-  .kw-card { background:#fff; border:1px solid #eef2f7; border-radius:12px; padding:14px 16px; margin-bottom:10px; box-shadow:0 1px 2px rgba(15,23,42,.04); }
+  .kw-state { padding:36px; text-align:center; color:#6d7e99; font-size:13px; }
+  .kw-card { background:#fff; border:1px solid #dce6f3; border-radius:12px; padding:14px 16px; margin-bottom:10px; box-shadow:0 1px 2px rgba(15,23,42,.04); }
   .kw-head { display:flex; align-items:center; gap:10px; }
-  .kw-term { font-weight:700; color:#1d4ed8; font-size:14px; }
-  .kw-total { font-size:12px; color:#94a3b8; margin-left:auto; }
-  .kw-del { background:none; border:none; color:#cbd5e1; font-size:12px; cursor:pointer; font-family:inherit; }
+  .kw-term { font-weight:700; color:#2446B4; font-size:14px; }
+  .kw-total { font-size:12px; color:#6d7e99; margin-left:auto; }
+  .kw-del { background:none; border:none; color:#b8c6da; font-size:12px; cursor:pointer; font-family:inherit; }
   .kw-del:hover { color:#dc2626; }
   .kw-bars { display:flex; gap:3px; height:8px; margin:10px 0 6px; }
   .kw-b { border-radius:3px; min-width:2px; }
-  .kw-b.pos { background:#16a34a; } .kw-b.neu { background:#cbd5e1; } .kw-b.neg { background:#dc2626; }
+  .kw-b.pos { background:#16a34a; } .kw-b.neu { background:#b8c6da; } .kw-b.neg { background:#dc2626; }
   .kw-legend { display:flex; gap:14px; font-size:11px; font-weight:600; }
-  .kw-legend .pos { color:#16a34a; } .kw-legend .neu { color:#94a3b8; } .kw-legend .neg { color:#dc2626; }
+  .kw-legend .pos { color:#16a34a; } .kw-legend .neu { color:#6d7e99; } .kw-legend .neg { color:#dc2626; }
 `

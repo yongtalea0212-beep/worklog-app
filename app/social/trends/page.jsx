@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation'
 import { supabase } from '../../lib/supabase'
 
 const KIND = {
-  viral: { label: 'ไวรัล', icon: '🚀', color: '#2563EB' },
+  viral: { label: 'ไวรัล', icon: '🚀', color: '#315CE0' },
   emerging_topic: { label: 'หัวข้อมาแรง', icon: '📈', color: '#7c3aed' },
   neg_surge: { label: 'กระแสลบ', icon: '⚠️', color: '#dc2626' },
   competitor_campaign: { label: 'แคมเปญคู่แข่ง', icon: '🥊', color: '#b45309' },
@@ -44,7 +44,7 @@ export default function TrendsPage() {
         {!rows && <div className="tr-state">⏳ กำลังโหลด...</div>}
         {rows && rows.length === 0 && <div className="tr-state">ยังไม่พบเทรนด์ — ต้องมีโพสต์/คอมเมนต์มากพอ แล้วกดคำนวณใหม่</div>}
         {rows && rows.map((t) => {
-          const k = KIND[t.kind] || { label: t.kind, icon: '•', color: '#64748b' }
+          const k = KIND[t.kind] || { label: t.kind, icon: '•', color: '#596d87' }
           return (
             <div key={t.id} className="tr-card">
               <div className="tr-icon" style={{ background: k.color + '18', color: k.color }}>{k.icon}</div>
@@ -62,21 +62,20 @@ export default function TrendsPage() {
 }
 
 const CSS = `
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-  .tr-root { min-height:100vh; background:#f6f8fb; font-family:'Inter',sans-serif; color:#0f172a; padding:28px 16px; }
+  .tr-root { min-height:100vh; background:#eff5fc; font-family: inherit; color:#142443; padding:28px 16px; }
   .tr-wrap { max-width:680px; margin:0 auto; }
-  .tr-back { background:none; border:none; color:#2563EB; font-weight:600; font-size:13px; cursor:pointer; font-family:inherit; padding:0; margin-bottom:10px; }
+  .tr-back { background:none; border:none; color:#315CE0; font-weight:600; font-size:13px; cursor:pointer; font-family:inherit; padding:0; margin-bottom:10px; }
   .tr-head { display:flex; justify-content:space-between; align-items:flex-end; gap:12px; margin-bottom:16px; flex-wrap:wrap; }
   .tr-title { font-size:22px; font-weight:800; margin:0; letter-spacing:-.4px; }
-  .tr-sub { font-size:12.5px; color:#94a3b8; margin:4px 0 0; }
-  .tr-btn { padding:9px 16px; background:#fff; color:#2563EB; border:1.5px solid #dbe6ff; border-radius:9px; font-size:13px; font-weight:700; cursor:pointer; font-family:inherit; }
+  .tr-sub { font-size:12.5px; color:#6d7e99; margin:4px 0 0; }
+  .tr-btn { padding:9px 16px; background:#fff; color:#315CE0; border:1.5px solid #c6d7ff; border-radius:9px; font-size:13px; font-weight:700; cursor:pointer; font-family:inherit; }
   .tr-btn:disabled { opacity:.55; }
-  .tr-state { padding:40px; text-align:center; color:#94a3b8; font-size:13px; }
-  .tr-card { display:flex; align-items:center; gap:14px; background:#fff; border:1px solid #eef2f7; border-radius:14px; padding:16px; margin-bottom:10px; box-shadow:0 1px 2px rgba(15,23,42,.04); }
+  .tr-state { padding:40px; text-align:center; color:#6d7e99; font-size:13px; }
+  .tr-card { display:flex; align-items:center; gap:14px; background:#fff; border:1px solid #dce6f3; border-radius:14px; padding:16px; margin-bottom:10px; box-shadow:0 1px 2px rgba(15,23,42,.04); }
   .tr-icon { width:42px; height:42px; flex:0 0 42px; border-radius:11px; display:flex; align-items:center; justify-content:center; font-size:19px; }
   .tr-body { flex:1; min-width:0; }
   .tr-kind { font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.4px; }
-  .tr-text { font-size:14px; font-weight:600; color:#0f172a; margin-top:2px; }
+  .tr-text { font-size:14px; font-weight:600; color:#142443; margin-top:2px; }
   .tr-score { text-align:center; font-size:22px; font-weight:800; }
-  .tr-score span { display:block; font-size:9px; color:#94a3b8; font-weight:600; }
+  .tr-score span { display:block; font-size:9px; color:#6d7e99; font-weight:600; }
 `

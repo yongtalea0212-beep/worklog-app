@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { supabase } from '../../lib/supabase'
 
-function List({ title, items, color = '#0f172a' }) {
+function List({ title, items, color = '#142443' }) {
   if (!items?.length) return null
   return (
     <div className="in-block">
@@ -70,7 +70,7 @@ export default function InsightsPage() {
             <List title="✅ Feedback เชิงบวกเด่น" items={summary.top_positive} color="#16a34a" />
             <List title="⚠️ Feedback เชิงลบเด่น" items={summary.top_negative} color="#dc2626" />
             <List title="😣 Pain Points ของลูกค้า" items={summary.pain_points} color="#b45309" />
-            <List title="🙋 ฟีเจอร์ที่ถูกขอบ่อย" items={summary.requested_features} color="#2563EB" />
+            <List title="🙋 ฟีเจอร์ที่ถูกขอบ่อย" items={summary.requested_features} color="#315CE0" />
             <List title="🚀 โอกาสทางธุรกิจ" items={summary.opportunities} color="#7c3aed" />
             <List title="🛑 ความเสี่ยง" items={summary.risks} color="#dc2626" />
             {summary.one_line_recommendation && <div className="in-oneline">💬 {summary.one_line_recommendation}</div>}
@@ -84,10 +84,10 @@ export default function InsightsPage() {
               {recommend.best_content_type && <span><b>คอนเทนต์ที่ควรทำ:</b> {recommend.best_content_type}</span>}
               {recommend.best_posting_time && <span><b>เวลาโพสต์ที่ดี:</b> {recommend.best_posting_time}</span>}
             </div>
-            <List title="🔥 หัวข้อมาแรง" items={recommend.trending_topics} color="#2563EB" />
+            <List title="🔥 หัวข้อมาแรง" items={recommend.trending_topics} color="#315CE0" />
             <List title="📣 แคมเปญแนะนำ" items={recommend.suggested_campaigns} color="#7c3aed" />
-            <List title="✍️ ไอเดียคอนเทนต์" items={recommend.content_ideas} color="#0f172a" />
-            <List title="🔑 keyword แนะนำ" items={recommend.suggested_keywords} color="#1d4ed8" />
+            <List title="✍️ ไอเดียคอนเทนต์" items={recommend.content_ideas} color="#142443" />
+            <List title="🔑 keyword แนะนำ" items={recommend.suggested_keywords} color="#2446B4" />
             <List title="🛑 คำเตือนความเสี่ยง" items={recommend.risk_warnings} color="#dc2626" />
           </div>
         )}
@@ -97,29 +97,28 @@ export default function InsightsPage() {
 }
 
 const CSS = `
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-  .in-root { min-height:100vh; background:#f6f8fb; font-family:'Inter',sans-serif; color:#0f172a; padding:28px 16px; }
+  .in-root { min-height:100vh; background:#eff5fc; font-family: inherit; color:#142443; padding:28px 16px; }
   .in-wrap { max-width:720px; margin:0 auto; }
-  .in-back { background:none; border:none; color:#2563EB; font-weight:600; font-size:13px; cursor:pointer; font-family:inherit; padding:0; margin-bottom:10px; }
+  .in-back { background:none; border:none; color:#315CE0; font-weight:600; font-size:13px; cursor:pointer; font-family:inherit; padding:0; margin-bottom:10px; }
   .in-title { font-size:22px; font-weight:800; margin:0; letter-spacing:-.4px; }
-  .in-sub { font-size:12.5px; color:#94a3b8; margin:4px 0 16px; }
+  .in-sub { font-size:12.5px; color:#6d7e99; margin:4px 0 16px; }
   .in-actions { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px; }
-  .in-btn { padding:11px 18px; background:#2563EB; color:#fff; border:none; border-radius:10px; font-size:13.5px; font-weight:700; cursor:pointer; font-family:inherit; box-shadow:0 4px 14px rgba(37,99,235,.25); }
+  .in-btn { padding:11px 18px; background:#315CE0; color:#fff; border:none; border-radius:10px; font-size:13.5px; font-weight:700; cursor:pointer; font-family:inherit; box-shadow:0 4px 14px rgba(49,92,224,.25); }
   .in-btn.warn { background:#dc2626; box-shadow:0 4px 14px rgba(220,38,38,.25); }
   .in-btn:disabled { opacity:.55; cursor:default; }
   .in-err { background:rgba(239,68,68,.08); border:1px solid rgba(239,68,68,.2); color:#dc2626; border-radius:10px; padding:10px 14px; font-size:12.5px; margin-bottom:14px; }
-  .in-card { background:#fff; border:1px solid #eef2f7; border-radius:16px; padding:20px; margin-bottom:14px; box-shadow:0 1px 2px rgba(15,23,42,.04); }
+  .in-card { background:#fff; border:1px solid #dce6f3; border-radius:16px; padding:20px; margin-bottom:14px; box-shadow:0 1px 2px rgba(15,23,42,.04); }
   .in-headline { font-size:16px; font-weight:800; margin-bottom:12px; }
   .in-block { margin-bottom:14px; }
   .in-block-t { font-size:13px; font-weight:700; margin-bottom:5px; }
   .in-list { margin:0; padding-left:18px; }
-  .in-list li { font-size:13px; color:#334155; line-height:1.7; }
-  .in-oneline { margin-top:12px; padding:12px 14px; background:#eff4ff; border-radius:10px; font-size:13.5px; font-weight:600; color:#1d4ed8; }
-  .in-kv { display:flex; flex-direction:column; gap:6px; font-size:13px; color:#334155; margin-bottom:12px; }
+  .in-list li { font-size:13px; color:#3b4e6c; line-height:1.7; }
+  .in-oneline { margin-top:12px; padding:12px 14px; background:#eaf0ff; border-radius:10px; font-size:13.5px; font-weight:600; color:#2446B4; }
+  .in-kv { display:flex; flex-direction:column; gap:6px; font-size:13px; color:#3b4e6c; margin-bottom:12px; }
   .in-crisis { border-radius:14px; padding:16px; margin-bottom:14px; }
   .in-crisis.on { background:#fef2f2; border:1px solid #fecaca; }
   .in-crisis.ok { background:#f0fdf4; border:1px solid #bbf7d0; }
   .in-crisis-h { font-weight:800; font-size:14px; }
-  .in-crisis-b { font-size:13px; color:#475569; margin-top:6px; }
-  .in-crisis-r { font-size:13px; color:#0f172a; margin-top:8px; }
+  .in-crisis-b { font-size:13px; color:#3b4e6c; margin-top:6px; }
+  .in-crisis-r { font-size:13px; color:#142443; margin-top:8px; }
 `

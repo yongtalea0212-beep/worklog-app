@@ -73,26 +73,25 @@ export default function PostsPage() {
 }
 
 const CSS = `
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-  .po-root { min-height:100vh; background:#f6f8fb; font-family:'Inter',sans-serif; color:#0f172a; padding:28px 16px; }
+  .po-root { min-height:100vh; background:#eff5fc; font-family: inherit; color:#142443; padding:28px 16px; }
   .po-wrap { max-width:760px; margin:0 auto; }
-  .po-back { background:none; border:none; color:#2563EB; font-weight:600; font-size:13px; cursor:pointer; font-family:inherit; padding:0; margin-bottom:10px; }
+  .po-back { background:none; border:none; color:#315CE0; font-weight:600; font-size:13px; cursor:pointer; font-family:inherit; padding:0; margin-bottom:10px; }
   .po-head { display:flex; justify-content:space-between; align-items:flex-end; gap:12px; margin-bottom:16px; flex-wrap:wrap; }
   .po-title { font-size:22px; font-weight:800; margin:0; letter-spacing:-.4px; }
-  .po-sub { font-size:12.5px; color:#94a3b8; margin:4px 0 0; }
-  .po-sort { padding:8px 12px; border:1px solid #e2e8f0; border-radius:9px; font-size:13px; font-family:inherit; background:#fff; color:#475569; font-weight:600; cursor:pointer; }
-  .po-card { display:flex; gap:14px; background:#fff; border:1px solid #eef2f7; border-radius:14px; padding:16px; margin-bottom:10px; box-shadow:0 1px 2px rgba(15,23,42,.04); }
-  .po-rank { width:26px; height:26px; flex:0 0 26px; border-radius:8px; background:#eff4ff; color:#2563EB; font-weight:800; font-size:13px; display:flex; align-items:center; justify-content:center; }
+  .po-sub { font-size:12.5px; color:#6d7e99; margin:4px 0 0; }
+  .po-sort { padding:8px 12px; border:1px solid #dce6f3; border-radius:9px; font-size:13px; font-family:inherit; background:#fff; color:#3b4e6c; font-weight:600; cursor:pointer; }
+  .po-card { display:flex; gap:14px; background:#fff; border:1px solid #dce6f3; border-radius:14px; padding:16px; margin-bottom:10px; box-shadow:0 1px 2px rgba(15,23,42,.04); }
+  .po-rank { width:26px; height:26px; flex:0 0 26px; border-radius:8px; background:#eaf0ff; color:#315CE0; font-weight:800; font-size:13px; display:flex; align-items:center; justify-content:center; }
   .po-body { flex:1; min-width:0; }
   .po-meta { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:6px; }
   .po-page { font-size:11.5px; font-weight:700; padding:2px 9px; border-radius:7px; }
   .po-page.own { background:#dcfce7; color:#16a34a; }
   .po-page.comp { background:#fef3c7; color:#b45309; }
-  .po-cat { font-size:11px; background:#eff4ff; color:#1d4ed8; padding:2px 8px; border-radius:6px; font-weight:600; }
-  .po-date { font-size:11.5px; color:#94a3b8; margin-left:auto; }
-  .po-content { font-size:13.5px; color:#0f172a; line-height:1.5; margin-bottom:10px; }
-  .po-stats { display:flex; gap:16px; font-size:12.5px; color:#64748b; font-weight:600; }
-  .po-eng { color:#2563EB; margin-left:auto; }
-  .po-state, .po-err { padding:40px; text-align:center; color:#94a3b8; font-size:13px; }
+  .po-cat { font-size:11px; background:#eaf0ff; color:#2446B4; padding:2px 8px; border-radius:6px; font-weight:600; }
+  .po-date { font-size:11.5px; color:#6d7e99; margin-left:auto; }
+  .po-content { font-size:13.5px; color:#142443; line-height:1.5; margin-bottom:10px; }
+  .po-stats { display:flex; gap:16px; font-size:12.5px; color:#596d87; font-weight:600; }
+  .po-eng { color:#315CE0; margin-left:auto; }
+  .po-state, .po-err { padding:40px; text-align:center; color:#6d7e99; font-size:13px; }
   .po-err { color:#dc2626; }
 `

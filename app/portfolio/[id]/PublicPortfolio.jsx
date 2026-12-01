@@ -37,25 +37,25 @@ export default function PublicPortfolio({ logs, profile }){
   const name = profile.name || 'My Portfolio'
   const initials = (name||'U').trim()[0]?.toUpperCase() || 'U'
 
-  const bg = 'linear-gradient(160deg,#F0ECFF 0%,#E8F4FF 50%,#F0FFF8 100%)'
-  const card = { background:'rgba(255,255,255,0.72)', border:'1px solid rgba(255,255,255,0.9)', borderRadius:18, padding:18, boxShadow:'0 4px 24px rgba(100,110,200,0.08)' }
-  const cardT = { fontSize:14, fontWeight:700, color:'#1a1a2e', marginBottom:12 }
+  const bg = 'radial-gradient(ellipse at 93% 0%, #dbeaff 0, transparent 44rem), linear-gradient(135deg, #edf2ff 0%, #f4f8fd 54%, #eff8fc 100%)'
+  const card = { background:'#ffffff', border:'1px solid #dce6f3', borderRadius:18, padding:18, boxShadow:'0 4px 24px rgba(38,75,134,0.08)' }
+  const cardT = { fontSize:14, fontWeight:700, color:'#142443', marginBottom:12 }
 
   return (
-    <div style={{minHeight:'100vh',background:bg,fontFamily:'Inter,system-ui,sans-serif',padding:'24px 16px'}}>
+    <div style={{minHeight:'100vh',background:bg,fontFamily:'inherit',padding:'24px 16px'}}>
       <div style={{maxWidth:760,margin:'0 auto'}}>
         {/* Hero */}
-        <div style={{position:'relative',overflow:'hidden',background:'linear-gradient(135deg,#6C63FF 0%,#9B8FFF 55%,#06B6D4 130%)',borderRadius:22,padding:'34px 28px',marginBottom:18,boxShadow:'0 12px 40px rgba(108,99,255,0.28)'}}>
+        <div style={{position:'relative',overflow:'hidden',background:'linear-gradient(135deg,#315CE0 0%,#6B8CF2 55%,#06B6D4 130%)',borderRadius:22,padding:'34px 28px',marginBottom:18,boxShadow:'0 12px 40px rgba(49,92,224,0.28)'}}>
           <div style={{position:'absolute',top:-40,right:-30,width:160,height:160,borderRadius:'50%',background:'rgba(255,255,255,0.12)'}}/>
           <div style={{position:'absolute',bottom:-50,left:-20,width:140,height:140,borderRadius:'50%',background:'rgba(255,255,255,0.08)'}}/>
           <div style={{position:'relative',display:'flex',alignItems:'center',gap:18,flexWrap:'wrap'}}>
-            <div style={{width:84,height:84,borderRadius:'50%',background:'rgba(255,255,255,0.25)',border:'3px solid rgba(255,255,255,0.7)',display:'flex',alignItems:'center',justifyContent:'center',overflow:'hidden',flexShrink:0,fontSize:32,fontWeight:800,color:'white'}}>
+            <div style={{width:84,height:84,borderRadius:'50%',background:'rgba(255,255,255,0.25)',border:'3px solid #ffffff',display:'flex',alignItems:'center',justifyContent:'center',overflow:'hidden',flexShrink:0,fontSize:32,fontWeight:800,color:'white'}}>
               {profile.avatar ? <img src={profile.avatar} alt="" style={{width:'100%',height:'100%',objectFit:'cover'}}/> : initials}
             </div>
             <div style={{flex:1,minWidth:200}}>
               <div style={{fontSize:24,fontWeight:800,color:'white',letterSpacing:-.4}}>{name}</div>
-              {profile.title && <div style={{fontSize:14,fontWeight:600,color:'rgba(255,255,255,0.92)',marginTop:2}}>{profile.title}</div>}
-              {profile.bio && <div style={{fontSize:12.5,color:'rgba(255,255,255,0.85)',marginTop:8,lineHeight:1.6,maxWidth:460}}>{profile.bio}</div>}
+              {profile.title && <div style={{fontSize:14,fontWeight:600,color:'#ffffff',marginTop:2}}>{profile.title}</div>}
+              {profile.bio && <div style={{fontSize:12.5,color:'#ffffff',marginTop:8,lineHeight:1.6,maxWidth:460}}>{profile.bio}</div>}
               <div style={{display:'flex',gap:8,flexWrap:'wrap',marginTop:12}}>
                 {profile.email && <a href={`mailto:${profile.email}`} style={{textDecoration:'none',background:'rgba(255,255,255,0.2)',color:'white',fontSize:11.5,fontWeight:600,padding:'5px 12px',borderRadius:20}}>✉️ {profile.email}</a>}
                 {profile.phone && <span style={{background:'rgba(255,255,255,0.2)',color:'white',fontSize:11.5,fontWeight:600,padding:'5px 12px',borderRadius:20}}>📞 {profile.phone}</span>}
@@ -67,11 +67,11 @@ export default function PublicPortfolio({ logs, profile }){
 
         {/* Stats */}
         <div style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:10,marginBottom:16}}>
-          {[{icon:'✦',l:'ผลงาน',v:stats.total,c:'#6C63FF'},{icon:'⏱',l:'ชั่วโมง',v:stats.hours,c:'#06B6D4'},{icon:'✓',l:'สำเร็จ',v:`${stats.completionRate}%`,c:'#10B981'}].map(s=>(
+          {[{icon:'✦',l:'ผลงาน',v:stats.total,c:'#315CE0'},{icon:'⏱',l:'ชั่วโมง',v:stats.hours,c:'#06B6D4'},{icon:'✓',l:'สำเร็จ',v:`${stats.completionRate}%`,c:'#10B981'}].map(s=>(
             <div key={s.l} style={{...card,textAlign:'center',padding:16}}>
               <div style={{fontSize:20,marginBottom:6}}>{s.icon}</div>
               <div style={{fontSize:24,fontWeight:800,color:s.c}}>{s.v}</div>
-              <div style={{fontSize:11,color:'#9ca3af'}}>{s.l}</div>
+              <div style={{fontSize:11,color:'#6d7e99'}}>{s.l}</div>
             </div>
           ))}
         </div>
@@ -85,10 +85,10 @@ export default function PublicPortfolio({ logs, profile }){
                 <div key={cat.id}>
                   <div style={{display:'flex',alignItems:'center',gap:8,marginBottom:4}}>
                     <span style={{fontSize:14}}>{cat.icon}</span>
-                    <span style={{fontSize:12.5,fontWeight:600,color:'#1a1a2e'}}>{cat.label}</span>
+                    <span style={{fontSize:12.5,fontWeight:600,color:'#142443'}}>{cat.label}</span>
                     <span style={{marginLeft:'auto',fontSize:11,fontWeight:700,color:cat.color}}>{count} งาน</span>
                   </div>
-                  <div style={{height:8,borderRadius:8,background:'rgba(108,99,255,0.08)',overflow:'hidden'}}>
+                  <div style={{height:8,borderRadius:8,background:'rgba(49,92,224,0.08)',overflow:'hidden'}}>
                     <div style={{height:'100%',width:`${Math.round((count/maxCat)*100)}%`,background:`linear-gradient(90deg,${cat.color},${cat.color}aa)`,borderRadius:8}}/>
                   </div>
                 </div>
@@ -103,7 +103,7 @@ export default function PublicPortfolio({ logs, profile }){
             <div style={cardT}>ผลงานเด่น ({gallery.length})</div>
             <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fill,minmax(110px,1fr))',gap:8}}>
               {gallery.slice(0,12).map((g,i)=>(
-                <a key={i} href={g.url} target="_blank" rel="noreferrer" style={{display:'block',aspectRatio:'1',borderRadius:12,overflow:'hidden',border:'1px solid rgba(108,99,255,0.12)',background:'rgba(108,99,255,0.04)'}}>
+                <a key={i} href={g.url} target="_blank" rel="noreferrer" style={{display:'block',aspectRatio:'1',borderRadius:12,overflow:'hidden',border:'1px solid rgba(49,92,224,0.12)',background:'rgba(49,92,224,0.04)'}}>
                   <img src={g.url} alt={g.title} loading="lazy" style={{width:'100%',height:'100%',objectFit:'cover'}}/>
                 </a>
               ))}
@@ -120,17 +120,17 @@ export default function PublicPortfolio({ logs, profile }){
                 const cat = getCat(log.category)
                 const img = (log.imageUrls||[])[0]
                 return (
-                  <div key={log.id} style={{display:'flex',gap:12,alignItems:'flex-start',padding:'10px',borderRadius:12,background:'rgba(255,255,255,0.5)',border:'1px solid rgba(108,99,255,0.08)'}}>
+                  <div key={log.id} style={{display:'flex',gap:12,alignItems:'flex-start',padding:'10px',borderRadius:12,background:'#ffffff',border:'1px solid rgba(49,92,224,0.08)'}}>
                     <div style={{width:52,height:52,borderRadius:10,flexShrink:0,overflow:'hidden',background:cat.bg,display:'flex',alignItems:'center',justifyContent:'center',fontSize:20}}>
                       {img ? <img src={img} alt="" style={{width:'100%',height:'100%',objectFit:'cover'}}/> : cat.icon}
                     </div>
                     <div style={{flex:1,minWidth:0}}>
                       <div style={{display:'flex',alignItems:'center',gap:8,flexWrap:'wrap'}}>
-                        <span style={{fontSize:13.5,fontWeight:700,color:'#1a1a2e'}}>{log.title}</span>
+                        <span style={{fontSize:13.5,fontWeight:700,color:'#142443'}}>{log.title}</span>
                         <Badge category={log.category}/>
                       </div>
-                      {(log.aiSummary||log.description) && <div style={{fontSize:12,color:'#4a5568',lineHeight:1.5,marginTop:4}}>{log.aiSummary||log.description}</div>}
-                      <div style={{fontSize:10.5,color:'#9ca3af',marginTop:4}}>{fmtDate(log.date)} · {log.hours} ชม.</div>
+                      {(log.aiSummary||log.description) && <div style={{fontSize:12,color:'#3b4e6c',lineHeight:1.5,marginTop:4}}>{log.aiSummary||log.description}</div>}
+                      <div style={{fontSize:10.5,color:'#6d7e99',marginTop:4}}>{fmtDate(log.date)} · {log.hours} ชม.</div>
                     </div>
                   </div>
                 )
@@ -140,13 +140,13 @@ export default function PublicPortfolio({ logs, profile }){
         )}
 
         {logs.length===0 && (
-          <div style={{...card,textAlign:'center',padding:'40px 20px',color:'#9ca3af',marginBottom:16}}>
+          <div style={{...card,textAlign:'center',padding:'40px 20px',color:'#6d7e99',marginBottom:16}}>
             <div style={{fontSize:32,marginBottom:8}}>📭</div>
             <div style={{fontSize:13}}>ยังไม่มีผลงานที่จะแสดง</div>
           </div>
         )}
 
-        <div style={{textAlign:'center',fontSize:11,color:'#9ca3af',padding:'8px 0 20px'}}>สร้างด้วย ✨ StayScape</div>
+        <div style={{textAlign:'center',fontSize:11,color:'#6d7e99',padding:'8px 0 20px'}}>สร้างด้วย ✨ StayScape</div>
       </div>
     </div>
   )

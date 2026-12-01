@@ -5,13 +5,13 @@ import { useState, useEffect } from 'react'
 // CSS
 // ─────────────────────────────────────────
 const CSS = `
-.line-root { font-family: 'Inter', sans-serif; }
+.line-root { font-family: inherit; }
 .line-glass {
-  background: rgba(255,255,255,0.68);
+  background: #ffffff;
   backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(255,255,255,0.92);
+  border: 1px solid #dce6f3;
   border-radius: 20px; padding: 20px;
-  box-shadow: 0 4px 24px rgba(100,110,200,0.09), inset 0 1px 0 rgba(255,255,255,0.85);
+  box-shadow: 0 4px 24px rgba(38,75,134,0.09), inset 0 1px 0 #ffffff;
 }
 .line-btn {
   display: inline-flex; align-items: center; gap: 7px;
@@ -21,7 +21,7 @@ const CSS = `
 .line-btn:hover { transform: translateY(-1px); }
 .line-btn:disabled { opacity: 0.5; cursor: default; transform: none; }
 .line-btn-primary { background: linear-gradient(135deg,#00B900,#00D900); color: white; box-shadow: 0 4px 12px rgba(0,185,0,0.3); }
-.line-btn-ghost { background: rgba(255,255,255,0.65); color: #6b7099; border: 1px solid rgba(200,210,240,0.5); }
+.line-btn-ghost { background: #ffffff; color: #596d87; border: 1px solid #dce6f3; }
 .line-badge {
   display: inline-flex; align-items: center; gap: 5px;
   font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px;
@@ -30,16 +30,16 @@ const CSS = `
 .line-tab { padding: 7px 16px; border-radius: 20px; border: 1px solid; font-size: 12px; font-weight: 500; cursor: pointer; font-family: inherit; transition: all .15s; }
 .line-tab.active { font-weight: 700; }
 .line-msg-card {
-  background: rgba(255,255,255,0.55); border: 1px solid rgba(255,255,255,0.85);
+  background: #ffffff; border: 1px solid #dce6f3;
   border-radius: 14px; padding: 13px 16px; margin-bottom: 8px;
   transition: all .2s; position: relative; overflow: hidden;
 }
-.line-msg-card:hover { background: rgba(255,255,255,0.75); transform: translateX(3px); }
+.line-msg-card:hover { background: #ffffff; transform: translateX(3px); }
 .line-cmd-card {
-  background: rgba(255,255,255,0.5); border: 1px solid rgba(200,210,240,0.4);
+  background: #ffffff; border: 1px solid #dce6f3;
   border-radius: 12px; padding: 12px 14px;
 }
-.line-stat { background: rgba(255,255,255,0.65); border: 1px solid rgba(255,255,255,0.9); border-radius: 14px; padding: 16px; text-align: center; box-shadow: 0 2px 10px rgba(100,110,200,0.07); }
+.line-stat { background: #ffffff; border: 1px solid #dce6f3; border-radius: 14px; padding: 16px; text-align: center; box-shadow: 0 2px 10px rgba(38,75,134,0.07); }
 @keyframes line-pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.6;transform:scale(.9)} }
 @keyframes line-fade { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
 ::-webkit-scrollbar{width:4px} ::-webkit-scrollbar-thumb{background:rgba(0,185,0,0.2);border-radius:4px}
@@ -51,7 +51,7 @@ const CATS = {
 }
 
 const MSG_TYPES = {
-  text:  { icon:'💬', color:'#6C63FF', bg:'rgba(108,99,255,0.1)'  },
+  text:  { icon:'💬', color:'#315CE0', bg:'rgba(49,92,224,0.1)'  },
   image: { icon:'🖼️', color:'#F59E0B', bg:'rgba(245,158,11,0.1)' },
   video: { icon:'🎬', color:'#06B6D4', bg:'rgba(6,182,212,0.1)'  },
   audio: { icon:'🎤', color:'#10B981', bg:'rgba(16,185,129,0.1)' },
@@ -171,13 +171,13 @@ CREATE POLICY "service_all_line_timers"   ON line_timers   FOR ALL USING (true) 
       <div style={{ display:'flex', gap:8, marginBottom:20, alignItems:'center' }}>
         {steps.map((s, i) => (
           <div key={i} style={{ display:'flex', alignItems:'center', gap:8 }}>
-            <div onClick={() => setStep(i)} style={{ width:28, height:28, borderRadius:'50%', background:i<=step?'#00B900':'rgba(200,210,240,0.5)', color:i<=step?'white':'#9ca3af', display:'flex', alignItems:'center', justifyContent:'center', fontSize:12, fontWeight:700, cursor:'pointer', transition:'all .2s' }}>
+            <div onClick={() => setStep(i)} style={{ width:28, height:28, borderRadius:'50%', background:i<=step?'#00B900':'#dce6f3', color:i<=step?'white':'#6d7e99', display:'flex', alignItems:'center', justifyContent:'center', fontSize:12, fontWeight:700, cursor:'pointer', transition:'all .2s' }}>
               {i < step ? '✓' : i+1}
             </div>
-            {i < steps.length-1 && <div style={{ width:20, height:2, background:i<step?'#00B900':'rgba(200,210,240,0.5)', borderRadius:1 }}/>}
+            {i < steps.length-1 && <div style={{ width:20, height:2, background:i<step?'#00B900':'#dce6f3', borderRadius:1 }}/>}
           </div>
         ))}
-        <span style={{ fontSize:12, color:'#9ca3af', marginLeft:8 }}>ขั้นที่ {step+1} / {steps.length}</span>
+        <span style={{ fontSize:12, color:'#6d7e99', marginLeft:8 }}>ขั้นที่ {step+1} / {steps.length}</span>
       </div>
 
       {/* Step card */}
@@ -187,19 +187,19 @@ CREATE POLICY "service_all_line_timers"   ON line_timers   FOR ALL USING (true) 
             {['📱','🔗','🔑','🗃️','🚀'][step]}
           </div>
           <div>
-            <div style={{ fontSize:16, fontWeight:700, color:'#1a1a2e' }}>{current.title}</div>
-            <div style={{ fontSize:13, color:'#6b7099', marginTop:3 }}>{current.desc}</div>
+            <div style={{ fontSize:16, fontWeight:700, color:'#142443' }}>{current.title}</div>
+            <div style={{ fontSize:13, color:'#596d87', marginTop:3 }}>{current.desc}</div>
           </div>
         </div>
 
         {current.actions && (
           <div style={{ display:'flex', flexDirection:'column', gap:8, marginBottom:14 }}>
             {current.actions.map((a, i) => (
-              <div key={i} style={{ display:'flex', alignItems:'flex-start', gap:10, padding:'10px 12px', background:'rgba(255,255,255,0.5)', border:'1px solid rgba(200,210,240,0.4)', borderRadius:11 }}>
+              <div key={i} style={{ display:'flex', alignItems:'flex-start', gap:10, padding:'10px 12px', background:'#ffffff', border:'1px solid #dce6f3', borderRadius:11 }}>
                 <div style={{ width:20, height:20, borderRadius:'50%', background:'rgba(0,185,0,0.15)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:10, fontWeight:700, color:'#00B900', flexShrink:0, marginTop:1 }}>{i+1}</div>
                 <div>
-                  <div style={{ fontSize:13, color:'#1a1a2e', fontWeight:500 }}>{a.label}</div>
-                  {a.note && <div style={{ fontSize:11, color:'#9ca3af', marginTop:2 }}>{a.note}</div>}
+                  <div style={{ fontSize:13, color:'#142443', fontWeight:500 }}>{a.label}</div>
+                  {a.note && <div style={{ fontSize:11, color:'#6d7e99', marginTop:2 }}>{a.note}</div>}
                   {a.url && <a href={a.url} target="_blank" rel="noreferrer" style={{ fontSize:12, color:'#00B900', fontWeight:600, textDecoration:'none', display:'inline-flex', alignItems:'center', gap:4, marginTop:4 }}>เปิด →</a>}
                 </div>
               </div>
@@ -279,8 +279,8 @@ export default function LINEIntegrationPage({ logs = [] }) {
             <div style={{ display:'flex', alignItems:'center', gap:10 }}>
               <div style={{ width:38, height:38, borderRadius:12, background:'linear-gradient(135deg,#00B900,#00D900)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:20, boxShadow:'0 4px 14px rgba(0,185,0,0.35)' }}>💬</div>
               <div>
-                <div style={{ fontSize:20, fontWeight:700, color:'#1a1a2e' }}>LINE Integration Center</div>
-                <div style={{ fontSize:12, color:'#9ca3af', marginTop:1 }}>เชื่อม LINE OA กับ StayScape — บันทึกงานผ่าน LINE ได้เลย</div>
+                <div style={{ fontSize:20, fontWeight:700, color:'#142443' }}>LINE Integration Center</div>
+                <div style={{ fontSize:12, color:'#6d7e99', marginTop:1 }}>เชื่อม LINE OA กับ StayScape — บันทึกงานผ่าน LINE ได้เลย</div>
               </div>
             </div>
           </div>
@@ -305,9 +305,9 @@ export default function LINEIntegrationPage({ logs = [] }) {
         <div style={{ display:'flex', gap:6, marginBottom:20, flexWrap:'wrap' }}>
           {TABS.map(t => (
             <button key={t.k} onClick={() => setTab(t.k)} className={'line-tab'+(tab===t.k?' active':'')} style={{
-              borderColor: tab===t.k ? 'rgba(0,185,0,0.3)' : 'rgba(200,210,240,0.5)',
-              background: tab===t.k ? 'rgba(0,185,0,0.1)' : 'rgba(255,255,255,0.55)',
-              color: tab===t.k ? '#00B900' : '#9ca3af',
+              borderColor: tab===t.k ? 'rgba(0,185,0,0.3)' : '#dce6f3',
+              background: tab===t.k ? 'rgba(0,185,0,0.1)' : '#ffffff',
+              color: tab===t.k ? '#00B900' : '#6d7e99',
             }}>{t.l}</button>
           ))}
         </div>
@@ -318,7 +318,7 @@ export default function LINEIntegrationPage({ logs = [] }) {
             {/* Stats */}
             <div style={{ display:'grid', gridTemplateColumns:'repeat(4,1fr)', gap:12, marginBottom:20 }}>
               {[
-                { icon:'📩', label:'ข้อความทั้งหมด', value:msgCount,          color:'#6C63FF' },
+                { icon:'📩', label:'ข้อความทั้งหมด', value:msgCount,          color:'#315CE0' },
                 { icon:'✅', label:'บันทึกแล้ว',      value:processed,         color:'#00B900' },
                 { icon:'👥', label:'ผู้ใช้',          value:users,             color:'#06B6D4' },
                 { icon:'📋', label:'งานจาก LINE',     value:totalFromLINE,     color:'#F59E0B' },
@@ -326,7 +326,7 @@ export default function LINEIntegrationPage({ logs = [] }) {
                 <div key={i} className="line-stat">
                   <div style={{ fontSize:24, marginBottom:8 }}>{s.icon}</div>
                   <div style={{ fontSize:24, fontWeight:800, color:s.color, lineHeight:1 }}>{s.value}</div>
-                  <div style={{ fontSize:11, color:'#9ca3af', marginTop:4 }}>{s.label}</div>
+                  <div style={{ fontSize:11, color:'#6d7e99', marginTop:4 }}>{s.label}</div>
                 </div>
               ))}
             </div>
@@ -334,9 +334,9 @@ export default function LINEIntegrationPage({ logs = [] }) {
             <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:16 }}>
               {/* How it works */}
               <div className="line-glass">
-                <div style={{ fontSize:14, fontWeight:700, color:'#1a1a2e', marginBottom:14 }}>🔄 วิธีทำงาน</div>
+                <div style={{ fontSize:14, fontWeight:700, color:'#142443', marginBottom:14 }}>🔄 วิธีทำงาน</div>
                 {[
-                  { n:1, t:'ส่งข้อความใน LINE', d:'บอก AI ว่าทำงานอะไรวันนี้', c:'#6C63FF' },
+                  { n:1, t:'ส่งข้อความใน LINE', d:'บอก AI ว่าทำงานอะไรวันนี้', c:'#315CE0' },
                   { n:2, t:'AI วิเคราะห์อัตโนมัติ', d:'จัดหมวดหมู่ สรุป สร้าง tags', c:'#8B5CF6' },
                   { n:3, t:'บันทึกใน StayScape', d:'ขึ้น Dashboard, Calendar, Gallery', c:'#00B900' },
                   { n:4, t:'ดูรายงานบนเว็บ', d:'PDF, PPTX, Analytics ครบ', c:'#F59E0B' },
@@ -344,8 +344,8 @@ export default function LINEIntegrationPage({ logs = [] }) {
                   <div key={i} style={{ display:'flex', gap:12, marginBottom:i<3?12:0, alignItems:'flex-start' }}>
                     <div style={{ width:28, height:28, borderRadius:8, background:s.c+'18', border:'1px solid '+s.c+'30', display:'flex', alignItems:'center', justifyContent:'center', fontSize:12, fontWeight:800, color:s.c, flexShrink:0 }}>{s.n}</div>
                     <div>
-                      <div style={{ fontSize:13, fontWeight:600, color:'#1a1a2e' }}>{s.t}</div>
-                      <div style={{ fontSize:11, color:'#9ca3af', marginTop:2 }}>{s.d}</div>
+                      <div style={{ fontSize:13, fontWeight:600, color:'#142443' }}>{s.t}</div>
+                      <div style={{ fontSize:11, color:'#6d7e99', marginTop:2 }}>{s.d}</div>
                     </div>
                   </div>
                 ))}
@@ -353,17 +353,17 @@ export default function LINEIntegrationPage({ logs = [] }) {
 
               {/* Recent activity */}
               <div className="line-glass">
-                <div style={{ fontSize:14, fontWeight:700, color:'#1a1a2e', marginBottom:14 }}>📨 กิจกรรมล่าสุด</div>
+                <div style={{ fontSize:14, fontWeight:700, color:'#142443', marginBottom:14 }}>📨 กิจกรรมล่าสุด</div>
                 {messages.slice(0,5).map((msg, i) => {
                   const mType = MSG_TYPES[msg.message_type] || MSG_TYPES.text
                   return (
                     <div key={i} style={{ display:'flex', gap:10, paddingBottom:i<4?10:0, borderBottom:i<4?'1px solid rgba(0,0,0,0.05)':'none', marginBottom:i<4?10:0 }}>
                       <div style={{ width:28, height:28, borderRadius:8, background:mType.bg, display:'flex', alignItems:'center', justifyContent:'center', fontSize:14, flexShrink:0 }}>{mType.icon}</div>
                       <div style={{ flex:1, minWidth:0 }}>
-                        <div style={{ fontSize:12, fontWeight:500, color:'#1a1a2e', overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>
+                        <div style={{ fontSize:12, fontWeight:500, color:'#142443', overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>
                           {msg.content?.slice(0,50)}{msg.content?.length>50?'...':''}
                         </div>
-                        <div style={{ fontSize:10, color:'#9ca3af', marginTop:2, display:'flex', gap:6 }}>
+                        <div style={{ fontSize:10, color:'#6d7e99', marginTop:2, display:'flex', gap:6 }}>
                           <span>{msg.line_user_id}</span>
                           <span>·</span>
                           <span>{fmtTime(msg.created_at)}</span>
@@ -380,12 +380,12 @@ export default function LINEIntegrationPage({ logs = [] }) {
 
             {/* Architecture */}
             <div className="line-glass" style={{ marginTop:16 }}>
-              <div style={{ fontSize:14, fontWeight:700, color:'#1a1a2e', marginBottom:14 }}>🏗️ Architecture</div>
+              <div style={{ fontSize:14, fontWeight:700, color:'#142443', marginBottom:14 }}>🏗️ Architecture</div>
               <div style={{ display:'flex', alignItems:'center', gap:8, flexWrap:'wrap' }}>
                 {[
                   { icon:'📱', label:'LINE OA',         color:'#00B900' },
                   { arrow:true },
-                  { icon:'🔗', label:'Webhook API',     color:'#6C63FF' },
+                  { icon:'🔗', label:'Webhook API',     color:'#315CE0' },
                   { arrow:true },
                   { icon:'🤖', label:'AI Processing',   color:'#8B5CF6' },
                   { arrow:true },
@@ -394,7 +394,7 @@ export default function LINEIntegrationPage({ logs = [] }) {
                   { icon:'🖥️', label:'StayScape Web',  color:'#F59E0B' },
                 ].map((item, i) => (
                   item.arrow
-                    ? <div key={i} style={{ fontSize:18, color:'#9ca3af', margin:'0 4px' }}>→</div>
+                    ? <div key={i} style={{ fontSize:18, color:'#6d7e99', margin:'0 4px' }}>→</div>
                     : <div key={i} style={{ display:'flex', flexDirection:'column', alignItems:'center', gap:6 }}>
                         <div style={{ width:44, height:44, borderRadius:12, background:item.color+'15', border:'1px solid '+item.color+'30', display:'flex', alignItems:'center', justifyContent:'center', fontSize:20 }}>{item.icon}</div>
                         <span style={{ fontSize:11, fontWeight:600, color:item.color }}>{item.label}</span>
@@ -412,10 +412,10 @@ export default function LINEIntegrationPage({ logs = [] }) {
         {tab === 'messages' && (
           <div style={{ animation:'line-fade .3s ease' }}>
             <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:14 }}>
-              <div style={{ fontSize:14, fontWeight:600, color:'#1a1a2e' }}>{messages.length} ข้อความ</div>
+              <div style={{ fontSize:14, fontWeight:600, color:'#142443' }}>{messages.length} ข้อความ</div>
               <div style={{ display:'flex', gap:5 }}>
                 {['all','text','image','audio'].map(f => (
-                  <button key={f} style={{ padding:'5px 12px', borderRadius:20, border:'1px solid rgba(200,210,240,0.5)', background:'rgba(255,255,255,0.55)', color:'#9ca3af', fontSize:11, cursor:'pointer', fontFamily:'inherit' }}>{f}</button>
+                  <button key={f} style={{ padding:'5px 12px', borderRadius:20, border:'1px solid #dce6f3', background:'#ffffff', color:'#6d7e99', fontSize:11, cursor:'pointer', fontFamily:'inherit' }}>{f}</button>
                 ))}
               </div>
             </div>
@@ -429,16 +429,16 @@ export default function LINEIntegrationPage({ logs = [] }) {
                     <div style={{ width:34, height:34, borderRadius:10, background:mType.bg, display:'flex', alignItems:'center', justifyContent:'center', fontSize:16, flexShrink:0 }}>{mType.icon}</div>
                     <div style={{ flex:1, minWidth:0 }}>
                       <div style={{ display:'flex', alignItems:'center', gap:8, marginBottom:4, flexWrap:'wrap' }}>
-                        <span style={{ fontSize:12, fontWeight:700, color:'#1a1a2e' }}>{msg.line_user_id}</span>
+                        <span style={{ fontSize:12, fontWeight:700, color:'#142443' }}>{msg.line_user_id}</span>
                         <span style={{ background:mType.bg, color:mType.color, fontSize:10, fontWeight:600, padding:'1px 7px', borderRadius:20 }}>{msg.message_type}</span>
-                        <span style={{ fontSize:11, color:'#9ca3af', marginLeft:'auto' }}>{fmtTime(msg.created_at)}</span>
+                        <span style={{ fontSize:11, color:'#6d7e99', marginLeft:'auto' }}>{fmtTime(msg.created_at)}</span>
                       </div>
-                      <div style={{ fontSize:13, color:'#4a5568', marginBottom:6, lineHeight:1.5 }}>
+                      <div style={{ fontSize:13, color:'#3b4e6c', marginBottom:6, lineHeight:1.5 }}>
                         {msg.content?.slice(0,120)}{msg.content?.length>120?'...':''}
                       </div>
                       {msg.ai_result && (
                         <div style={{ display:'flex', gap:6, flexWrap:'wrap' }}>
-                          <span style={{ background:'rgba(108,99,255,0.08)', color:'#6C63FF', fontSize:10, fontWeight:600, padding:'2px 8px', borderRadius:20 }}>
+                          <span style={{ background:'rgba(49,92,224,0.08)', color:'#315CE0', fontSize:10, fontWeight:600, padding:'2px 8px', borderRadius:20 }}>
                             {CATS[msg.ai_result.category]||'📌'} {msg.ai_result.category}
                           </span>
                           <span style={{ background:'rgba(0,185,0,0.08)', color:'#00B900', fontSize:10, fontWeight:600, padding:'2px 8px', borderRadius:20 }}>
@@ -463,7 +463,7 @@ export default function LINEIntegrationPage({ logs = [] }) {
         {/* ── COMMANDS ── */}
         {tab === 'commands' && (
           <div style={{ animation:'line-fade .3s ease' }}>
-            <div style={{ fontSize:14, fontWeight:600, color:'#1a1a2e', marginBottom:16 }}>คำสั่งที่รองรับ</div>
+            <div style={{ fontSize:14, fontWeight:600, color:'#142443', marginBottom:16 }}>คำสั่งที่รองรับ</div>
             <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:12, marginBottom:20 }}>
               {[
                 { cmd:'/today',       icon:'📊', desc:'ดูงานวันนี้ทั้งหมด',         example:'พิมพ์ /today' },
@@ -478,15 +478,15 @@ export default function LINEIntegrationPage({ logs = [] }) {
                     <span style={{ fontSize:20 }}>{c.icon}</span>
                     <code style={{ fontSize:13, fontWeight:800, color:'#00B900', background:'rgba(0,185,0,0.1)', padding:'2px 8px', borderRadius:6, fontFamily:'monospace' }}>{c.cmd}</code>
                   </div>
-                  <div style={{ fontSize:13, color:'#1a1a2e', marginBottom:4 }}>{c.desc}</div>
-                  <div style={{ fontSize:11, color:'#9ca3af' }}>{c.example}</div>
+                  <div style={{ fontSize:13, color:'#142443', marginBottom:4 }}>{c.desc}</div>
+                  <div style={{ fontSize:11, color:'#6d7e99' }}>{c.example}</div>
                 </div>
               ))}
             </div>
 
             {/* Natural language */}
             <div className="line-glass">
-              <div style={{ fontSize:14, fontWeight:700, color:'#1a1a2e', marginBottom:14 }}>💬 ส่งข้อความธรรมชาติ (ไม่ต้องใช้คำสั่ง)</div>
+              <div style={{ fontSize:14, fontWeight:700, color:'#142443', marginBottom:14 }}>💬 ส่งข้อความธรรมชาติ (ไม่ต้องใช้คำสั่ง)</div>
               <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:10 }}>
                 {[
                   { input:'วันนี้ออกแบบโปสเตอร์ POS ร้านกาแฟ ใช้เวลา 3 ชม.', out:'🎨 Graphic Design · 3h · #POS #poster' },
@@ -494,8 +494,8 @@ export default function LINEIntegrationPage({ logs = [] }) {
                   { input:'ถ่ายภาพ Product Lifestyle สินค้าใหม่ 40 รูป', out:'📷 Photography · 4h · #product #lifestyle' },
                   { input:'ทำ AI content Facebook 10 ชิ้น', out:'🤖 AI Content · 2h · #Facebook #AI' },
                 ].map((ex,i) => (
-                  <div key={i} style={{ background:'rgba(255,255,255,0.55)', border:'1px solid rgba(200,210,240,0.4)', borderRadius:12, padding:'12px' }}>
-                    <div style={{ fontSize:12, color:'#4a5568', marginBottom:8, lineHeight:1.55 }}>💬 "{ex.input}"</div>
+                  <div key={i} style={{ background:'#ffffff', border:'1px solid #dce6f3', borderRadius:12, padding:'12px' }}>
+                    <div style={{ fontSize:12, color:'#3b4e6c', marginBottom:8, lineHeight:1.55 }}>💬 "{ex.input}"</div>
                     <div style={{ fontSize:11, color:'#00B900', fontWeight:600 }}>→ AI: {ex.out}</div>
                   </div>
                 ))}

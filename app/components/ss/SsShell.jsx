@@ -256,6 +256,10 @@ export default function SsShell({
           <button className="ss-nav-item" onClick={act(() => setCaptureOpen(true))} title="บันทึกด่วน"><Icon name="message-circle" /><span>บันทึกด่วน</span></button>
           {navLink('export', 'download', 'ส่งออกข้อมูล')}
         </nav>
+        <span className="ss-nav-label ss-tools-label">Team</span>
+        <nav className="ss-main-nav" aria-label="ทีม">
+          <a className="ss-nav-item" href="/team" title="Team Workspace"><Icon name="users" /><span>Team Workspace</span></a>
+        </nav>
         <div className="ss-sidebar-bottom">
           <p className="ss-storage-note"><Icon name="hard-drive" /><span>ซิงก์กับบัญชีของคุณ</span></p>
           <button className="ss-user-profile" onClick={() => go('profile')} title="ตั้งค่าโปรไฟล์">

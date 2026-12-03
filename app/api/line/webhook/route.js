@@ -5,6 +5,7 @@
 import { NextResponse, after } from 'next/server'
 import crypto from 'crypto'
 import { createClient } from '@supabase/supabase-js'
+import { handleGroupEvent } from '../../../lib/team/lineGroup'
 
 const LINE_TOKEN    = process.env.LINE_CHANNEL_ACCESS_TOKEN || ''
 const LINE_SECRET   = process.env.LINE_CHANNEL_SECRET || ''
@@ -2036,6 +2037,9 @@ async function handleSession(uid, text, token) {
 // MAIN EVENT PROCESSOR
 // ─────────────────────────────────────────
 async function processEvent(event) {
+  // Group / room chats belong to Team Workspaces — never turn them into
+  // personal tasks. handleGroupEvent returns true for every group event.
+  if (await handleGroupEvent(event)) return
   const uid   = event.source?.userId||'unknown'
   const token = event.replyToken
   const mtype = event.message?.type

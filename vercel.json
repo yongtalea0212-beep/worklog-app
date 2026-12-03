@@ -1,8 +1,28 @@
 {
   "crons": [
-    { "path": "/api/cron/line-digest?type=plan", "schedule": "0 0 * * *" },
-    { "path": "/api/cron/line-digest?type=pending", "schedule": "0 11 * * *" },
-    { "path": "/api/social/analyze", "schedule": "0 2 * * *" },
-    { "path": "/api/social/line-digest", "schedule": "0 1 * * *" }
+    {
+      "path": "/api/cron/line-digest?type=plan",
+      "schedule": "0 0 * * *"
+    },
+    {
+      "path": "/api/cron/line-digest?type=pending",
+      "schedule": "0 11 * * *"
+    },
+    {
+      "path": "/api/social/analyze",
+      "schedule": "0 2 * * *"
+    },
+    {
+      "path": "/api/social/line-digest",
+      "schedule": "0 1 * * *"
+    },
+    {
+      "path": "/api/cron/team?type=morning",
+      "schedule": "30 0 * * *"
+    },
+    {
+      "path": "/api/cron/team?type=evening",
+      "schedule": "30 11 * * *"
+    }
   ]
 }

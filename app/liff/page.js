@@ -1,5 +1,6 @@
 'use client'
 import { useEffect, useState } from 'react'
+import { nextFromUrl, rememberNext, consumeNext } from '../lib/safeNext'
 
 export default function LiffPage() {
   const [status, setStatus] = useState('init')
@@ -7,6 +8,7 @@ export default function LiffPage() {
   const [error, setError] = useState('')
 
   useEffect(() => {
+    rememberNext(nextFromUrl())
     // Only shortcut if BOTH a cached LINE profile AND a live Supabase session exist
     ;(async () => {
       try {
@@ -18,7 +20,7 @@ export default function LiffPage() {
           if (p?.userId && data?.session) {
             setProfile(p)
             setStatus('success')
-            setTimeout(() => { window.location.href = '/' }, 600)
+            setTimeout(() => { window.location.replace(consumeNext() || '/') }, 600)
             return
           }
         }
@@ -35,6 +37,7 @@ export default function LiffPage() {
 
       const liff = (await import('@line/liff')).default
       await liff.init({ liffId })
+      rememberNext(nextFromUrl()) // LIFF restores ?next= after init
 
       if (!liff.isLoggedIn()) {
         liff.login({ redirectUri: window.location.href })
@@ -66,7 +69,7 @@ export default function LiffPage() {
         const j = await res.json().catch(() => ({}))
         if (!res.ok) throw new Error(j.error || 'เข้าสู่ระบบไม่สำเร็จ')
         const { supabase: sb } = await import('../lib/supabase')
-        const { data, error } = await sb.auth.verifyOtp({ token_hash: j.token_hash, type: 'magiclink' })
+        const { data, error } = await sb.auth.setSession({ access_token: j.access_token, refresh_token: j.refresh_token })
         if (error || !data?.session) throw error || new Error('ไม่สามารถสร้างเซสชันได้ กรุณาลองใหม่')
       } catch (e) {
         console.error('Supabase LINE auth error:', e)
@@ -77,7 +80,9 @@ export default function LiffPage() {
 
       setStatus('success')
       setTimeout(() => {
-        if (liff.isInClient()) liff.closeWindow()
+        const next = consumeNext()
+        if (next) window.location.replace(next) // e.g. back to the team invite
+        else if (liff.isInClient()) liff.closeWindow()
         else window.location.href = '/'
       }, 1200)
 

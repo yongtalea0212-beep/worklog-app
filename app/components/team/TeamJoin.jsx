@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useState } from 'react'
 import { supabase } from '../../lib/supabase'
+import { rememberNext } from '../../lib/safeNext'
 import { api } from './teamClient'
 import { ROLE_TH } from '../../lib/team/constants'
 import './team.css'
@@ -15,8 +16,8 @@ export default function TeamJoin() {
     supabase.auth.getSession().then(async ({ data }) => {
       if (!q) return setState({ phase: 'error', error: 'ลิงก์เชิญไม่ถูกต้อง' })
       if (!data.session) {
-        try { localStorage.setItem('ss-pending-join', window.location.href) } catch {}
-        return setState({ phase: 'login' })
+        const back = rememberNext(window.location.pathname + window.location.search)
+        return setState({ phase: 'login', loginHref: '/login?next=' + encodeURIComponent(back || '/team') })
       }
       try { const r = await api('/join?' + q); setState({ phase: 'ready', team: r.team, role: r.role, body: token ? { token } : { code } }) }
       catch (e) { setState({ phase: 'error', error: e.message }) }
@@ -24,7 +25,7 @@ export default function TeamJoin() {
   }, [])
   async function join() {
     setBusy(true)
-    try { const r = await api('/join', { method: 'POST', body: state.body }); try { localStorage.removeItem('ss-pending-join') } catch {} ; window.location.assign(`/team?team=${r.team_id}`) }
+    try { const r = await api('/join', { method: 'POST', body: state.body }); window.location.assign(`/team?team=${r.team_id}`) }
     catch (e) { setState((s) => ({ ...s, error: e.message })) } finally { setBusy(false) }
   }
   return (
@@ -32,7 +33,7 @@ export default function TeamJoin() {
       <div className="tm-card" style={{ maxWidth: 440, width: '100%', textAlign: 'center' }}>
         <img src="/stayscape/mascot-wave.webp" alt="" style={{ width: 120 }} />
         {state.phase === 'loading' && <p className="tm-muted">กำลังตรวจสอบลิงก์…</p>}
-        {state.phase === 'login' && (<><h1 style={{ fontSize: 22 }}>คุณได้รับเชิญเข้าทีม</h1><p className="tm-muted">เข้าสู่ระบบก่อน แล้วเปิดลิงก์นี้อีกครั้ง</p><a className="tm-btn tm-primary" href="/login">เข้าสู่ระบบ</a></>)}
+        {state.phase === 'login' && (<><h1 style={{ fontSize: 22 }}>คุณได้รับเชิญเข้าทีม</h1><p className="tm-muted">เข้าสู่ระบบก่อน แล้วระบบจะพากลับมาที่คำเชิญนี้อัตโนมัติ</p><a className="tm-btn tm-primary" href={state.loginHref}>เข้าสู่ระบบ</a></>)}
         {state.phase === 'error' && (<><h1 style={{ fontSize: 22 }}>เข้าร่วมไม่ได้</h1><div className="tm-err-box">{state.error}</div><p><a className="tm-link" href="/team">ไปที่ Team Workspace</a></p></>)}
         {state.phase === 'ready' && (
           <>

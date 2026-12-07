@@ -37,23 +37,64 @@ test('rejected / foreign / expired / malformed tokens are refused', async () => 
   await assert.rejects(verifyLineIdToken(undefined), { status: 400 })
 })
 
-test('session issue: one-time token, random password, trusted app_metadata', async () => {
-  const calls = []
+// Mock that behaves like Supabase Auth: a password change / confirmation
+// invalidates one-time tokens issued before it; tokens are single-use.
+function fakeAuth({ failFirstVerify = false } = {}) {
+  const st = { users: new Map(), valid: new Set(), seq: 0, calls: [], verifies: 0 }
   const admin = { auth: { admin: {
-    generateLink: async (p) => { calls.push(['link', p]); return { data: { user: { id: 'u1', app_metadata: { provider: 'email' }, user_metadata: { line_user_id: 'Uevil' } }, properties: { hashed_token: 'hash123' } }, error: null } },
-    updateUserById: async (id, p) => { calls.push(['update', id, p]); return { data: {}, error: null } },
+    generateLink: async ({ type, email }) => {
+      st.calls.push('link')
+      let u = [...st.users.values()].find((x) => x.email === email)
+      if (!u) { u = { id: 'u' + st.users.size, email, app_metadata: { provider: 'email' }, user_metadata: { line_user_id: 'Uevil' } }; st.users.set(u.id, u) }
+      const tok = 'tok' + ++st.seq; st.valid.add(tok)
+      return { data: { user: { ...u }, properties: { hashed_token: tok } }, error: null }
+    },
+    updateUserById: async (id, p) => {
+      st.calls.push('update'); st.lastUpdate = p
+      Object.assign(st.users.get(id), { app_metadata: p.app_metadata, user_metadata: p.user_metadata })
+      st.valid.clear() // password change kills pending tokens
+      return { data: {}, error: null }
+    },
   } } }
-  const out = await issueLineSession(admin, { userId: UID, name: 'Fon', picture: '' })
-  assert.deepEqual(out, { email: lineEmail(UID), token_hash: 'hash123' })
-  assert.deepEqual(calls[0], ['link', { type: 'magiclink', email: lineEmail(UID) }])
-  const upd = calls[1][2]
-  assert.equal(upd.app_metadata.line_user_id, UID)
-  assert.equal(upd.user_metadata.line_user_id, UID, 'spoofed metadata overwritten')
-  assert.ok(upd.password.length >= 40)
-  const again = []
-  admin.auth.admin.updateUserById = async (id, p) => { again.push(p.password); return { data: {}, error: null } }
-  await issueLineSession(admin, { userId: UID, name: '', picture: '' })
-  assert.notEqual(again[0], upd.password, 'password is random each time, never derived')
+  const anon = { auth: {
+    verifyOtp: async ({ token_hash, type }) => {
+      st.calls.push('verify'); st.verifies++
+      assert.equal(type, 'magiclink')
+      if (failFirstVerify && st.verifies === 1) { st.valid.delete(token_hash); return { data: {}, error: { message: 'Email link is invalid or has expired' } } }
+      if (!st.valid.has(token_hash)) return { data: {}, error: { message: 'Email link is invalid or has expired' } }
+      st.valid.delete(token_hash)
+      return { data: { session: { access_token: 'at-' + token_hash, refresh_token: 'rt-' + token_hash } }, error: null }
+    },
+  } }
+  return { admin, anon, st }
+}
+
+test('session issue: token is minted AFTER the account update and redeemed server-side', async () => {
+  const { admin, anon, st } = fakeAuth()
+  const out = await issueLineSession(admin, anon, { userId: UID, name: 'Fon', picture: '' })
+  assert.deepEqual(st.calls, ['link', 'update', 'link', 'verify'])
+  assert.ok(out.access_token && out.refresh_token)
+  assert.equal(st.lastUpdate.app_metadata.line_user_id, UID)
+  assert.equal(st.lastUpdate.user_metadata.line_user_id, UID, 'spoofed metadata overwritten')
+  assert.ok(st.lastUpdate.password.length >= 40)
+  // second login (existing account) works too, with a new random password
+  const prev = st.lastUpdate.password
+  const again = await issueLineSession(admin, anon, { userId: UID, name: 'Fon', picture: '' })
+  assert.ok(again.access_token)
+  assert.notEqual(st.lastUpdate.password, prev, 'password is random each time, never derived')
+})
+
+test('session issue: retries once with a fresh token if redeeming fails', async () => {
+  const { admin, anon, st } = fakeAuth({ failFirstVerify: true })
+  const out = await issueLineSession(admin, anon, { userId: UID, name: '', picture: '' })
+  assert.ok(out.access_token)
+  assert.deepEqual(st.calls, ['link', 'update', 'link', 'verify', 'link', 'verify'])
+})
+
+test('safeNext only allows same-site paths', async () => {
+  const { safeNext } = await import('../../app/lib/safeNext.js')
+  assert.equal(safeNext('/team/join?token=abc'), '/team/join?token=abc')
+  for (const bad of ['https://evil.com', '//evil.com', '/\\evil.com', 'javascript:alert(1)', '/a b', null, 'x'.repeat(600)]) assert.equal(safeNext(bad), null, String(bad))
 })
 
 test('trustedLineId ignores user-editable metadata', () => {

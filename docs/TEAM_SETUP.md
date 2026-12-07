@@ -38,3 +38,10 @@
 
 ## 7. ทดสอบ
 `npm run test:team` — 19 integration tests (สิทธิ์, แยกทีม, LINE group, AI tool loop, billing, read-only, Flex)
+
+## 8. LINE Login (แก้ช่องโหว่ — ทำตามลำดับ)
+1. Deploy โค้ดใหม่ก่อน (หน้า `/liff` ส่ง ID token ไปตรวจที่ `/api/auth/line`)
+2. ตรวจว่า LIFF app เปิด scope **openid** (LINE Developers → LIFF → Scope)
+3. ถ้า LIFF อยู่คนละ channel กับ LINE Login ให้ตั้ง `LINE_LOGIN_CHANNEL_ID` (ปกติไม่ต้อง — ใช้เลขหน้า LIFF ID)
+4. ต้องมี `SUPABASE_SERVICE_ROLE_KEY`
+5. แล้วค่อยรัน `supabase/migrations/0006_line_login_hardening.sql` — เปลี่ยนรหัสผ่านเดิมที่เดาได้ของบัญชี LINE ทั้งหมดเป็นค่าสุ่ม และเพิกถอน refresh token เดิม (ผู้ใช้ LINE ต้องเข้าผ่าน LINE ใหม่ 1 ครั้ง ข้อมูลไม่หาย)

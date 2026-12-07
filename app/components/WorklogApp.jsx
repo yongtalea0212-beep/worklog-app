@@ -1,5 +1,6 @@
 "use client"
 import { supabase } from '../lib/supabase'
+import { trustedLineId } from '../lib/lineIdentity'
 import GalleryPageFull from './GalleryPage'
 import { useState, useEffect, useRef } from "react"
 import { downloadReportPDF } from './ReportPDF'
@@ -1886,7 +1887,7 @@ function PortfolioView({logs, profile, embedded}){
 
 function PortfolioPage({logs, user}){
   const meta=user?.user_metadata||{}
-  const lineId=meta.line_user_id
+  const lineId=trustedLineId(user)
   const [edit,setEdit]=useState(false)
   const [copied,setCopied]=useState(false)
   const [form,setForm]=useState({
@@ -2059,7 +2060,7 @@ export default function App(){
       const sess=(await supabase.auth.getSession().catch(()=>({data:{}}))).data?.session
       const authUser=sess?.user
       const uid=authUser?.id
-      const lineId=authUser?.user_metadata?.line_user_id
+      const lineId=trustedLineId(authUser)
       // Offline-queued (not-yet-synced) inserts, shown optimistically.
       const pending=readOfflineQueue().filter(i=>i.op==='insert').map(i=>rowToLog({...i.payload,id:i.tempId,_pending:true}))
       if(!uid){setLogs(SAMPLE);return}
@@ -2179,7 +2180,7 @@ export default function App(){
   const sess=(await supabase.auth.getSession().catch(()=>({data:{}}))).data?.session
   const authUser=sess?.user
   const uid=authUser?.id
-  const lineId=authUser?.user_metadata?.line_user_id
+  const lineId=trustedLineId(authUser)
   const d = {
     user_id:     uid,
     line_user_id: lineId || null,
@@ -2378,7 +2379,7 @@ export default function App(){
         const au=(await supabase.auth.getUser()).data?.user
         const d = {
           user_id: au?.id,
-          line_user_id: au?.user_metadata?.line_user_id || null,
+          line_user_id: trustedLineId(au),
           title: data.title, description: data.description,
           ai_summary: data.aiSummary || '',
           category: data.category, hours_spent: data.hours,
@@ -2428,14 +2429,14 @@ export default function App(){
           <div style={{width:44,height:44,borderRadius:12,background:"rgba(6,199,85,0.1)",display:"flex",alignItems:"center",justifyContent:"center",fontSize:22}}>💬</div>
           <div style={{flex:1}}>
             <div style={{fontSize:14,fontWeight:600,color:"var(--text)"}}>
-              {user?.user_metadata?.line_user_id?"เชื่อมต่อแล้ว":"ยังไม่ได้เชื่อมต่อ"}
+              {trustedLineId(user)?"เชื่อมต่อแล้ว":"ยังไม่ได้เชื่อมต่อ"}
             </div>
             <div style={{fontSize:12,color:"var(--text3)"}}>
               {user?.user_metadata?.line_display_name||"เข้าสู่ระบบผ่าน LINE เพื่อรับการแจ้งเตือน"}
             </div>
           </div>
-          <div style={{fontSize:12,fontWeight:700,color:user?.user_metadata?.line_user_id?"#06B6D4":"#6d7e99"}}>
-            {user?.user_metadata?.line_user_id?"✓":"—"}
+          <div style={{fontSize:12,fontWeight:700,color:trustedLineId(user)?"#06B6D4":"#6d7e99"}}>
+            {trustedLineId(user)?"✓":"—"}
           </div>
         </div>
       </div>

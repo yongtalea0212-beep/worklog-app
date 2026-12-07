@@ -61,7 +61,7 @@ export async function requireUser(request) {
     email: u.email || null,
     // LINE identity comes from the account e-mail created by LIFF login, not
     // from user_metadata (which any signed-in user can edit themselves).
-    lineUserId: lineIdFromEmail(u.email),
+    lineUserId: (typeof u.app_metadata?.line_user_id === 'string' && /^U[0-9a-f]{32}$/.test(u.app_metadata.line_user_id) ? u.app_metadata.line_user_id : null) || lineIdFromEmail(u.email),
     name: u.user_metadata?.full_name || u.user_metadata?.name || u.user_metadata?.display_name || (u.email ? u.email.split('@')[0] : 'สมาชิก'),
     avatar: u.user_metadata?.avatar_url || u.user_metadata?.picture || null,
   }

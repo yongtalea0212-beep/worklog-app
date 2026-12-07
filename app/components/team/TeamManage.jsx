@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import QRCode from 'qrcode'
 import Icon from '../ss/Icon'
 import { supabase } from '../../lib/supabase'
+import { trustedLineId } from '../../lib/lineIdentity'
 import { api, nameOf, fmtDate, fmtDateTime, timeAgo, WORK_STATUS } from './teamClient'
 import { Avatar } from './TeamTasks'
 import { ROLE_TH } from '../../lib/team/constants'
@@ -339,9 +340,9 @@ export function SettingsView({ ctx, refresh, authUser }) {
   const save = async (body, ok) => { try { await api(`/${teamId}`, { method: 'PATCH', body }); toast(ok); refresh() } catch (e) { toast(e.message, true) } }
 
   async function loadPersonal() {
-    const meta = authUser?.user_metadata || {}
+    const lineId = trustedLineId(authUser)
     let q = supabase.from('work_logs').select('id,title,status,date,due_date').order('date', { ascending: false }).limit(60)
-    q = meta.line_user_id ? q.eq('line_user_id', meta.line_user_id) : q.eq('user_id', authUser.id)
+    q = lineId ? q.eq('line_user_id', lineId) : q.eq('user_id', authUser.id)
     const { data, error } = await q
     if (error) toast('โหลดงานส่วนตัวไม่สำเร็จ', true)
     setPersonal(data || [])

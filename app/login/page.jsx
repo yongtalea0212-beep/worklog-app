@@ -1,6 +1,7 @@
 'use client'
 // app/login/page.js
 import { useState, useEffect } from 'react'
+import { nextFromUrl, rememberNext, consumeNext } from '../lib/safeNext'
 import { supabase } from '../lib/supabase'
 import { useRouter } from 'next/navigation'
 
@@ -18,8 +19,10 @@ export default function LoginPage() {
 
   // Redirect if already logged in
   useEffect(() => {
+    // Remember where to return (e.g. a team invite) for every login method.
+    rememberNext(nextFromUrl())
     supabase.auth.getSession().then(({ data }) => {
-      if (data.session) router.replace('/')
+      if (data.session) router.replace(consumeNext() || '/')
     })
     // Detect embedded / in-app browsers (LINE, FB, IG) where Google OAuth fails
     try {
@@ -35,7 +38,7 @@ export default function LoginPage() {
       if (mode === 'login') {
         const { error } = await supabase.auth.signInWithPassword({ email, password })
         if (error) throw error
-        router.replace('/')
+        router.replace(consumeNext() || '/')
       } else if (mode === 'signup') {
         const { error } = await supabase.auth.signUp({
           email, password,
@@ -84,7 +87,8 @@ export default function LoginPage() {
     // LINE LIFF flow — redirect to LIFF page first
     const liffId = process.env.NEXT_PUBLIC_LIFF_ID
     if (liffId) {
-      window.location.href = `https://liff.line.me/${liffId}`
+      const next = nextFromUrl()
+      window.location.href = `https://liff.line.me/${liffId}` + (next ? `?next=${encodeURIComponent(next)}` : '')
     } else {
       setError('LIFF ID ยังไม่ได้ตั้งค่า กรุณาติดต่อผู้ดูแลระบบ')
     }

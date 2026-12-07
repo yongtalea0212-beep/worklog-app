@@ -1,6 +1,7 @@
 "use client"
 import { supabase } from '../lib/supabase'
 import { trustedLineId } from '../lib/lineIdentity'
+import { consumeNext } from '../lib/safeNext'
 import GalleryPageFull from './GalleryPage'
 import { useState, useEffect, useRef } from "react"
 import { downloadReportPDF } from './ReportPDF'
@@ -1997,6 +1998,8 @@ export default function App(){
     // Step 1: get current session immediately
     supabase.auth.getSession().then(({ data }) => {
       if (!mounted) return
+      // Signed in after following a link (e.g. a team invite)? Go back there.
+      if (data?.session) { const next = consumeNext(); if (next && next !== '/') { window.location.replace(next); return } }
       setUser(data?.session?.user || null)
       setAuthLoading(false)
     }).catch(() => {

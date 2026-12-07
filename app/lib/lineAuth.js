@@ -32,15 +32,24 @@ export async function verifyLineIdToken(idToken, { fetchImpl = fetch } = {}) {
 
 /**
  * Find-or-create the Supabase account for a verified LINE user and return a
- * one-time token the browser exchanges for a session (verifyOtp).
- * Also replaces any old password with a random one, so the previous
- * client-derived passwords stop working.
+ * ready session.
+ *
+ * Order matters: changing the password / confirming the e-mail makes Supabase
+ * discard any one-time token issued before it. So we (1) make sure the
+ * account exists, (2) update it, (3) issue a fresh token, (4) redeem it here
+ * on the server — retrying once with a new token — and hand the browser a
+ * session it only has to install.
  */
-export async function issueLineSession(admin, line) {
+export async function issueLineSession(admin, anon, line) {
   const email = lineEmail(line.userId)
-  const { data, error } = await admin.auth.admin.generateLink({ type: 'magiclink', email })
-  if (error || !data?.user || !data?.properties?.hashed_token) throw Object.assign(new Error('could not issue session'), { status: 500, cause: error })
-  const user = data.user
+  const fail = (msg, cause) => Object.assign(new Error(msg), { status: 500, cause })
+
+  // 1. ensure the account exists (generateLink creates it if missing)
+  const first = await admin.auth.admin.generateLink({ type: 'magiclink', email })
+  if (first.error || !first.data?.user) throw fail('could not find or create account', first.error)
+  const user = first.data.user
+
+  // 2. random password (old derivable ones stop working) + trusted LINE id
   const { error: e2 } = await admin.auth.admin.updateUserById(user.id, {
     password: crypto.randomBytes(32).toString('base64url'),
     email_confirm: true,
@@ -48,6 +57,19 @@ export async function issueLineSession(admin, line) {
     app_metadata: { ...(user.app_metadata || {}), provider: 'line', line_user_id: line.userId },
     user_metadata: { ...(user.user_metadata || {}), line_user_id: line.userId, line_display_name: line.name, line_picture_url: line.picture, provider: 'line' },
   })
-  if (e2) throw Object.assign(new Error('could not update account'), { status: 500, cause: e2 })
-  return { email, token_hash: data.properties.hashed_token }
+  if (e2) throw fail('could not update account', e2)
+
+  // 3 + 4. fresh token after the update, redeemed server-side
+  let lastErr = null
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const link = await admin.auth.admin.generateLink({ type: 'magiclink', email })
+    const hash = link.data?.properties?.hashed_token
+    if (link.error || !hash) { lastErr = link.error; continue }
+    const { data, error } = await anon.auth.verifyOtp({ token_hash: hash, type: 'magiclink' })
+    if (!error && data?.session?.access_token && data?.session?.refresh_token) {
+      return { access_token: data.session.access_token, refresh_token: data.session.refresh_token }
+    }
+    lastErr = error
+  }
+  throw fail('could not start session', lastErr)
 }

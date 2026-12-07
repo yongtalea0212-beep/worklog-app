@@ -10,7 +10,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test:team": "node --experimental-test-module-mocks --import ./tests/team/register.mjs --test tests/team/team.test.mjs"
+    "test:team": "node --experimental-test-module-mocks --import ./tests/team/register.mjs --test tests/team/team.test.mjs tests/team/lineAuth.test.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.16.0",

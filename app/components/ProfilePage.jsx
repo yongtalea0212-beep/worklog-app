@@ -1,5 +1,6 @@
 'use client'
 import { useState, useEffect, useMemo, useRef, memo } from 'react'
+import { trustedLineId } from '../lib/lineIdentity'
 import { supabase } from '../lib/supabase'
 
 // ─── Helpers ───────────────────────────────────────────────────────────────
@@ -143,7 +144,7 @@ const ProfilePage = memo(function ProfilePage({ user, logs, onLogout, onNavigate
     || 'User'
 
   const provider = user?.app_metadata?.provider === 'google' ? 'Google'
-    : user?.user_metadata?.line_user_id ? 'LINE'
+    : trustedLineId(user) ? 'LINE'
     : 'Email'
 
   const avatarUrl = !avatarError && (
@@ -353,7 +354,7 @@ const ProfilePage = memo(function ProfilePage({ user, logs, onLogout, onNavigate
         {displayName}
       </div>
       <div style={{ fontSize: 13, color: 'var(--text3, #6d7e99)', marginBottom: 12 }}>
-        {user?.email || user?.user_metadata?.line_user_id || '-'}
+        {user?.email || trustedLineId(user) || '-'}
       </div>
 
       {/* Provider badge */}

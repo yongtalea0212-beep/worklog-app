@@ -92,7 +92,7 @@ function CaptureBody({ onClose, catIds, getCat, onReview }) {
             <h3>วันนี้ทำอะไรไปบ้าง?</h3>
             <p>พิมพ์ชื่องาน เวลา และวันที่<br />แล้วตรวจรายละเอียดก่อนบันทึก</p>
           </div>
-          <img src="/stayscape/mascot-phone.webp" alt="มาสคอต StayScape ถือโทรศัพท์" />
+          <img src="/mascot/v3/capture.webp" alt="มาสคอต StayScape บันทึกงานด่วน" />
         </div>
         <div className="ss-assistant-examples">
           {examples.map(ex => (

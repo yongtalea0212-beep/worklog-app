@@ -156,16 +156,11 @@ Vercel จะส่งค่านี้ให้ cron อัตโนมัต�
 
 ---
 
-## ขั้นที่ 11 — รูปมาสคอตที่ยังขาด (ไม่บังคับ)
-มีแล้ว: ทักทาย, ทำงาน, ครุ่นคิด/เตือน, ฉลอง · ยังขาด: **panic (ตกใจ), sleepy (ง่วง), party (ปาร์ตี้), birthday (วันเกิด)** — ระหว่างนี้ใช้ท่าใกล้เคียงแทน
-1. เตรียม PNG พื้นหลังโปร่งใส ขนาด ~360×360 px ต่อท่า
-2. วางไฟล์ไว้ใน `public/stayscape/flex/` (เช่น `mascot-panic.png`) แล้ว deploy
-3. Supabase SQL Editor รัน (ตัวอย่างท่า panic):
-   ```sql
-   update public.mascot_assets set image_url = '/stayscape/flex/mascot-panic.png', available = true where state = 'panic';
-   ```
-
----
+## ขั้นที่ 11 — มาสคอต (ครบแล้ว)
+ใช้ชุดมาสคอตหน้าตรง 12 ท่าจาก `StayScape-Front-Collection/` แล้ว — ไฟล์ที่ใช้จริงอยู่ที่ `public/mascot/v3/` (PNG สำหรับ LINE, WebP สำหรับเว็บ)
+- เปลี่ยน/เพิ่มท่า: แทนไฟล์ชื่อเดิมใน `public/mascot/v3/` แล้ว deploy
+- ถ้าต้องการให้ LINE โหลดรูปใหม่แน่นอน ให้เปลี่ยน `MASCOT_VERSION` ใน `app/lib/flex/kit.js` และโฟลเดอร์เป็น `v4`
+- ท่าไหนใช้กับการ์ดแบบไหน กำหนดที่ `MOMENT` ใน `app/lib/flex/kit.js`
 
 ## แก้ปัญหาที่พบบ่อย
 | อาการ | สาเหตุ / วิธีแก้ |

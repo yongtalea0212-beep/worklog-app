@@ -52,7 +52,7 @@ function Welcome({ list, onCreated, toast }) {
   return (
     <div className="tm-welcome">
       <div className="tm-card tm-welcome-hero">
-        <img src="/stayscape/mascot-wave.webp" alt="" />
+        <img src="/mascot/v3/add-task.webp" alt="" />
         <div><h1>ทำงานเป็นทีมกับ Stay</h1><p className="tm-muted" style={{ fontSize: 15 }}>สร้างทีม มอบหมายงาน ติดตามความคืบหน้า และสั่งงานผ่าน LINE Group ได้ในที่เดียว — งานส่วนตัวของคุณยังแยกอยู่ใน Personal Workspace เหมือนเดิม</p></div>
       </div>
       {err && <div className="tm-err-box">{err}</div>}
@@ -156,7 +156,7 @@ export default function TeamApp() {
     return (
       <div className="tm-root" style={{ display: 'grid', placeItems: 'center', padding: 16 }}>
         <div className="tm-card" style={{ maxWidth: 420, textAlign: 'center' }}>
-          <img src="/stayscape/mascot-wave.webp" alt="" style={{ width: 120 }} />
+          <img src="/mascot/v3/capture.webp" alt="" style={{ width: 120 }} />
           <h1 style={{ fontSize: 22, margin: '6px 0' }}>Team Workspace</h1>
           <p className="tm-muted">เข้าสู่ระบบก่อนเพื่อใช้งานทีม</p>
           <a className="tm-btn tm-primary" href="/login">เข้าสู่ระบบ</a>

@@ -4,16 +4,18 @@
 //   18:00 Asia/Bangkok (11:00 UTC) → ?type=pending  (incomplete summary)
 // Only sends when there's meaningful content (no spam).
 import { createClient } from '@supabase/supabase-js'
+import { restyleAll } from '../../../lib/flex/restyle'
+import { mascot } from '../../../lib/flex/kit'
 
 const LINE_TOKEN   = process.env.LINE_CHANNEL_ACCESS_TOKEN || ''
 const ANTHROPIC_KEY = process.env.ANTHROPIC_API_KEY || ''
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL || ''
 const SUPABASE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || ''
 const APP_URL      = process.env.NEXT_PUBLIC_APP_URL || 'https://worklog-app-virid.vercel.app'
-const MASCOT_FACE  = APP_URL + '/mascot-s-neutral.png?v=1'  // new StayScape hood mascot
-const MASCOT_HAPPY = APP_URL + '/mascot-s-happy.png?v=1'
-const MASCOT_ALERT = APP_URL + '/mascot-alert.png?v=2'
-const MASCOT_HERO  = APP_URL + '/mascot-hero.png?v=2'
+const MASCOT_FACE  = mascot('today')
+const MASCOT_HAPPY = mascot('done')
+const MASCOT_ALERT = mascot('reminder')
+const MASCOT_HERO  = mascot('calendar')
 const CRON_SECRET  = process.env.CRON_SECRET || ''
 
 // Fallbacks keep `next build` page-data collection from throwing when env is
@@ -42,7 +44,7 @@ async function pushLINE(to, messages) {
     await fetch('https://api.line.me/v2/bot/message/push', {
       method:'POST',
       headers:{ 'Content-Type':'application/json', Authorization:`Bearer ${LINE_TOKEN}` },
-      body: JSON.stringify({ to, messages }),
+      body: JSON.stringify({ to, messages: restyleAll(messages) }),
     })
   } catch (e) { console.error('[CRON push]', e?.message || e) }
 }
@@ -125,7 +127,7 @@ function mondayCard(pending) {
     ? `ยกมาจากก่อนหน้า ${pending} งานที่ยังไม่เสร็จ`
     : 'เริ่มต้นสัปดาห์ใหม่แบบเคลียร์ ✨'
   return {
-    type:'flex', altText:'🌟 สวัสดีเช้าวันจันทร์ — อย่าลืมลิสต์งานสัปดาห์นี้',
+    type:'flex', _hint:{ moment:'calendar', tone:'brand' }, altText:'🌟 สวัสดีเช้าวันจันทร์ — อย่าลืมลิสต์งานสัปดาห์นี้',
     contents:{
       type:'bubble', size:'mega',
       hero:{ type:'image', url:MASCOT_HERO, size:'full', aspectRatio:'20:11', aspectMode:'cover', backgroundColor:'#6C63FF' },
@@ -202,7 +204,7 @@ function weeklyCard(stats, ai) {
     ]
   })
   return {
-    type:'flex', altText:'📈 สรุปผลงานสัปดาห์นี้',
+    type:'flex', _hint:{ moment:'report', tone:'violet' }, altText:'📈 สรุปผลงานสัปดาห์นี้',
     contents:{
       type:'bubble', size:'mega',
       header:{ type:'box', layout:'horizontal', paddingAll:'18px', spacing:'md', backgroundColor:'#6C63FF',

@@ -1,45 +1,28 @@
-// app/lib/team/line.js — LINE Messaging API helpers + mascot Flex cards for
-// team groups. Brand colours follow the StayScape CI used on the web app.
-import { APP_URL, db } from './server'
+// app/lib/team/line.js — LINE Messaging API helpers + team Flex cards.
+// Cards use the shared StayScape Flex kit (app/lib/flex/kit.js): soft
+// gradient header, large 3D mascot pose, clear hierarchy, brand buttons.
+import { APP_URL } from './server'
 import { STATUS_TH, PRIORITY_TH, displayStatus } from './constants'
+import * as K from '../flex/kit'
 
 const LINE_TOKEN = process.env.LINE_CHANNEL_ACCESS_TOKEN || ''
 const LIFF_ID = process.env.NEXT_PUBLIC_LIFF_ID || ''
 export const lineConfigured = () => Boolean(LINE_TOKEN)
 
-export const C = {
-  blue: '#315CE0', blueDeep: '#2448B8', sky: '#EAF1FF', ink: '#142443', sub: '#596D87', muted: '#8A9AB3',
-  line: '#DCE6F3', green: '#12A07A', amber: '#E59A12', red: '#E0475B', violet: '#6B5BDC', white: '#FFFFFF', bg: '#F5F8FD',
-}
-const STATUS_COLOR = { todo: C.sub, in_progress: C.blue, in_review: C.violet, need_revision: C.amber, completed: C.green, overdue: C.red }
+export const C = { ...K.C, blue: K.C.brand, bg: K.C.skySoft }
+const STATUS_COLOR = { todo: C.sub, in_progress: C.brand, in_review: C.violet, need_revision: C.amber, completed: C.green, overdue: C.red }
 const PRIORITY_COLOR = { low: C.muted, normal: C.sub, high: C.amber, urgent: C.red }
 
-// Mascot pose per notification state. PNG (Flex can't show webp).
-const POSE = {
-  welcome: 'mascot-wave', working: 'mascot-phone', thinking: 'mascot-plan', reminder: 'mascot-plan', celebrate: 'mascot-celebrate',
+// Notification state → mascot moment + header tone.
+const STATE = {
+  welcome: ['welcome', 'brand'], working: ['working', 'brand'], thinking: ['thinking', 'violet'], reminder: ['reminder', 'amber'],
+  panic: ['panic', 'red'], celebrate: ['celebrate', 'green'], sleepy: ['break', 'slate'], party: ['party', 'green'], birthday: ['birthday', 'violet'],
+  morning: ['morning', 'brand'], evening: ['evening', 'slate'], weekly: ['weekly', 'violet'], newTask: ['newTask', 'brand'], list: ['list', 'brand'],
 }
-const FALLBACK = { panic: 'reminder', sleepy: 'welcome', party: 'celebrate', birthday: 'celebrate' }
-let assetCache = { at: 0, map: null }
-async function assetMap() {
-  if (assetCache.map && Date.now() - assetCache.at < 300_000) return assetCache.map
-  const { data } = await db().from('mascot_assets').select('state,image_url,available,fallback').then((r) => r, () => ({ data: null }))
-  const map = {}
-  for (const r of data || []) map[r.state] = r
-  assetCache = { at: Date.now(), map }
-  return map
-}
-/** Absolute PNG URL for a mascot state, falling back to the nearest pose. */
-export async function mascotUrl(state) {
-  const map = await assetMap()
-  let s = state, guard = 0
-  while (guard++ < 4) {
-    const row = map[s]
-    if (row?.available && row.image_url) return row.image_url.startsWith('http') ? row.image_url : APP_URL + row.image_url
-    if (!row && POSE[s]) break
-    s = row?.fallback || FALLBACK[s] || 'welcome'
-  }
-  return `${APP_URL}/stayscape/flex/${POSE[s] || POSE.welcome}.png`
-}
+const look = (state) => STATE[state] || [state, 'brand']
+
+/** Absolute mascot image URL for a state (kept for callers/tests). */
+export async function mascotUrl(state) { return K.mascot(look(state)[0]) }
 
 // ── API calls ──────────────────────────────────────────────────────────────
 async function lineApi(path, body, method = 'POST') {
@@ -77,55 +60,17 @@ export function teamWebUrl(teamId, extra = '') {
 }
 
 // ── Flex building blocks ───────────────────────────────────────────────────
-const txt = (text, o = {}) => ({ type: 'text', text: String(text ?? '').slice(0, 2000) || ' ', wrap: true, size: 'sm', color: C.ink, ...o })
-const sep = () => ({ type: 'separator', color: C.line, margin: 'md' })
-export const postbackBtn = (label, data, style = 'secondary', color) => ({
-  type: 'button', style, height: 'sm', ...(color ? { color } : {}),
-  action: { type: 'postback', label: label.slice(0, 20), data, displayText: label },
-})
-export const uriBtn = (label, uri, style = 'link') => ({ type: 'button', style, height: 'sm', action: { type: 'uri', label: label.slice(0, 20), uri } })
-
-const pill = (label, color) => ({
-  type: 'box', layout: 'baseline', flex: 0, cornerRadius: '10px', paddingAll: '4px', paddingStart: '9px', paddingEnd: '9px',
-  backgroundColor: color + '1A', contents: [txt(label, { size: 'xxs', color, weight: 'bold', flex: 0, wrap: false })],
-})
+export const postbackBtn = (label, data, style = 'secondary', color) =>
+  style === 'primary' ? K.primary(label, data, color || C.brand) : style === 'link' ? K.link(label, data) : K.secondary(label, data)
+export const uriBtn = (label, uri, style = 'link') => (style === 'primary' ? K.primary(label, uri) : K.link(label, uri))
 
 /**
- * Generic mascot card: header strip (mascot + headline), body rows, buttons.
- * state: welcome | working | thinking | reminder | panic | celebrate | sleepy | party | birthday
+ * Generic mascot card.
+ * state: welcome | working | thinking | reminder | panic | celebrate | sleepy | party | birthday | morning | evening | weekly
  */
-export async function mascotCard({ state = 'welcome', alt, eyebrow, title, subtitle, rows = [], body = [], buttons = [], accent }) {
-  const img = await mascotUrl(state)
-  const tone = accent || (state === 'panic' ? C.red : state === 'celebrate' || state === 'party' ? C.green : state === 'reminder' ? C.amber : C.blue)
-  return {
-    type: 'flex', altText: (alt || title || 'StayScape Team').slice(0, 380),
-    contents: {
-      type: 'bubble', size: 'mega',
-      header: {
-        type: 'box', layout: 'horizontal', paddingAll: '16px', backgroundColor: C.sky, spacing: 'md',
-        contents: [
-          { type: 'image', url: img, size: '72px', aspectMode: 'fit', aspectRatio: '1:1', flex: 0 },
-          { type: 'box', layout: 'vertical', justifyContent: 'center', contents: [
-            ...(eyebrow ? [txt(eyebrow, { size: 'xxs', color: tone, weight: 'bold' })] : []),
-            txt(title, { size: 'md', weight: 'bold', margin: eyebrow ? 'xs' : 'none' }),
-            ...(subtitle ? [txt(subtitle, { size: 'xs', color: C.sub, margin: 'xs' })] : []),
-          ] },
-        ],
-      },
-      body: {
-        type: 'box', layout: 'vertical', paddingAll: '16px', spacing: 'sm',
-        contents: [
-          ...rows.map(([k, v, color]) => ({ type: 'box', layout: 'baseline', spacing: 'md', contents: [
-            txt(k, { size: 'xs', color: C.muted, flex: 3 }), txt(v, { size: 'sm', color: color || C.ink, flex: 7, weight: color ? 'bold' : 'regular' }),
-          ] })),
-          ...body,
-          ...(rows.length || body.length ? [] : [txt(' ', { size: 'xxs' })]),
-        ],
-      },
-      ...(buttons.length ? { footer: { type: 'box', layout: 'vertical', spacing: 'sm', paddingAll: '12px', contents: buttons } } : {}),
-      styles: { footer: { separator: true, separatorColor: C.line } },
-    },
-  }
+export async function mascotCard({ state = 'welcome', alt, eyebrow, title, subtitle, rows = [], body = [], buttons = [], badge }) {
+  const [moment, tone] = look(state)
+  return K.card({ moment, tone, eyebrow, title, subtitle, badge, rows, body, buttons, alt: alt || title })
 }
 
 export function memberName(members, id) {
@@ -143,42 +88,54 @@ function fmtDate(d) {
 /** Card for a single task with action buttons. */
 export async function taskCard(task, members, { state = 'working', eyebrow = 'งานทีม', title, subtitle, teamId } = {}) {
   const st = task.display_status || displayStatus(task)
+  const [moment, tone] = look(st === 'overdue' && state === 'working' ? 'panic' : state)
   const assignees = (task.assignees || []).filter((a) => a.kind === 'assignee').map((a) => memberName(members, a.member_id))
-  const rows = [
-    ['สถานะ', STATUS_TH[st] || st, STATUS_COLOR[st]],
-    ['ผู้รับผิดชอบ', assignees.length ? assignees.join(', ') : 'ยังไม่มอบหมาย'],
-    ['กำหนดส่ง', task.due_date ? fmtDate(task.due_date) + (task.due_time ? ' ' + task.due_time.slice(0, 5) : '') : 'ไม่ระบุ', st === 'overdue' ? C.red : undefined],
-    ['ความสำคัญ', PRIORITY_TH[task.priority] || task.priority, PRIORITY_COLOR[task.priority]],
+  const checklist = Array.isArray(task.checklist) ? task.checklist : []
+  const body = [
+    K.row('ผู้รับผิดชอบ', assignees.length ? assignees.join(', ') : 'ยังไม่มอบหมาย', undefined, { margin: 'none' }),
+    K.row('กำหนดส่ง', task.due_date ? fmtDate(task.due_date) + (task.due_time ? ' · ' + task.due_time.slice(0, 5) : '') : 'ไม่ระบุ', st === 'overdue' ? C.red : undefined),
+    K.row('ความสำคัญ', PRIORITY_TH[task.priority] || task.priority, PRIORITY_COLOR[task.priority] !== C.sub ? PRIORITY_COLOR[task.priority] : undefined),
   ]
-  if (task.progress) rows.push(['ความคืบหน้า', `${task.progress}%`])
+  if (checklist.length) body.push(K.row('เช็กลิสต์', `${checklist.filter((c) => c.done).length}/${checklist.length} รายการ`))
+  if (task.status !== 'todo' || task.progress) body.push(K.progress(task.progress || 0, STATUS_COLOR[st] || C.brand, 'ความคืบหน้า'))
+
   const id = task.id
   const buttons = []
-  if (task.status === 'todo' || task.status === 'need_revision') buttons.push(postbackBtn('▶ เริ่มทำ', `tt=st&t=${id}&s=in_progress`, 'primary', C.blue))
-  if (task.status === 'in_progress') buttons.push(postbackBtn('📤 ส่งตรวจ', `tt=st&t=${id}&s=in_review`, 'primary', C.violet))
-  if (task.status === 'in_review') buttons.push(postbackBtn('✅ ปิดงาน', `tt=st&t=${id}&s=completed`, 'primary', C.green))
-  if (task.status !== 'completed') buttons.push(postbackBtn('อัปเดตความคืบหน้า', `tt=prog&t=${id}`))
-  buttons.push(uriBtn('ดูรายละเอียด', teamWebUrl(teamId || task.team_id, `&task=${id}`)))
-  return mascotCard({
-    state, eyebrow, title: title || task.title, subtitle: subtitle || (task.description ? task.description.slice(0, 120) : undefined),
-    alt: `${eyebrow}: ${task.title}`, rows, buttons,
-  })
+  if (task.status === 'todo' || task.status === 'need_revision') buttons.push(K.primary('▶ เริ่มทำ', `tt=st&t=${id}&s=in_progress`))
+  if (task.status === 'in_progress') buttons.push(K.primary('📤 ส่งตรวจ', `tt=st&t=${id}&s=in_review`, C.violet))
+  if (task.status === 'in_review') buttons.push(K.primary('✅ ปิดงาน', `tt=st&t=${id}&s=completed`, C.green))
+  const second = []
+  if (task.status !== 'completed') second.push(K.secondary('อัปเดต %', `tt=prog&t=${id}`))
+  second.push(K.secondary('ดูรายละเอียด', teamWebUrl(teamId || task.team_id, `&task=${id}`)))
+  buttons.push(second.length > 1 ? K.buttonRow(...second) : second[0])
+
+  return K.flex(`${eyebrow}: ${task.title}`, K.bubble({
+    tone,
+    header: K.header({ moment, tone, eyebrow, title: title || task.title, subtitle: subtitle || (task.description ? task.description.slice(0, 110) : undefined), badge: [STATUS_TH[st] || st, STATUS_COLOR[st] || C.brand] }),
+    body, footer: buttons,
+  }))
 }
 
-/** List card (my tasks / search results / due today). */
+/** List card (my tasks / search results / due today / reports). */
 export async function taskListCard({ state = 'thinking', title, subtitle, tasks, members, teamId, empty = 'ไม่มีงานในรายการนี้' }) {
-  const body = tasks.length ? tasks.slice(0, 10).flatMap((t, i) => {
+  const [moment, tone] = look(state)
+  const body = tasks.length ? tasks.slice(0, 8).flatMap((t, i) => {
     const st = t.display_status || displayStatus(t)
     const who = (t.assignees || []).filter((a) => a.kind === 'assignee').map((a) => memberName(members, a.member_id)).join(', ')
     return [
-      ...(i ? [sep()] : []),
-      { type: 'box', layout: 'vertical', margin: 'md', spacing: 'xs', action: { type: 'postback', data: `tt=view&t=${t.id}` }, contents: [
-        { type: 'box', layout: 'horizontal', spacing: 'sm', contents: [txt(t.title, { weight: 'bold', flex: 1, maxLines: 2 }), pill(STATUS_TH[st] || st, STATUS_COLOR[st] || C.sub)] },
-        txt(`${who || 'ยังไม่มอบหมาย'} · ${t.due_date ? 'ส่ง ' + fmtDate(t.due_date) : 'ไม่มีกำหนดส่ง'}`, { size: 'xs', color: C.sub }),
-      ] },
+      ...(i ? [K.sep('md')] : []),
+      { type: 'box', layout: 'vertical', margin: i ? 'md' : 'none', spacing: 'xs', action: { type: 'postback', data: `tt=view&t=${t.id}`, label: 'ดูงาน' },
+        contents: [
+          { type: 'box', layout: 'horizontal', spacing: 'sm', contents: [K.text(t.title, { weight: 'bold', flex: 1, maxLines: 2 }), K.pill(STATUS_TH[st] || st, STATUS_COLOR[st] || C.sub)] },
+          K.text(`${who || 'ยังไม่มอบหมาย'} · ${t.due_date ? 'ส่ง ' + fmtDate(t.due_date) : 'ไม่มีกำหนดส่ง'}`, { size: 'xs', color: st === 'overdue' ? C.red : C.sub }),
+        ] },
     ]
-  }) : [txt(empty, { color: C.sub })]
-  if (tasks.length > 10) body.push(txt(`และอีก ${tasks.length - 10} งาน`, { size: 'xs', color: C.muted, margin: 'md' }))
-  return mascotCard({ state, title, subtitle, body, buttons: [uriBtn('เปิด Team Workspace', teamWebUrl(teamId))], alt: title })
+  }) : [K.text(empty, { color: C.sub, align: 'center' })]
+  if (tasks.length > 8) body.push(K.text(`และอีก ${tasks.length - 8} งาน`, { size: 'xs', color: C.muted, margin: 'md', align: 'center' }))
+  return K.flex(title, K.bubble({
+    tone, header: K.header({ moment, tone, title, subtitle }),
+    body, footer: [K.primary('เปิด Team Workspace', teamWebUrl(teamId))],
+  }))
 }
 
 export function quickReply(items) {

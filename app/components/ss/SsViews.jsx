@@ -9,10 +9,18 @@ import {
 } from './ssData'
 
 export const MASCOT_POSES = [
-  { file: 'mascot-wave', label: 'โบกมือทักทาย' },
-  { file: 'mascot-plan', label: 'ชี้รายการงานบนคลิปบอร์ด' },
-  { file: 'mascot-celebrate', label: 'กระโดดฉลอง' },
-  { file: 'mascot-phone', label: 'ถือโทรศัพท์และทำมือโอเค' },
+  { file: 'capture', label: 'บันทึกงานด่วน' },
+  { file: 'add-task', label: 'เพิ่มงานใหม่' },
+  { file: 'search', label: 'ค้นหางาน' },
+  { file: 'time-log', label: 'บันทึกเวลาทำงาน' },
+  { file: 'focus', label: 'โฟกัสงานวันนี้' },
+  { file: 'reminder', label: 'เตือนกำหนดส่ง' },
+  { file: 'done', label: 'ปิดงานสำเร็จ' },
+  { file: 'export', label: 'ส่งออกไฟล์ CSV' },
+  { file: 'break', label: 'พักหลังเคลียร์งาน' },
+  { file: 'categories', label: 'จัดหมวดหมู่งาน' },
+  { file: 'calendar', label: 'วางแผนในปฏิทิน' },
+  { file: 'report', label: 'สรุปชั่วโมงทำงาน' },
 ]
 
 // ── Line chart (same geometry as the reference renderChart) ──
@@ -158,7 +166,7 @@ export function SsDashboard({ logs, user, cats, getCat, onAddTask, onQuickCaptur
           <div className="ss-welcome-card">
             <div className="ss-companion-stage">
               <span className="ss-orbit-light" aria-hidden="true" />
-              <img className="ss-hero-mascot" src={`/stayscape/${pose.file}.webp`} alt={`มาสคอต StayScape ${pose.label}`} fetchPriority="high" decoding="async" />
+              <img className="ss-hero-mascot" src={`/mascot/v3/${pose.file}.webp`} alt={`มาสคอต StayScape ${pose.label}`} fetchPriority="high" decoding="async" />
             </div>
             <div className="ss-welcome-copy">
               <time className="ss-hero-date" dateTime={today}><Icon name="calendar-days" />{heroDate}</time>
@@ -178,7 +186,7 @@ export function SsDashboard({ logs, user, cats, getCat, onAddTask, onQuickCaptur
             <span className="ss-sr-only" role="status">{poseIndex ? `ท่าที่ ${poseIndex + 1} จาก ${MASCOT_POSES.length} · ${pose.label}` : ''}</span>
           </div>
           {/* Preload the other poses so switching never shifts or flashes */}
-          <div hidden>{MASCOT_POSES.map(p => <img key={p.file} src={`/stayscape/${p.file}.webp`} alt="" />)}</div>
+          <div hidden><img src={`/mascot/v3/${MASCOT_POSES[(poseIndex + 1) % MASCOT_POSES.length].file}.webp`} alt="" /></div>
         </section>
 
         <section className="ss-panel ss-focus-panel" aria-labelledby="ss-focus-heading">
@@ -330,7 +338,7 @@ export function SsHub({ logs, cats, onNavigate, onCategories, onQuickCapture, on
           <h1>Workspace Hub</h1>
           <p>จัดการงาน ดูรายงาน และตั้งค่าพื้นที่ทำงานของคุณ</p>
         </div>
-        <img src="/stayscape/mascot-plan.webp" alt="มาสคอต StayScape ชี้รายการงานบนคลิปบอร์ด" />
+        <img src="/mascot/v3/categories.webp" alt="มาสคอต StayScape จัดหมวดหมู่งาน" />
       </section>
       {groups.map(g => (
         <section key={g.title} className="ss-hub-group">
@@ -379,7 +387,7 @@ export function SsReports({ logs, cats, onNavigate, onAiReport, artworkStats }) 
           <h1>รายงานการทำงาน</h1>
           <p>{s.count ? <>สำเร็จแล้ว <strong>{s.done} จาก {s.count} งาน</strong> · บันทึกเวลา <strong>{formatNumber(s.hours)} ชั่วโมง</strong></> : 'ยังไม่มีงานที่บันทึกในเดือนนี้'}</p>
         </div>
-        <img src="/stayscape/mascot-celebrate.webp" alt="มาสคอต StayScape กระโดดฉลอง" />
+        <img src="/mascot/v3/report.webp" alt="มาสคอต StayScape สรุปชั่วโมงทำงาน" />
       </section>
       <div className="ss-reports-grid">
         <section className="ss-panel ss-activity-panel">

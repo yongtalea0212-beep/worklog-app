@@ -52,7 +52,7 @@ export function OverviewView({ ctx, tasks, openTask, go }) {
             <div><small>ความสำเร็จ</small><strong>🏅 {detail.achievements.length}</strong><small>ปลดล็อกแล้ว</small></div>
           </div>
         </div>
-        <img src="/stayscape/mascot-celebrate.webp" alt="" />
+        <img src="/mascot/v3/report.webp" alt="" />
       </section>
 
       <div className="tm-stats">
@@ -205,7 +205,7 @@ export function AchievementsView({ ctx, tasks }) {
         <div><span className="tm-eyebrow">Team Level</span><h2>Lv.{t.level} · {t.xp} XP</h2>
           <p>อีก {Math.max(0, lp.next - t.xp)} XP จะขึ้นเลเวล {t.level + 1} · สตรีค {t.streak_days} วัน</p>
           <div className="tm-bar" style={{ maxWidth: 360 }}><span style={{ width: lp.pct + '%' }} /></div></div>
-        <img src="/stayscape/mascot-celebrate.webp" alt="" />
+        <img src="/mascot/v3/done.webp" alt="" />
       </section>
       <div className="tm-cols">
         <div className="tm-card">
@@ -279,7 +279,7 @@ export function NotesView({ ctx }) {
           </div>
         ))}
       </div>
-      {notes && !notes.length && <div className="tm-empty"><img src="/stayscape/mascot-plan.webp" alt="" />ยังไม่มีโน้ต</div>}
+      {notes && !notes.length && <div className="tm-empty"><img src="/mascot/v3/categories.webp" alt="" />ยังไม่มีโน้ต</div>}
     </>
   )
 }

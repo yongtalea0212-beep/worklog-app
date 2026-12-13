@@ -6,6 +6,8 @@ import { NextResponse, after } from 'next/server'
 import crypto from 'crypto'
 import { createClient } from '@supabase/supabase-js'
 import { handleGroupEvent } from '../../../lib/team/lineGroup'
+import { restyleAll } from '../../../lib/flex/restyle'
+import { mascot } from '../../../lib/flex/kit'
 
 const LINE_TOKEN    = process.env.LINE_CHANNEL_ACCESS_TOKEN || ''
 const LINE_SECRET   = process.env.LINE_CHANNEL_SECRET || ''
@@ -14,10 +16,10 @@ const SUPABASE_URL  = process.env.NEXT_PUBLIC_SUPABASE_URL || ''
 const SUPABASE_KEY  = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || ''
 const APP_URL       = process.env.NEXT_PUBLIC_APP_URL || 'https://worklog-app-virid.vercel.app'
 // New StayScape hood mascot (replaces the old robot). New filenames avoid LINE's image cache.
-const MASCOT_FACE      = APP_URL + '/mascot-s-neutral.png?v=1'
-const MASCOT_HAPPY     = APP_URL + '/mascot-s-happy.png?v=1'
-const MASCOT_NOTE      = APP_URL + '/mascot-s-note.png?v=1'
-const MASCOT_HERO_WAVE = APP_URL + '/mascot-hero-wave.png?v=2'
+const MASCOT_FACE      = mascot('capture')
+const MASCOT_HAPPY     = mascot('done')
+const MASCOT_NOTE      = mascot('add-task')
+const MASCOT_HERO_WAVE = mascot('welcome')
 
 // Fallbacks keep `next build` page-data collection from throwing when env is
 // absent (CI/sandbox); real values are always present at runtime on Vercel.
@@ -25,27 +27,27 @@ const supabase = createClient(SUPABASE_URL || 'https://placeholder.supabase.co',
 
 // StayScape Brand Colors
 const BRAND = {
-  purple:     '#6C63FF',
-  purpleLight:'#9B8FFF',
-  purpleBg:   '#F0EEFF',
+  purple:     '#315CE0',
+  purpleLight:'#5B86F0',
+  purpleBg:   '#EEF3FF',
   cyan:       '#06B6D4',
   green:      '#10B981',
   amber:      '#F59E0B',
   red:        '#EF4444',
   pink:       '#EC4899',
-  text:       '#1a1a2e',
-  textSub:    '#6b7099',
-  textMuted:  '#9ca3af',
-  cardBg:     '#FAFBFF',
+  text:       '#142443',
+  textSub:    '#596D87',
+  textMuted:  '#8A9AB3',
+  cardBg:     '#FFFFFF',
   white:      '#FFFFFF',
 }
 
 const CAT = {
-  graphic:   { label:'Graphic Design', emoji:'🎨', color:'#6C63FF', bg:'#F0EEFF' },
+  graphic:   { label:'Graphic Design', emoji:'🎨', color:'#315CE0', bg:'#EEF3FF' },
   video:     { label:'Video Editing',  emoji:'🎬', color:'#06B6D4', bg:'#E0F9FF' },
   photo:     { label:'Photography',    emoji:'📷', color:'#F59E0B', bg:'#FFF8E0' },
   marketing: { label:'Marketing',      emoji:'📢', color:'#EF4444', bg:'#FFF0F0' },
-  ai:        { label:'AI Content',     emoji:'🤖', color:'#8B5CF6', bg:'#F3EEFF' },
+  ai:        { label:'AI Content',     emoji:'🤖', color:'#6B5BDC', bg:'#F1EEFF' },
   branding:  { label:'Branding',       emoji:'✨', color:'#EC4899', bg:'#FFF0F8' },
   pos:       { label:'POS Design',     emoji:'🏪', color:'#10B981', bg:'#E8FFF5' },
   other:     { label:'อื่นๆ',          emoji:'📌', color:'#64748B', bg:'#F1F5F9' },
@@ -136,7 +138,7 @@ async function replyLINE(token, messages) {
     const r = await fetch('https://api.line.me/v2/bot/message/reply',{
       method:'POST',
       headers:{'Content-Type':'application/json','Authorization':'Bearer '+LINE_TOKEN},
-      body: JSON.stringify({ replyToken:token, messages }),
+      body: JSON.stringify({ replyToken:token, messages: restyleAll(messages) }),
     })
     const j = await r.json()
     if (!r.ok) { console.error('[REPLY]',r.status,j); return false }
@@ -151,7 +153,7 @@ async function pushLINE(userId, messages) {
     const r = await fetch('https://api.line.me/v2/bot/message/push', {
       method: 'POST',
       headers: { 'Content-Type':'application/json', 'Authorization':'Bearer '+LINE_TOKEN },
-      body: JSON.stringify({ to: userId, messages }),
+      body: JSON.stringify({ to: userId, messages: restyleAll(messages) }),
     })
     if (!r.ok) { console.error('[PUSH]', r.status, await r.json().catch(()=>({}))); return false }
     return true
@@ -303,7 +305,7 @@ function msgImageReceived(imgUrl) {
 
   // Flex Card — "รับรูปแล้ว"
   messages.push({
-    type: 'flex',
+    type: 'flex', _hint: { moment:'capture', tone:'brand' },
     altText: '📸 รับรูปแล้ว! — บอก AI ว่าทำงานอะไร',
     contents: {
       type: 'bubble',
@@ -350,7 +352,7 @@ function msgImageReceived(imgUrl) {
             type: 'box', layout: 'vertical',
             backgroundColor: BRAND.white,
             cornerRadius: '12px', paddingAll: '14px',
-            borderColor: '#E8E0FF', borderWidth: '1px',
+            borderColor: '#E6EDFB', borderWidth: '1px',
             contents: [
               { type:'text', text:'💬 พิมพ์รายละเอียดงาน', size:'sm', weight:'bold', color:BRAND.text },
               { type:'text', text:'เช่น: "ออกแบบโปสเตอร์ POS ร้านกาแฟ"', size:'xs', color:BRAND.textMuted, margin:'sm', wrap:true },
@@ -371,12 +373,12 @@ function msgImageReceived(imgUrl) {
           style:'secondary',
           height:'sm',
           action:{ type:'message', label:'⏭️ ข้ามไม่ใส่รายละเอียด', text:'/skip' },
-          color:'#E8E0FF',
+          color:'#E6EDFB',
         }]
       },
       styles:{
         header:{ separator:false },
-        footer:{ separator:true, separatorColor:'#E8E0FF' }
+        footer:{ separator:true, separatorColor:'#E6EDFB' }
       }
     }
   })
@@ -392,7 +394,7 @@ function msgWorklogSaved(d, saved) {
   const logId  = saved?.id || ''
 
   return [{
-    type: 'flex',
+    type: 'flex', _hint: { moment:'saved', tone:'green' },
     altText: '✅ บันทึกงานแล้ว: ' + d.title,
     contents: {
       type: 'bubble',
@@ -515,12 +517,12 @@ function msgWorklogSaved(d, saved) {
               {
                 type: 'button', style: 'secondary', height: 'sm', flex: 1,
                 action: { type:'message', label:'✏️ แก้ไข', text:'/edit '+logId },
-                color: '#E8E0FF',
+                color: '#E6EDFB',
               },
               {
                 type: 'button', style: 'secondary', height: 'sm', flex: 1,
                 action: { type:'message', label:'📸 เพิ่มรูป', text:'/addimage '+logId },
-                color: '#E8E0FF',
+                color: '#E6EDFB',
               },
             ]
           },
@@ -534,7 +536,7 @@ function msgWorklogSaved(d, saved) {
 
       styles: {
         header: { separator: false },
-        footer: { separator: true, separatorColor: '#E8E0FF' }
+        footer: { separator: true, separatorColor: '#E6EDFB' }
       }
     }
   }]
@@ -568,7 +570,7 @@ function msgTaskCard(log) {
     action:{ type:'message', label, text:`${cmd} ${id}` },
   })
   return [{
-    type:'flex', altText:'📝 ' + (log.title || 'งาน'),
+    type:'flex', _hint: { moment: log.status==='done' ? 'done' : log.status==='in_progress' ? 'working' : 'saved', tone: log.status==='done' ? 'green' : 'brand' }, altText:'📝 ' + (log.title || 'งาน'),
     contents:{
       type:'bubble', size:'mega',
       ...(img ? { hero:{ type:'image', url:img, size:'full', aspectRatio:'20:11', aspectMode:'cover', action:{ type:'uri', uri:APP_URL } } } : {}),
@@ -584,7 +586,7 @@ function msgTaskCard(log) {
       },
       body:{ type:'box', layout:'vertical', paddingAll:'16px', spacing:'md', backgroundColor:BRAND.cardBg,
         contents:[
-          { type:'box', layout:'vertical', cornerRadius:'12px', paddingAll:'12px', spacing:'sm', backgroundColor:BRAND.white, borderColor:'#E8E0FF', borderWidth:'1px',
+          { type:'box', layout:'vertical', cornerRadius:'12px', paddingAll:'12px', spacing:'sm', backgroundColor:BRAND.white, borderColor:'#E6EDFB', borderWidth:'1px',
             contents:[
               row('🕐 เวลา', timeStr, log.start_at ? BRAND.purple : BRAND.textMuted), sep,
               row('⏱ ชั่วโมง', (log.hours_spent||1)+' ชม.', BRAND.cyan), sep,
@@ -627,7 +629,7 @@ function msgTaskCard(log) {
           { type:'button', style:'primary', height:'sm', color:BRAND.purple, action:{ type:'uri', label:'🌐 เปิดในแอป', uri:APP_URL } },
         ]
       },
-      styles:{ header:{ separator:false }, footer:{ separator:true, separatorColor:'#E8E0FF' } }
+      styles:{ header:{ separator:false }, footer:{ separator:true, separatorColor:'#E6EDFB' } }
     }
   }]
 }
@@ -659,13 +661,13 @@ function msgToday(logs, date) {
         ]},
         { type:'box', layout:'horizontal', margin:'xs', contents:[
           { type:'box', layout:'vertical', flex:Math.max(pct,1), height:'4px', backgroundColor:cat.color, cornerRadius:'2px', contents:[{ type:'filler' }] },
-          ...(pct<100?[{ type:'box', layout:'vertical', flex:100-pct, height:'4px', backgroundColor:'#E8E0FF', cornerRadius:'2px', contents:[{ type:'filler' }] }]:[]),
+          ...(pct<100?[{ type:'box', layout:'vertical', flex:100-pct, height:'4px', backgroundColor:'#E6EDFB', cornerRadius:'2px', contents:[{ type:'filler' }] }]:[]),
         ]}
       ]
     }
   })
   return [{
-    type:'flex', altText:'📊 วันนี้ '+date+' · '+logs.length+' งาน',
+    type:'flex', _hint: { moment:'today', tone:'brand' }, altText:'📊 วันนี้ '+date+' · '+logs.length+' งาน',
     contents:{
       type:'bubble', size:'mega',
       header:{
@@ -691,14 +693,14 @@ function msgToday(logs, date) {
             type:'box', layout:'horizontal', spacing:'sm',
             contents:[
               { type:'box', layout:'vertical', flex:1, cornerRadius:'10px', paddingAll:'10px',
-                backgroundColor:BRAND.white, borderColor:'#E8E0FF', borderWidth:'1px',
+                backgroundColor:BRAND.white, borderColor:'#E6EDFB', borderWidth:'1px',
                 contents:[
                   { type:'text', text:'✅', size:'md', align:'center' },
                   { type:'text', text:String(logs.length)+' งาน', size:'sm', weight:'bold', color:BRAND.purple, align:'center', margin:'xs' },
                 ]
               },
               { type:'box', layout:'vertical', flex:1, cornerRadius:'10px', paddingAll:'10px',
-                backgroundColor:BRAND.white, borderColor:'#E8E0FF', borderWidth:'1px',
+                backgroundColor:BRAND.white, borderColor:'#E6EDFB', borderWidth:'1px',
                 contents:[
                   { type:'text', text:'⏱', size:'md', align:'center' },
                   { type:'text', text:String(total)+' ชม.', size:'sm', weight:'bold', color:BRAND.cyan, align:'center', margin:'xs' },
@@ -709,7 +711,7 @@ function msgToday(logs, date) {
           // Category breakdown
           ...(catRows.length>0?[{
             type:'box', layout:'vertical', cornerRadius:'10px', paddingAll:'12px',
-            backgroundColor:BRAND.white, borderColor:'#E8E0FF', borderWidth:'1px',
+            backgroundColor:BRAND.white, borderColor:'#E6EDFB', borderWidth:'1px',
             contents:[
               { type:'text', text:'หมวดหมู่วันนี้', size:'xs', color:BRAND.textMuted, weight:'bold', margin:'none' },
               { type:'separator', margin:'sm' },
@@ -738,7 +740,7 @@ function msgToday(logs, date) {
           action:{ type:'uri', label:'🌐 ดูทั้งหมดในแอป', uri:APP_URL },
         }]
       },
-      styles:{ footer:{ separator:true, separatorColor:'#E8E0FF' } }
+      styles:{ footer:{ separator:true, separatorColor:'#E6EDFB' } }
     }
   }]
 }
@@ -747,7 +749,7 @@ function msgToday(logs, date) {
 function msgRecentLogs(logs) {
   if (!logs.length) return [{ type:'text', text:'ยังไม่มีงาน 📋\nส่งข้อความหรือรูปเพื่อบันทึกงาน!' }]
   return [{
-    type:'flex', altText:'📋 งานล่าสุด '+logs.length+' รายการ',
+    type:'flex', _hint: { moment:'list', tone:'brand' }, altText:'📋 งานล่าสุด '+logs.length+' รายการ',
     contents:{
       type:'carousel',
       contents: logs.map(log=>{
@@ -776,15 +778,15 @@ function msgRecentLogs(logs) {
           footer:{
             type:'box', layout:'horizontal', paddingAll:'8px', spacing:'sm',
             contents:[
-              { type:'button', style:'secondary', height:'sm', flex:0, color:'#E8E0FF',
+              { type:'button', style:'secondary', height:'sm', flex:0, color:'#E6EDFB',
                 action:{ type:'message', label:'✏️', text:'/edit '+log.id } },
-              { type:'button', style:'secondary', height:'sm', flex:1, color:'#E8E0FF',
+              { type:'button', style:'secondary', height:'sm', flex:1, color:'#E6EDFB',
                 action:{ type:'postback', label:'🤖 AI', data:'action=analyze&logId='+log.id } },
               { type:'button', style:'primary', height:'sm', flex:1, color:cat.color,
                 action:{ type:'uri', label:'App', uri:APP_URL } },
             ]
           },
-          styles:{ footer:{ separator:true, separatorColor:'#E8E0FF' } }
+          styles:{ footer:{ separator:true, separatorColor:'#E6EDFB' } }
         }
       })
     }
@@ -820,7 +822,7 @@ function msgStatusUpdate(log, trigger) {
   const logId = log.id || ''
 
   return [{
-    type: 'flex',
+    type: 'flex', _hint: { moment: (log.status==='done'||trigger==='completed') ? 'done' : trigger==='delete' ? 'confirm' : 'working', tone: (log.status==='done'||trigger==='completed') ? 'green' : trigger==='delete' ? 'red' : 'brand' },
     altText: triggerLabel + ': ' + (log.title||'งาน') + ' — ' + st.label,
     contents: {
       type: 'bubble',
@@ -912,7 +914,7 @@ function msgStatusUpdate(log, trigger) {
               type: 'button',
               action: { type:'postback', label: STATUS[s].emoji+(s==='done'?' เสร็จ':s==='in_progress'?' กำลังทำ':' ร่าง'), data:'action=status&logId='+logId+'&status='+s },
               style: log.status === s ? 'primary' : 'secondary',
-              color: log.status === s ? STATUS[s].color : '#E8E0FF',
+              color: log.status === s ? STATUS[s].color : '#E6EDFB',
               height: 'sm', flex: 1,
             }))
           },
@@ -924,7 +926,7 @@ function msgStatusUpdate(log, trigger) {
       },
       styles: {
         header: { separator: false },
-        footer: { separator: true, separatorColor: '#E8E0FF' }
+        footer: { separator: true, separatorColor: '#E6EDFB' }
       }
     }
   }]
@@ -1169,7 +1171,7 @@ function msgFileReady(kind, url, meta) {
   const label = isPpt ? 'PowerPoint (.pptx)' : 'PDF'
   const emoji = isPpt ? '📑' : '📄'
   return [{
-    type:'flex', altText:emoji+' รายงาน'+label+'พร้อมแล้ว',
+    type:'flex', _hint: { moment:'export', tone:'violet' }, altText:emoji+' รายงาน'+label+'พร้อมแล้ว',
     contents:{
       type:'bubble', size:'mega',
       header:{
@@ -1191,11 +1193,11 @@ function msgFileReady(kind, url, meta) {
         contents:[
           { type:'button', style:'primary', height:'sm', color:BRAND.purple,
             action:{ type:'uri', label:'📥 เปิด / ดาวน์โหลด', uri:url } },
-          { type:'button', style:'secondary', height:'sm', color:'#E8E0FF',
+          { type:'button', style:'secondary', height:'sm', color:'#E6EDFB',
             action:{ type:'uri', label:'↗ แชร์ไฟล์', uri:'https://line.me/R/msg/text/?'+encodeURIComponent((meta?.title||'รายงาน')+' '+url) } },
         ]
       },
-      styles:{ footer:{ separator:true, separatorColor:'#E8E0FF' } }
+      styles:{ footer:{ separator:true, separatorColor:'#E6EDFB' } }
     }
   }]
 }
@@ -1300,7 +1302,7 @@ function msgInboxCard(a, imgUrl) {
   const cat = CAT[a.category] || CAT.other
   const pr = PRIORITY[a.priority] || PRIORITY.medium
   return [{
-    type:'flex', altText:'📥 AI Inbox: '+(a.title||'รับรูปแล้ว'),
+    type:'flex', _hint: { moment:'inbox', tone:'violet' }, altText:'📥 AI Inbox: '+(a.title||'รับรูปแล้ว'),
     contents:{
       type:'bubble', size:'mega',
       ...(imgUrl ? { hero:{ type:'image', url:imgUrl, size:'full', aspectRatio:'20:13', aspectMode:'cover', action:{ type:'uri', uri:APP_URL } } } : {}),
@@ -1326,24 +1328,24 @@ function msgInboxCard(a, imgUrl) {
             ]
           }] : []),
           { type:'box', layout:'horizontal', spacing:'sm', contents:[
-            { type:'box', layout:'vertical', flex:1, cornerRadius:'10px', paddingAll:'10px', backgroundColor:BRAND.white, borderColor:'#E8E0FF', borderWidth:'1px',
+            { type:'box', layout:'vertical', flex:1, cornerRadius:'10px', paddingAll:'10px', backgroundColor:BRAND.white, borderColor:'#E6EDFB', borderWidth:'1px',
               contents:[
                 { type:'text', text:'หมวด', size:'xxs', color:BRAND.textMuted, align:'center' },
                 { type:'text', text:cat.emoji+' '+cat.label, size:'xs', weight:'bold', color:cat.color, align:'center', margin:'xs', wrap:true },
               ]},
-            { type:'box', layout:'vertical', flex:1, cornerRadius:'10px', paddingAll:'10px', backgroundColor:BRAND.white, borderColor:'#E8E0FF', borderWidth:'1px',
+            { type:'box', layout:'vertical', flex:1, cornerRadius:'10px', paddingAll:'10px', backgroundColor:BRAND.white, borderColor:'#E6EDFB', borderWidth:'1px',
               contents:[
                 { type:'text', text:'ความสำคัญ', size:'xxs', color:BRAND.textMuted, align:'center' },
                 { type:'text', text:pr.emoji+' '+pr.label, size:'xs', weight:'bold', color:pr.color, align:'center', margin:'xs' },
               ]},
-            { type:'box', layout:'vertical', flex:1, cornerRadius:'10px', paddingAll:'10px', backgroundColor:BRAND.white, borderColor:'#E8E0FF', borderWidth:'1px',
+            { type:'box', layout:'vertical', flex:1, cornerRadius:'10px', paddingAll:'10px', backgroundColor:BRAND.white, borderColor:'#E6EDFB', borderWidth:'1px',
               contents:[
                 { type:'text', text:'เวลา', size:'xxs', color:BRAND.textMuted, align:'center' },
                 { type:'text', text:(a.hours||1)+' ชม.', size:'xs', weight:'bold', color:BRAND.cyan, align:'center', margin:'xs' },
               ]},
           ]},
           ...(a.extracted_text ? [{
-            type:'box', layout:'vertical', cornerRadius:'10px', paddingAll:'10px', backgroundColor:BRAND.white, borderColor:'#E8E0FF', borderWidth:'1px',
+            type:'box', layout:'vertical', cornerRadius:'10px', paddingAll:'10px', backgroundColor:BRAND.white, borderColor:'#E6EDFB', borderWidth:'1px',
             contents:[
               { type:'text', text:'🔍 ข้อความที่อ่านได้', size:'xxs', color:BRAND.textMuted, weight:'bold' },
               { type:'text', text:a.extracted_text, size:'xs', color:BRAND.textSub, wrap:true, margin:'sm' },
@@ -1357,14 +1359,14 @@ function msgInboxCard(a, imgUrl) {
           { type:'button', style:'primary', height:'sm', color:BRAND.green,
             action:{ type:'postback', label:'✅ สร้างงาน', data:'action=inbox_create' } },
           { type:'box', layout:'horizontal', spacing:'sm', contents:[
-            { type:'button', style:'secondary', height:'sm', flex:1, color:'#E8E0FF',
+            { type:'button', style:'secondary', height:'sm', flex:1, color:'#E6EDFB',
               action:{ type:'postback', label:'✏️ ใส่เอง', data:'action=inbox_describe' } },
-            { type:'button', style:'secondary', height:'sm', flex:1, color:'#E8E0FF',
+            { type:'button', style:'secondary', height:'sm', flex:1, color:'#E6EDFB',
               action:{ type:'postback', label:'❌ ข้าม', data:'action=inbox_skip' } },
           ]},
         ]
       },
-      styles:{ footer:{ separator:true, separatorColor:'#E8E0FF' } }
+      styles:{ footer:{ separator:true, separatorColor:'#E6EDFB' } }
     }
   }]
 }
@@ -1373,7 +1375,7 @@ function msgInboxCard(a, imgUrl) {
 // FLEX BUILDERS — Command Center
 // ─────────────────────────────────────────
 function btn(label, data, color, style='secondary') {
-  return { type:'button', height:'sm', style, color: color||'#E8E0FF',
+  return { type:'button', height:'sm', style, color: color||'#E6EDFB',
     action: data.uri ? { type:'uri', label, uri:data.uri } : { type:'postback', label, data:data.postback } }
 }
 
@@ -1382,7 +1384,7 @@ function btn(label, data, color, style='secondary') {
 function msgDeleteConfirm(log) {
   if (!log) return [{ type:'text', text:'ไม่พบงานนี้ครับ' }]
   return [{
-    type:'flex', altText:'ยืนยันลบงาน: ' + (log.title||''),
+    type:'flex', _hint: { moment:'confirm', tone:'red' }, altText:'ยืนยันลบงาน: ' + (log.title||''),
     contents:{
       type:'bubble', size:'kilo',
       body:{ type:'box', layout:'vertical', paddingAll:'18px', spacing:'sm', backgroundColor:'#FFF8F8',
@@ -1416,7 +1418,7 @@ function msgWelcome() {
     ]
   })
   return [{
-    type:'flex', altText:'👋 ยินดีต้อนรับสู่ StayScape — ผู้ช่วยจัดการงานผ่าน LINE',
+    type:'flex', _hint: { moment:'welcome', tone:'brand', eyebrow:'StayScape', title:'สวัสดี! Stay พร้อมช่วยจดงานแล้ว', subtitle:'ส่งข้อความ รูป หรือไฟล์ PDF มาได้เลย' }, altText:'👋 ยินดีต้อนรับสู่ StayScape — ผู้ช่วยจัดการงานผ่าน LINE',
     contents:{
       type:'bubble', size:'mega',
       hero:{ type:'image', url:MASCOT_HERO_WAVE, size:'full', aspectRatio:'20:11', aspectMode:'cover', backgroundColor:BRAND.purple },
@@ -1438,14 +1440,14 @@ function msgWelcome() {
         contents:[
           { type:'text', text:'💡 ลองพิมพ์งานแรกของคุณได้เลย!', size:'xs', color:BRAND.textSub, align:'center' },
           { type:'box', layout:'horizontal', spacing:'sm', contents:[
-            btn('📅 งานวันนี้', { postback:'action=cmd&cmd=today' }, '#E8E0FF'),
-            btn('❓ วิธีใช้', { postback:'action=cmd&cmd=help' }, '#E8E0FF'),
+            btn('📅 งานวันนี้', { postback:'action=cmd&cmd=today' }, '#E6EDFB'),
+            btn('❓ วิธีใช้', { postback:'action=cmd&cmd=help' }, '#E6EDFB'),
           ]},
           { type:'button', style:'primary', height:'sm', color:BRAND.purple,
             action:{ type:'uri', label:'🌐 เปิด StayScape', uri:APP_URL } },
         ]
       },
-      styles:{ footer:{ separator:true, separatorColor:'#E8E0FF' } }
+      styles:{ footer:{ separator:true, separatorColor:'#E6EDFB' } }
     }
   }]
 }
@@ -1469,7 +1471,7 @@ function msgTaskList(titleTxt, subtitle, logs, accent=BRAND.purple) {
     }
   })
   return [{
-    type:'flex', altText:titleTxt+' · '+logs.length+' งาน',
+    type:'flex', _hint: { moment:'list', tone:'brand' }, altText:titleTxt+' · '+logs.length+' งาน',
     contents:{
       type:'bubble', size:'mega',
       header:{
@@ -1488,7 +1490,7 @@ function msgTaskList(titleTxt, subtitle, logs, accent=BRAND.purple) {
         type:'box', layout:'vertical', paddingAll:'12px', backgroundColor:BRAND.cardBg,
         contents:[{ type:'button', style:'primary', height:'sm', color:accent, action:{ type:'uri', label:'🌐 เปิดในแอป', uri:APP_URL } }]
       },
-      styles:{ footer:{ separator:true, separatorColor:'#E8E0FF' } }
+      styles:{ footer:{ separator:true, separatorColor:'#E6EDFB' } }
     }
   }]
 }
@@ -1497,7 +1499,7 @@ function msgTaskList(titleTxt, subtitle, logs, accent=BRAND.purple) {
 function msgDashboard(stats, projects) {
   const stat = (emoji,label,val,color)=>({
     type:'box', layout:'vertical', flex:1, cornerRadius:'10px', paddingAll:'10px',
-    backgroundColor:BRAND.white, borderColor:'#E8E0FF', borderWidth:'1px',
+    backgroundColor:BRAND.white, borderColor:'#E6EDFB', borderWidth:'1px',
     contents:[
       { type:'text', text:emoji, size:'sm', align:'center' },
       { type:'text', text:String(val), size:'md', weight:'bold', color:color, align:'center', margin:'xs' },
@@ -1505,7 +1507,7 @@ function msgDashboard(stats, projects) {
     ]
   })
   return [{
-    type:'flex', altText:'📊 แดชบอร์ด StayScape',
+    type:'flex', _hint: { moment:'dashboard', tone:'brand' }, altText:'📊 แดชบอร์ด StayScape',
     contents:{
       type:'bubble', size:'mega',
       header:{
@@ -1534,7 +1536,7 @@ function msgDashboard(stats, projects) {
             stat('📁','โปรเจกต์',stats.projects,BRAND.pink),
           ]},
           ...(projects && projects.length ? [{
-            type:'box', layout:'vertical', cornerRadius:'10px', paddingAll:'12px', backgroundColor:BRAND.white, borderColor:'#E8E0FF', borderWidth:'1px',
+            type:'box', layout:'vertical', cornerRadius:'10px', paddingAll:'12px', backgroundColor:BRAND.white, borderColor:'#E6EDFB', borderWidth:'1px',
             contents:[
               { type:'text', text:'โปรเจกต์เด่น', size:'xs', weight:'bold', color:BRAND.textMuted },
               { type:'separator', margin:'sm' },
@@ -1552,13 +1554,13 @@ function msgDashboard(stats, projects) {
         type:'box', layout:'vertical', paddingAll:'12px', spacing:'sm', backgroundColor:BRAND.cardBg,
         contents:[
           { type:'box', layout:'horizontal', spacing:'sm', contents:[
-            btn('📋 งานค้าง', { postback:'action=cmd&cmd=pending' }, '#E8E0FF'),
-            btn('📈 รายงาน', { postback:'action=cmd&cmd=report' }, '#E8E0FF'),
+            btn('📋 งานค้าง', { postback:'action=cmd&cmd=pending' }, '#E6EDFB'),
+            btn('📈 รายงาน', { postback:'action=cmd&cmd=report' }, '#E6EDFB'),
           ]},
           { type:'button', style:'primary', height:'sm', color:BRAND.purple, action:{ type:'uri', label:'🌐 เปิดแดชบอร์ด', uri:APP_URL } },
         ]
       },
-      styles:{ footer:{ separator:true, separatorColor:'#E8E0FF' } }
+      styles:{ footer:{ separator:true, separatorColor:'#E6EDFB' } }
     }
   }]
 }
@@ -1570,7 +1572,7 @@ function msgAIAnalysis(log, a) {
   const risk = RISK[a.risk] || RISK.low
   const score = Math.max(0, Math.min(100, parseInt(a.score)||0))
   return [{
-    type:'flex', altText:'🤖 AI วิเคราะห์: '+(log.title||'งาน'),
+    type:'flex', _hint: { moment:'ai', tone:'violet' }, altText:'🤖 AI วิเคราะห์: '+(log.title||'งาน'),
     contents:{
       type:'bubble', size:'mega',
       header:{
@@ -1584,12 +1586,12 @@ function msgAIAnalysis(log, a) {
         type:'box', layout:'vertical', paddingAll:'14px', spacing:'md', backgroundColor:BRAND.cardBg,
         contents:[
           { type:'box', layout:'horizontal', spacing:'sm', contents:[
-            { type:'box', layout:'vertical', flex:1, cornerRadius:'10px', paddingAll:'10px', backgroundColor:BRAND.white, borderColor:'#E8E0FF', borderWidth:'1px',
+            { type:'box', layout:'vertical', flex:1, cornerRadius:'10px', paddingAll:'10px', backgroundColor:BRAND.white, borderColor:'#E6EDFB', borderWidth:'1px',
               contents:[
                 { type:'text', text:'⭐ Productivity', size:'xxs', color:BRAND.textMuted, align:'center' },
                 { type:'text', text:score+'/100', size:'lg', weight:'bold', color:BRAND.purple, align:'center', margin:'xs' },
               ]},
-            { type:'box', layout:'vertical', flex:1, cornerRadius:'10px', paddingAll:'10px', backgroundColor:BRAND.white, borderColor:'#E8E0FF', borderWidth:'1px',
+            { type:'box', layout:'vertical', flex:1, cornerRadius:'10px', paddingAll:'10px', backgroundColor:BRAND.white, borderColor:'#E6EDFB', borderWidth:'1px',
               contents:[
                 { type:'text', text:risk.e+' Risk', size:'xxs', color:BRAND.textMuted, align:'center' },
                 { type:'text', text:risk.l, size:'sm', weight:'bold', color:risk.c, align:'center', margin:'xs' },
@@ -1600,7 +1602,7 @@ function msgAIAnalysis(log, a) {
               { type:'text', text:'✨ สรุป', size:'xs', weight:'bold', color:BRAND.purple },
               { type:'text', text:a.summary||'-', size:'sm', color:BRAND.textSub, wrap:true, margin:'sm' },
             ]},
-          { type:'box', layout:'vertical', cornerRadius:'10px', paddingAll:'12px', backgroundColor:BRAND.white, borderColor:'#E8E0FF', borderWidth:'1px',
+          { type:'box', layout:'vertical', cornerRadius:'10px', paddingAll:'12px', backgroundColor:BRAND.white, borderColor:'#E6EDFB', borderWidth:'1px',
             contents:[
               { type:'text', text:'➡️ ควรทำต่อไป', size:'xs', weight:'bold', color:BRAND.cyan },
               { type:'text', text:a.next_action||'-', size:'sm', color:BRAND.textSub, wrap:true, margin:'sm' },
@@ -1614,7 +1616,7 @@ function msgAIAnalysis(log, a) {
         type:'box', layout:'vertical', paddingAll:'12px', backgroundColor:BRAND.cardBg,
         contents:[{ type:'button', style:'primary', height:'sm', color:cat.color, action:{ type:'uri', label:'🌐 เปิดงานในแอป', uri:APP_URL } }]
       },
-      styles:{ footer:{ separator:true, separatorColor:'#E8E0FF' } }
+      styles:{ footer:{ separator:true, separatorColor:'#E6EDFB' } }
     }
   }]
 }
@@ -1622,14 +1624,14 @@ function msgAIAnalysis(log, a) {
 // PDF document summary card (§8)
 function msgPdfSummary(fileName, info) {
   const section = (emoji, label, items, color) => (items && items.length ? [{
-    type:'box', layout:'vertical', cornerRadius:'10px', paddingAll:'12px', backgroundColor:BRAND.white, borderColor:'#E8E0FF', borderWidth:'1px',
+    type:'box', layout:'vertical', cornerRadius:'10px', paddingAll:'12px', backgroundColor:BRAND.white, borderColor:'#E6EDFB', borderWidth:'1px',
     contents:[
       { type:'text', text:emoji+' '+label, size:'xs', weight:'bold', color:color },
       ...items.slice(0,5).map(it=>({ type:'text', text:'• '+String(it), size:'xs', color:BRAND.textSub, wrap:true, margin:'sm' })),
     ]
   }] : [])
   return {
-    type:'flex', altText:'📄 สรุปเอกสาร: '+(fileName||'PDF'),
+    type:'flex', _hint: { moment:'document', tone:'violet' }, altText:'📄 สรุปเอกสาร: '+(fileName||'PDF'),
     contents:{
       type:'bubble', size:'mega',
       header:{
@@ -1677,7 +1679,7 @@ function msgPdfTasks(tasks) {
     }
   })
   return {
-    type:'flex', altText:'🤖 AI พบ '+tasks.length+' งานในเอกสาร',
+    type:'flex', _hint: { moment:'add-task', tone:'brand' }, altText:'🤖 AI พบ '+tasks.length+' งานในเอกสาร',
     contents:{
       type:'bubble', size:'mega',
       header:{
@@ -1695,12 +1697,12 @@ function msgPdfTasks(tasks) {
           { type:'button', style:'primary', height:'sm', color:BRAND.green,
             action:{ type:'postback', label:'✅ สร้างทั้งหมด ('+tasks.length+')', data:'action=pdf_create' } },
           { type:'box', layout:'horizontal', spacing:'sm', contents:[
-            btn('✏️ แก้ในแอป', { uri:APP_URL }, '#E8E0FF'),
-            btn('❌ ยกเลิก', { postback:'action=pdf_cancel' }, '#E8E0FF'),
+            btn('✏️ แก้ในแอป', { uri:APP_URL }, '#E6EDFB'),
+            btn('❌ ยกเลิก', { postback:'action=pdf_cancel' }, '#E6EDFB'),
           ]},
         ]
       },
-      styles:{ footer:{ separator:true, separatorColor:'#E8E0FF' } }
+      styles:{ footer:{ separator:true, separatorColor:'#E6EDFB' } }
     }
   }
 }
@@ -1753,7 +1755,7 @@ async function routeIntent(uid, intent, token, { project, understood } = {}) {
           body:{ type:'box', layout:'vertical', paddingAll:'14px', backgroundColor:BRAND.cardBg, contents:rows },
           footer:{ type:'box', layout:'vertical', paddingAll:'12px', backgroundColor:BRAND.cardBg,
             contents:[{ type:'button', style:'primary', height:'sm', color:BRAND.purple, action:{ type:'uri', label:'🌐 เปิดในแอป', uri:APP_URL } }] },
-          styles:{ footer:{ separator:true, separatorColor:'#E8E0FF' } }
+          styles:{ footer:{ separator:true, separatorColor:'#E6EDFB' } }
         }
       }])
     }
@@ -1805,11 +1807,11 @@ async function routeIntent(uid, intent, token, { project, understood } = {}) {
             contents:[
               { type:'box', layout:'horizontal', spacing:'sm', contents:[
                 btn('📄 ส่ง PDF', { postback:'action=cmd&cmd=send_pdf' }, BRAND.purple, 'primary'),
-                btn('📑 ส่ง PPT', { postback:'action=cmd&cmd=send_ppt' }, '#E8E0FF'),
+                btn('📑 ส่ง PPT', { postback:'action=cmd&cmd=send_ppt' }, '#E6EDFB'),
               ]},
-              { type:'button', style:'secondary', height:'sm', color:'#E8E0FF', action:{ type:'uri', label:'🌐 สร้างในแอป', uri:APP_URL } },
+              { type:'button', style:'secondary', height:'sm', color:'#E6EDFB', action:{ type:'uri', label:'🌐 สร้างในแอป', uri:APP_URL } },
             ] },
-          styles:{ footer:{ separator:true, separatorColor:'#E8E0FF' } }
+          styles:{ footer:{ separator:true, separatorColor:'#E6EDFB' } }
         }
       }])
     }

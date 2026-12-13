@@ -31,7 +31,7 @@ export default function TeamJoin() {
   return (
     <div className="tm-root" style={{ display: 'grid', placeItems: 'center', padding: 16 }}>
       <div className="tm-card" style={{ maxWidth: 440, width: '100%', textAlign: 'center' }}>
-        <img src="/stayscape/mascot-wave.webp" alt="" style={{ width: 120 }} />
+        <img src="/mascot/v3/add-task.webp" alt="" style={{ width: 120 }} />
         {state.phase === 'loading' && <p className="tm-muted">กำลังตรวจสอบลิงก์…</p>}
         {state.phase === 'login' && (<><h1 style={{ fontSize: 22 }}>คุณได้รับเชิญเข้าทีม</h1><p className="tm-muted">เข้าสู่ระบบก่อน แล้วระบบจะพากลับมาที่คำเชิญนี้อัตโนมัติ</p><a className="tm-btn tm-primary" href={state.loginHref}>เข้าสู่ระบบ</a></>)}
         {state.phase === 'error' && (<><h1 style={{ fontSize: 22 }}>เข้าร่วมไม่ได้</h1><div className="tm-err-box">{state.error}</div><p><a className="tm-link" href="/team">ไปที่ Team Workspace</a></p></>)}

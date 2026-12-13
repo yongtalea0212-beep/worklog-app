@@ -7,6 +7,7 @@ import { updateTask, getTask, listTasks, teamSummary, logActivity } from './task
 import { runTeamAgent, aiConfigured } from './agent'
 import { reply, push, mascotCard, taskCard, taskListCard, postbackBtn, uriBtn, quickReply, groupMemberProfile, groupSummary, teamWebUrl, C } from './line'
 import { STATUS_TH } from './constants'
+import { stats, row } from '../flex/kit'
 
 const BOT_NAMES = ['stay', 'สเตย์', 'น้องสเตย์', 'สเตย์จัง', 'stayscape']
 
@@ -139,22 +140,23 @@ async function quickCommand(event, conn, member, text) {
   if (/^(เว็บ|web|เปิด)$/i.test(t)) return reply(event.replyToken, { type: 'text', text: `เปิด Team Workspace: ${teamWebUrl(teamId)}` })
   if (/^(งานฉัน|งานของฉัน|my ?tasks?)$/i.test(t)) {
     const tasks = await listTasks(teamId, { memberId: member.id, status: 'open', limit: 30 })
-    return reply(event.replyToken, await taskListCard({ state: 'thinking', title: `งานของ ${member.nickname || member.display_name}`, subtitle: `ค้างอยู่ ${tasks.length} งาน`, tasks, members, teamId, empty: 'ไม่มีงานค้าง เยี่ยมมาก! 🎉' }))
+    return reply(event.replyToken, await taskListCard({ state: 'list', title: `งานของ ${member.nickname || member.display_name}`, subtitle: `ค้างอยู่ ${tasks.length} งาน`, tasks, members, teamId, empty: 'ไม่มีงานค้าง เยี่ยมมาก! 🎉' }))
   }
   if (/^(วันนี้|today)$/i.test(t)) {
     const today = bkkDate()
     const tasks = (await listTasks(teamId, { status: 'open', limit: 200 })).filter((x) => x.due_date && x.due_date <= today)
-    return reply(event.replyToken, await taskListCard({ state: tasks.some((x) => x.display_status === 'overdue') ? 'panic' : 'reminder', title: 'งานถึงกำหนดวันนี้', subtitle: `${tasks.length} งาน (รวมที่เลยกำหนด)`, tasks, members, teamId, empty: 'วันนี้ไม่มีงานถึงกำหนด 😌' }))
+    return reply(event.replyToken, await taskListCard({ state: tasks.some((x) => x.display_status === 'overdue') ? 'panic' : 'morning', title: 'งานถึงกำหนดวันนี้', subtitle: `${tasks.length} งาน (รวมที่เลยกำหนด)`, tasks, members, teamId, empty: 'วันนี้ไม่มีงานถึงกำหนด 😌' }))
   }
   if (/^(สรุป|summary)$/i.test(t)) {
     const s = await teamSummary(teamId)
     return reply(event.replyToken, await mascotCard({
-      state: 'thinking', eyebrow: 'สรุปงานทีม', title: `วันนี้ทีมมีงานค้าง ${s.total - s.by_status.completed} งาน`,
-      rows: [
-        ['กำลังทำ', String(s.by_status.in_progress)], ['รอตรวจ', String(s.by_status.in_review)], ['ต้องแก้ไข', String(s.by_status.need_revision)],
-        ['เลยกำหนด', String(s.by_status.overdue), s.by_status.overdue ? C.red : undefined], ['เสร็จสัปดาห์นี้', String(s.completed_this_week), C.green],
+      state: s.by_status.overdue ? 'panic' : 'weekly', eyebrow: 'สรุปงานทีม', title: `ค้างอยู่ ${s.total - s.by_status.completed} งาน`,
+      subtitle: `เสร็จสัปดาห์นี้ ${s.completed_this_week} งาน`,
+      body: [
+        stats([['กำลังทำ', String(s.by_status.in_progress), C.brand], ['รอตรวจ', String(s.by_status.in_review), C.violet], ['เลยกำหนด', String(s.by_status.overdue), s.by_status.overdue ? C.red : C.sub]]),
+        ...(s.by_status.need_revision ? [row('ต้องแก้ไข', `${s.by_status.need_revision} งาน`, C.amber)] : []),
       ],
-      buttons: [uriBtn('ดู Dashboard ทีม', teamWebUrl(teamId))],
+      buttons: [uriBtn('ดู Dashboard ทีม', teamWebUrl(teamId), 'primary')],
     }))
   }
   return false

@@ -8,6 +8,7 @@ import { teamEntitlements } from '../../../lib/team/access'
 import { listTasks, teamSummary } from '../../../lib/team/tasks'
 import { pushToTeamGroups } from '../../../lib/team/notify'
 import { mascotCard, taskListCard, uriBtn, teamWebUrl, C } from '../../../lib/team/line'
+import { stats } from '../../../lib/flex/kit'
 import { reportHeadline } from '../../../lib/team/agent'
 
 export const maxDuration = 300
@@ -41,7 +42,7 @@ async function morning(today) {
     if (prefs.morning !== false && (dueToday.length || overdue.length || open.length)) {
       const headline = await reportHeadline(team, ent, 'morning', { open: open.length, due_today: dueToday.length, overdue: overdue.length })
       msgs.push(await taskListCard({
-        state: overdue.length ? 'panic' : 'welcome', title: headline || 'อรุณสวัสดิ์ทีม! แผนงานวันนี้',
+        state: overdue.length ? 'panic' : 'morning', title: headline || 'อรุณสวัสดิ์ทีม! แผนงานวันนี้',
         subtitle: `ถึงกำหนดวันนี้ ${dueToday.length} · เลยกำหนด ${overdue.length} · ค้างทั้งหมด ${open.length}`,
         tasks: [...overdue, ...dueToday], members, teamId: team.id, empty: 'วันนี้ไม่มีงานถึงกำหนด ลุยงานต่อได้เลย 💪',
       }))
@@ -55,8 +56,9 @@ async function morning(today) {
       const s = await teamSummary(team.id)
       const headline = await reportHeadline(team, ent, 'weekly', { completed_last_7_days: s.completed_this_week, open: s.total - s.by_status.completed, overdue: s.by_status.overdue, level: team.level, streak: team.streak_days })
       msgs.push(await mascotCard({
-        state: 'celebrate', eyebrow: 'รายงานประจำสัปดาห์', title: headline || `สัปดาห์ที่แล้วทีมปิดงาน ${s.completed_this_week} งาน`,
-        rows: [['ปิดงาน 7 วัน', String(s.completed_this_week), C.green], ['ค้างอยู่', String(s.total - s.by_status.completed)], ['เลยกำหนด', String(s.by_status.overdue), s.by_status.overdue ? C.red : undefined], ['เลเวลทีม', `Lv.${team.level} · ${team.xp} XP`], ['สตรีค', `${team.streak_days} วัน`]],
+        state: 'weekly', eyebrow: 'รายงานประจำสัปดาห์', title: headline || `สัปดาห์ที่แล้วทีมปิดงาน ${s.completed_this_week} งาน`,
+        body: [stats([['ปิดงาน 7 วัน', String(s.completed_this_week), C.green], ['ค้างอยู่', String(s.total - s.by_status.completed), C.brand], ['เลยกำหนด', String(s.by_status.overdue), s.by_status.overdue ? C.red : C.sub]])],
+        rows: [['เลเวลทีม', `Lv.${team.level} · ${team.xp} XP`], ['สตรีค', `${team.streak_days} วัน`]],
         buttons: [uriBtn('ดู Analytics ทีม', teamWebUrl(team.id, '&tab=analytics'))],
       }))
     }

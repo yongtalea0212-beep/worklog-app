@@ -120,7 +120,7 @@ export function TasksView({ ctx, tasks, reload, openTask, newTask, initialMode =
               </tbody>
             </table>
           ) : (
-            <div className="tm-empty"><img src="/stayscape/mascot-plan.webp" alt="" />{mode === 'mine' ? 'ยังไม่มีงานที่มอบหมายให้คุณ' : 'ยังไม่มีงานตามเงื่อนไขนี้'}</div>
+            <div className="tm-empty"><img src="/mascot/v3/search.webp" alt="" />{mode === 'mine' ? 'ยังไม่มีงานที่มอบหมายให้คุณ' : 'ยังไม่มีงานตามเงื่อนไขนี้'}</div>
           )}
         </div>
       )}
